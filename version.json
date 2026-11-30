@@ -1,7 +1,9 @@
 {
- "wersja": "2.1.5",
+ "wersja": "2.1.6",
  "data": "2026-11-30",
  "zmiany": [
+  "Pola, z których aplikacja liczy dawkę, wodę i stężenie, mają kropkę przy nazwie – zależnie od drogi podania i trybu dozownika; brakujące świecą na pomarańczowo.",
+  "Woda do picia: wynik i raport podają stężenie szczepionki – w wiadrze (dawek na litr roztworu, 1 dawka w ilu ml) i w wodzie do picia po rozcieńczeniu przez dozownik.",
   "Domyślne wiadro na roztwór: 15 l (na fermach zwykle 15 albo 18 l).",
   "Liczydło działa jako zainstalowana aplikacja: otwarte w przeglądarce pokazuje ekran instalacji. Awaryjnie można z niego jednorazowo skorzystać w przeglądarce (do zamknięcia karty). Na iPhonie ekran instalacji pozwala najpierw zapisać kopię danych z przeglądarki.",
   "Strona tytułowa: pulsujące światło za znakiem i napisem, migocząca iskra, koraliki wjeżdżające na pręty liczydła i odblask przesuwający się po napisie – w kolorach Liczydła albo AVIPOINT.",

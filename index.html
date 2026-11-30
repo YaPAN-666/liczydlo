@@ -466,6 +466,12 @@ details.chlog{margin-top:8px}details.chlog summary{color:var(--brand);padding:6p
 .tile.t-bad b{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){.dv-mk,.dv-win,.dv-rep,.dv-brk,.dv-bar,.dv-mist,.dv-dot{transition:none}.dv-axis span,.dv-grid i{animation:none}.dv-bad .dv-mk svg{animation:none}}
 /* Dane konieczne do obliczeń: puste pole – pomarańczowa ramka; w wyniku lista „Uzupełnij” z przyciskami do pól */
+.reqm{display:none;width:7px;height:7px;border-radius:50%;background:var(--brand);margin-right:7px;vertical-align:.14em;flex:none}
+label:has(> .reqm){position:relative}
+label > .reqm{position:absolute;left:-12px;top:.55em;margin:0}
+label.req > .reqm,.birdpick.req #bird-h > .reqm,.req-leg > .reqm{display:inline-block}
+label.need > .reqm,.birdpick.need #bird-h > .reqm{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 25%,transparent)}
+.req-leg{margin:-4px 0 10px;font-size:.8rem;color:var(--muted)}
 label.need{color:var(--warn);font-weight:600}
 label.need .hint{color:var(--muted);font-weight:400}
 #need:empty{display:none}
@@ -897,6 +903,7 @@ body.oglOtw{overflow:hidden}
     <div class="stack">
       <div class="card">
         <h2>1. Ferma i ptaki</h2>
+        <p class="req-leg"><span class="reqm" aria-hidden="true"></span>pola, z których liczę dawkę, wodę i stężenie – puste i potrzebne świecą na pomarańczowo</p>
         <div class="row">
           <label>Ferma (kurnik)
             <input id="farm" type="text" list="farm-list" autocomplete="off" placeholder="np. Nowak, kurnik 2"></label>
@@ -2546,8 +2553,22 @@ function reqMissing(route, v){
   }
   return m;
 }
+// Pola, z których liczę dawkę, wodę i stężenie (dla wybranej drogi podania) – oznaczone kropką; puste potrzebne – na pomarańczowo
+const REQ_MARK = ['bird', 'age', 'birds', 'vac', 'packs-sel', 's-spr', 's-noz', 's-ml', 's-p', 's-nn', 's-src', 's-q', 's-qp', 'w-mode', 'w-meas', 'w-dset', 'w-pct', 'w-buck', 'w-chce', 'w-dozm', 'w-zakres', 'w-vml', 'w-dose', 'w-stab', 'w-stab-amt', 'w-stab-unit', 'w-milk', 'o-ml', 'i-ml', 'i-loss', 'i-app', 'i-vac2', 'i-ml2'];
+function reqFields(route){
+  const f = ['bird', 'age', 'birds', 'vac', 'packs-sel'];
+  if(route === 'spray') f.push('s-spr', 's-noz', 's-ml', 's-p', 's-nn', 's-src', 's-q', 's-qp');
+  if(route === 'woda'){ f.push('w-mode', 'w-meas', 'w-dose', 'w-stab', 'w-stab-amt', 'w-stab-unit', 'w-milk', 'w-vml');
+    if($('w-mode').value === 'doz') f.push('w-dset', 'w-buck', ...($('w-dset').value === 'pct' ? ['w-pct'] : ['w-chce', 'w-dozm', 'w-zakres'])); }
+  if(route === 'oko') f.push('o-ml');
+  if(route === 'inj') f.push('i-ml', 'i-loss', 'i-app', 'i-vac2', 'i-ml2');
+  return new Set(f);
+}
+function reqDots(){ REQ_MARK.forEach(id => { const b = id === 'bird' ? $('bird-h') : reqBox(id); if(!b || b.querySelector(':scope > .reqm')) return;
+  const m = document.createElement('span'); m.className = 'reqm'; m.setAttribute('aria-hidden', 'true'); b.insertBefore(m, b.firstChild); }); }
 function reqBox(id){ return id === 'bird' ? document.querySelector('.birdpick') : ($(id) && $(id).closest('label')); }
-function markReq(miss){ const ids = new Set(miss.map(m => m[0])); REQ_IDS.forEach(id => { const b = reqBox(id); if(b) b.classList.toggle('need', ids.has(id)); }); }
+function markReq(miss){ const ids = new Set(miss.map(m => m[0])); REQ_IDS.forEach(id => { const b = reqBox(id); if(b) b.classList.toggle('need', ids.has(id)); });
+  reqDots(); const on = reqFields(S.route); REQ_MARK.forEach(id => { const b = reqBox(id); if(b) b.classList.toggle('req', on.has(id)); }); }
 function needHTML(miss, what){
   return `<div class="msg need">Uzupełnij: ${miss.map(m => `<button type="button" class="need-go" data-f="${esc(m[0])}">${esc(m[1])}</button>`).join(', ')} – ${esc(what)}.</div>`;
 }
@@ -2581,7 +2602,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.5';
+const APP_VERSION = '2.1.6';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -3624,6 +3645,13 @@ function calc(){
     else if(B) tiles.push({k:`Roztwór – ${B.n} ${pl(B.n, 'wiadro', 'wiadra', 'wiader')} po kolei`, v:wiadraTxt(B), main:true,
       s:B.konc ? `wiadro do ${fmtT(cap)} l · fiolki rozpuść razem i koncentrat podziel równo${B.P[0].st ? `; w każdym ${B.P[0].st}` : ''}` : B.G.map(g => `${B.G.length > 1 ? `${fmt(g.y.l, 1)} l: ` : 'w każdym: '}${wiadroSkl(g.y)}`).join(' · ') + ` · razem ${fmt(stock, 1)} l przy ${fmtT(pct)}%`});
     tiles.push({k:'Na 1000 ptaków', v:fmt(L,1) + ' l', s:range && range[0] !== range[1] ? `zakres ChPLW ${fmtRange(range)} l (przyjęto środek)` : ''});
+    // Stężenie: wszystkie dawki z fiolek rozpuszczone w roztworze (wiadro), a przez dozownik – w całej wodzie do picia
+    const dz = bp ? bp.total : null, stez = isNum(dz) && dz > 0 && V > 0 ? {woda:dz / V, wiadro:B && isNum(stock) && stock > 0 ? dz / stock : null} : null;
+    if(stez){
+      const mlW = V * 1000 / dz;
+      if(stez.wiadro) tiles.push({k:'Stężenie w wiadrze', v:`${fmt0(stez.wiadro)} dawek/l`, s:`1 dawka w ${fmt(1000 / stez.wiadro, 1000 / stez.wiadro < 1 ? 2 : 1)} ml roztworu${vml > 0 ? ` · szczepionka ${fmt(vml / 1000 / stock * 100, 1)}% objętości` : ''} · dozownik rozcieńcza ${fmt0(100 / pct)} razy`});
+      tiles.push({k:'Stężenie w wodzie do picia', v:`${fmt(stez.woda, stez.woda < 10 ? 1 : 0)} dawek/l`, s:`1 dawka w ${fmt0(mlW)} ml wody${vml > 0 ? ` · ${fmt(vml / V, 2)} ml szczepionki na 1 l` : ''}${birds > 0 ? ` · ${fmt(dz / birds, 2)} dawki na ptaka` : ''}`});
+    }
     if(stab.txt && isNum(stab.qty)){
       const sN = B && B.n > 1 && isNum(B.stSum) ? B.P.map(y => y.stN) : null, sU = sN && STAB[sid].u ? STAB[sid].u : null;
       tiles.push({k:sid === 'mleko' ? 'Mleko w proszku' : 'Stabilizator', v:sid === 'mleko' ? fmt(stab.kg, 2) + ' kg' : sN && sU ? `${B.stSum} ${pl(B.stSum, ...sU)} ${STAB[sid].n}` : stab.txt.replace(' stabilizatora', ''),
@@ -3654,7 +3682,7 @@ function calc(){
     if(sid === 'brak') msgs.push(['warn', 'Bez stabilizatora woda musi być wolna od chloru (np. destylowana), a bez barwnika nie sprawdzisz, czy wszystkie ptaki piły.']);
     if(w && w.milk && sid !== 'mleko' && sid !== 'brak') msgs.push(['info', `ChPLW tej szczepionki podaje jako stabilizator mleko (${w.milk}). Dziś zamiast mleka stosuje się zwykle gotowy stabilizator z barwnikiem (wg MSD Vac-Safe może zastąpić mleko w proszku) – o zamianie decyduje lekarz weterynarii.`]);
     crewH = waterSteps({doz, pct, stock, V, stab, B, vml, packs:R.packs, win, thirst:w && w.thirst, h:w && w.h ? w.h : 2, turk:bird.g === 'indyki', broil:$('bird').value === 'kury-brojlery', lay:['kury-odchow', 'kury-niesnosc'].includes($('bird').value), age});
-    Object.assign(R, {water_l:V, l1000:L, waterBasis:basis, milk_kg:sid === 'mleko' ? V * milk / 1000 : 0, stab:stab.txt ? {id:sid, txt:stab.txt, rule:stab.rule} : null, waterMode:wmode, doser:doz && pct > 0 ? {pct, stock_l:stock, wiadro_l:cap, wiadra:B ? B.n : 1, porcje:B && B.n > 1 ? B.G.map(g => `${g.c} × ${fmt(g.y.l, 1)} l${wiadroSkl(g.y) ? ' (' + wiadroSkl(g.y) + ')' : ''}`).join(' + ') + (B.konc ? ' – fiolki rozpuszczone razem, koncentrat podzielony równo' : '') : null} : null});
+    Object.assign(R, {stez:stez ? {woda:stez.woda, wiadro:stez.wiadro} : null, water_l:V, l1000:L, waterBasis:basis, milk_kg:sid === 'mleko' ? V * milk / 1000 : 0, stab:stab.txt ? {id:sid, txt:stab.txt, rule:stab.rule} : null, waterMode:wmode, doser:doz && pct > 0 ? {pct, stock_l:stock, wiadro_l:cap, wiadra:B ? B.n : 1, porcje:B && B.n > 1 ? B.G.map(g => `${g.c} × ${fmt(g.y.l, 1)} l${wiadroSkl(g.y) ? ' (' + wiadroSkl(g.y) + ')' : ''}`).join(' + ') + (B.konc ? ' – fiolki rozpuszczone razem, koncentrat podzielony równo' : '') : null} : null});
   }
   if(route === 'oko'){
     const ml = Math.max(0, num('o-ml',0)); const total = ml > 0 ? (bp ? bp.total : birds) / 1000 * ml : NaN;
@@ -3859,6 +3887,7 @@ function reportText(){
   }
   if(R.route === 'woda') sec('WODA DO PICIA', [rkv('Woda', `${fmt0(R.water_l)} l (${fmt(R.l1000,1)} l na 1000)`), rkv('Wyliczenie', R.waterBasis),
     R.stab ? rkv('Stabilizator', R.stab.txt + (R.stab.rule ? ` (${R.stab.rule})` : '')) : R.milk_kg > 0 ? rkv('Mleko', fmt(R.milk_kg,2) + ' kg mleka w proszku') : null,
+    R.stez ? rkv('Stężenie', `${R.stez.wiadro ? `w wiadrze ${fmt0(R.stez.wiadro)} dawek/l (1 dawka w ${fmt(1000 / R.stez.wiadro, 2)} ml) · ` : ''}w wodzie do picia ${fmt(R.stez.woda, 1)} dawek/l (1 dawka w ${fmt0(1000 / R.stez.woda)} ml)`) : null,
     R.doser ? rkv('Dozownik', R.doser.porcje ? `${fmtT(R.doser.pct)}% – roztwór ${fmt(R.doser.stock_l,1)} l w ${R.doser.wiadra} wiadrach po kolei: ${R.doser.porcje}` : `${fmtT(R.doser.pct)}% – roztwór w wiadrze ${fmt(R.doser.stock_l,1)} l (wszystkie fiolki${R.stab || R.milk_kg > 0 ? ' i stabilizator' : ''})`) : null]);
   if(R.route === 'oko') sec('KROPLA DO OKA / NOSA', [rkv('Rozpuszczalnik', `${fmt0(R.diluent_ml)} ml (${fmtT(R.ml1000,1)} ml na 1000)`)]);
   if(R.route === 'inj'){

@@ -407,6 +407,17 @@ details.chlog{margin-top:8px}details.chlog summary{color:var(--brand);padding:6p
 .more-l .dv-plot::before,.more-r .dv-plot::after{opacity:1}
 .dv-drag :is(.dv-mk,.dv-win,.dv-rep,.dv-brk,.dv-bar,.dv-mist,.dv-dot){transition:none}
 .dv-drag :is(.dv-axis span,.dv-grid i){animation:none}
+/* Wykres dozownika – jak „widełki” kropli: pas dobrych ustawień, poza zakresem dozownika – kreskowane */
+.dozviz{grid-column:1/-1}
+.dozviz :is(.dv-axis span,.dv-grid i){animation:none}
+.zv-plot{cursor:default;height:108px}
+.zv-off{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 30%,transparent) 0 3px,transparent 3px 7px);transition:left .45s ease,width .45s ease}
+.zv-lane{position:absolute;left:0;right:0;top:88px;height:14px;font:500 .68rem/1 var(--f-mono);color:var(--muted)}
+.zv-lane span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.zv-lane span.first{transform:none}
+.zv-lane span.last{transform:translateX(-100%)}
+.zv-lane span.on{color:var(--ink);font-weight:700}
+.dv-leg .sw.o{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 35%,transparent) 0 3px,transparent 3px 6px)}
 .dv-leg .dv-hint{font-style:italic}
 .dv-track{position:absolute;left:0;right:0;top:38px;height:24px;border-radius:5px;overflow:hidden;background-color:var(--surface-2)}
 .dv-grid i{position:absolute;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--line);animation:dvFade .35s ease}
@@ -1127,6 +1138,18 @@ body.oglOtw{overflow:hidden}
           <label id="w-vml-wrap">Objętość szczepionki (ml)
             <input id="w-vml" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
             <span class="hint" id="w-vml-hint">liofilizat w fiolkach – pomijalna; płynna – wpisz</span></label>
+          <div class="dropviz dozviz dv-none" id="w-zv" hidden>
+            <div class="dv-head"><span class="dv-t">Ustawienie dozownika (%) i roztwór (l)</span><span class="dv-st" id="zv-st"></span></div>
+            <div class="dv-plot zv-plot" id="zv-plot" role="img" aria-label="Ustawienie dozownika">
+              <div class="dv-track"><span class="dv-grid" id="zv-grid"></span><i class="zv-off" id="zv-off0"></i><i class="zv-off" id="zv-off1"></i><i class="dv-win" id="zv-win" hidden></i></div>
+              <i class="dv-brk" id="zv-brk" hidden></i>
+              <div class="dv-axis" id="zv-axis"></div>
+              <div class="zv-lane" id="zv-l1"></div>
+              <div class="dv-mk" id="zv-mk" hidden><b class="dv-v" id="zv-v"></b><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C7 0 0 8.4 0 11.4a7 7 0 0 0 14 0C14 8.4 7 0 7 0Z"/></svg><i class="dv-line"></i></div>
+            </div>
+            <p class="dv-tip" id="zv-tip"></p>
+            <div class="dv-leg" id="zv-leg"></div>
+          </div>
           <label id="w-dose-wrap" hidden>Która dawka
             <select id="w-dose"></select></label>
           <label><span>Zmierzone zużycie stada w <span id="w-h">2</span> h (l) – opcjonalnie</span>
@@ -2602,7 +2625,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.6';
+const APP_VERSION = '2.1.7';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -2825,6 +2848,40 @@ function dozDobor(o){
   if(pct >= 2) msgs.push(['info', `Przy ${fmtT(pct)}% roztwór jest rzadszy – stabilizator i szczepionka łatwo się w nim rozpuszczają.`]);
   msgs.push(['info', `Dobór: ${fmt(stock, 1)} l roztworu ÷ ${fmt0(o.V)} l wody × 100 = ${fmtT(pct)}%. Wiadro zejdzie równo przez cały czas pojenia – każdy litr wody w liniach niesie tę samą porcję szczepionki.`]);
   return {auto:true, pct, min, max, msgs, want};
+}
+// Wykres dozownika (jak widełki kropli): skala 0–5% (zakres dozowników), kreskowane – poza zakresem tego dozownika,
+// zielony pas – ustawienia, przy których roztwór mieści się w wiadrze; znacznik – wybrane ustawienie; pod osią litry roztworu.
+let ZV_KEY = '';
+function zvMarker(o, X){
+  const {V, cap, DS, pct} = o, pB = cap / V * 100, lo = DS.min, hi = Math.min(DS.max, pB), fit = hi >= lo - 1e-9, inB = isNum(pct) && pct <= pB + 1e-9;
+  $('w-zv').className = 'dropviz dozviz dv-' + (!isNum(pct) ? 'none' : inB ? 'ok' : 'warn');
+  $('zv-st').textContent = !isNum(pct) ? 'wpisz ustawienie' : inB ? '✓ jedno wiadro' : `! ${fmt(V * pct / 100, 1)} l – więcej niż wiadro ${fmtT(cap)} l`;
+  $('zv-mk').hidden = !isNum(pct);
+  if(isNum(pct)){ $('zv-mk').style.left = X(pct) + '%'; $('zv-v').textContent = `${fmtT(pct)}% · ${fmt(V * pct / 100, 1)} l`;
+    $('zv-v').style.transform = X(pct) > 78 ? 'translateX(calc(-100% + 10px))' : X(pct) < 22 ? 'translateX(-10px)' : ''; }
+  $('zv-tip').textContent = !isNum(pct) ? '' : fit ? `Dobre ustawienia: ${fmtT(Math.round(lo * 100) / 100)}–${fmtT(Math.round(hi * 100) / 100)}% – roztwór zmieści się w wiadrze ${fmtT(cap)} l.`
+    : `Wiadro ${fmtT(cap)} l wymagałoby ${fmtT(Math.round(pB * 1000) / 1000)}% – poniżej zakresu dozownika (od ${fmtT(DS.min)}%). Weź większy pojemnik albo podziel roztwór na porcje.`;
+  $('zv-plot').setAttribute('aria-label', `Dozownik ${isNum(pct) ? fmtT(pct) + '%' : '–'}; ${$('zv-st').textContent}`);
+}
+// rysuję w następnej klatce – przy szybkich zmianach (wpisywanie) tylko ostatni stan
+let ZV_NEXT = null, ZV_RAF = 0;
+function dozViz(o){ ZV_NEXT = o; if(!ZV_RAF) ZV_RAF = requestAnimationFrame(() => { ZV_RAF = 0; dozVizNow(ZV_NEXT); }); }
+function dozVizNow(o){
+  const box = $('w-zv'); if(!box) return; box.hidden = !o; if(!o) return;
+  const {V, cap, DS} = o, XM = Math.max(5, DS.max), X = x => Math.max(0, Math.min(100, x / XM * 100));
+  const band = (el, a, b) => { if(!(b > a)){ el.hidden = true; return; } el.hidden = false; el.style.left = X(a) + '%'; el.style.width = (X(b) - X(a)) + '%'; };
+  band($('zv-off0'), 0, DS.min); band($('zv-off1'), DS.max, XM);
+  band($('zv-win'), DS.min, Math.min(DS.max, cap / V * 100)); band($('zv-brk'), DS.min, Math.min(DS.max, cap / V * 100));
+  const key = JSON.stringify([XM, V, cap]);
+  if(key !== ZV_KEY){ ZV_KEY = key;   // podziałkę i opisy przepisuję tylko przy zmianie danych
+    const ticks = []; for(let x = 0; x <= XM + 1e-9; x += 0.5) ticks.push(Math.round(x * 10) / 10);
+    const lab = ticks.filter(x => Number.isInteger(x));
+    $('zv-grid').innerHTML = ticks.filter(x => x > 0 && x < XM).map(x => `<i style="left:${X(x)}%"></i>`).join('');
+    $('zv-axis').innerHTML = lab.map(x => `<span class="${x === 0 ? 'first' : x === XM ? 'last' : ''}" style="left:${X(x)}%">${fmtT(x)}%</span>`).join('');
+    $('zv-l1').innerHTML = lab.filter(x => x > 0).map(x => `<span class="${x === XM ? 'last' : ''}${V * x / 100 > cap + 1e-9 ? '' : ' on'}" style="left:${X(x)}%">${fmt(V * x / 100, V * x / 100 < 10 ? 1 : 0)} l</span>`).join('');
+    $('zv-leg').innerHTML = '<span><i class="sw w"></i>ustawienia dobre – roztwór mieści się w wiadrze</span><span><i class="sw o"></i>poza zakresem dozownika</span><span>pod osią: litry roztworu</span>';
+  }
+  zvMarker(o, X);
 }
 function wiadra(stock, cap, use, stab){
   if(!(stock > 0)) return null;
@@ -3635,6 +3692,7 @@ function calc(){
     const pct = DS ? DS.pct : NaN, win = (w && w.win) || '1,5–2 h', stock = DS && pct > 0 ? V * pct / 100 : null;
     const B = doz && isNum(stock) ? wiadra(stock, cap, bp && bp.use, stab) : null;
     const auto = doz && $('w-dset').value !== 'pct';
+    dozViz(doz && DS && V > 0 ? {V, cap, DS, pct, stock} : null);
     $('w-buck-wrap').hidden = $('w-dset-wrap').hidden = !doz; $('w-pct-wrap').hidden = !doz || auto; $('w-chce-wrap').hidden = $('w-dozm-wrap').hidden = !auto; $('w-zakres-wrap').hidden = !auto || $('w-dozm').value !== 'inny'; $('w-vml-wrap').hidden = !doz;
     $('w-chce').placeholder = fmtT(Math.floor(cap * 0.9 * 2) / 2);
     $('w-buck-hint').textContent = auto ? 'pojemność wiadra (zwykle 15 albo 18 l); pusto = 15 l' : 'ile roztworu zmieścisz w wiadrze (pusto = 15 l) – więcej podzielę na porcje';

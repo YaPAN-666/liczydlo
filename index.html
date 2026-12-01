@@ -792,6 +792,10 @@ ul.dx-lab small{color:var(--muted)}
 .dx-leki small{color:var(--muted)}
 .dx-lek{margin:3px 4px 0 0;padding:4px 10px;border:1px solid var(--brand);border-radius:999px;background:var(--surface);color:var(--ink);font:500 .82rem/1.3 var(--f-body);cursor:pointer}
 .dx-lek:hover{background:var(--brand-soft)}
+.dx-ile{margin:0;font-size:.86rem;color:var(--muted)}
+.dx-ile b{color:var(--ink)}
+.dxq-det > span{font-weight:600;font-size:.95rem}
+.dx-skip{color:var(--muted);border-style:dashed}
 </style>
 </head>
 <body>
@@ -1372,7 +1376,7 @@ ul.dx-lab small{color:var(--muted)}
       <div class="card" id="dx-step2" hidden>
         <h2>3. Doprecyzuj</h2>
         <p class="dx-mini" id="dx-mini"></p>
-        <p class="note">Po kilka pytań naraz – tych, które najlepiej rozdzielają czołówkę. „Nie wiem” niczego nie wyklucza.</p>
+        <p class="note">Jedno pytanie naraz – najpierw o szczegóły głównego objawu, potem o to, co najlepiej rozdziela pozostałe choroby. „Nie wiem” niczego nie wyklucza; stuknięcie odpowiedzi u góry ją cofa.</p>
         <div id="dx-qs" class="dx-qs"></div>
       </div>
       <div class="card" id="dx-step3" hidden>
@@ -2833,7 +2837,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.10';
+const APP_VERSION = '2.1.11';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -6615,6 +6619,42 @@ const DX_Q = [
   {k:'jaja', q:'Spadek nieśności, jaja o cienkiej, zdeformowanej skorupie, wodnisty białek?'},
   {k:'kal', q:'Jaki kał?', opts:[['krew', 'z krwią'], ['zielony', 'zielonkawy, wodnisty'], ['zolty', 'żółty, siarkowy'], ['bialy', 'biały, oblepiona kloaka'], ['wodnisty', 'wodnisty / mokry, bez krwi'], ['norm', 'bez zmian']]}
 ];
+// Drzewko: po głównym objawie – jego warianty. Mapa: 1 typowy obraz tej choroby, 0 możliwy; choroby spoza mapy tracą punkty.
+DX_Q.push(
+  {k:'d_pad', det:true, main:'padniecia', short:'padnięcia', q:'Jak wyglądają padnięcia?', opts:[
+    ['masowe', 'Gwałtowne i masowe – z dnia na dzień kilka procent stada, ptaki wcześniej zdrowe', {hpai:1, nd:1, chol:1, ery:0, he:0}],
+    ['fala', 'Wyraźna fala przez kilka dni, padają ptaki w dobrej kondycji, często największe', {ne:1, ibh:1, he:1, ery:1, chol:0, ibd:0, coli:0}],
+    ['piskleta', 'Głównie pisklęta, pierwsze dni i tygodnie odchowu', {pul:1, asp:1, coli:1, ibh:0, kokc:0}],
+    ['oddech', 'Padnięcia po objawach oddechowych – duszność, rzężenia', {ilt:1, ort:1, coli:1, asp:0, nd:0, hpai:0}],
+    ['chudna', 'Ptaki chudną, słabną i padają po kilku dniach choroby', {hist:1, tyf:1, kokc:1, ibd:0, coli:0}]]},
+  {k:'d_odd', det:true, main:'oddech', short:'oddech', q:'Jakie są objawy oddechowe?', opts:[
+    ['gorne', 'Kichanie, wypływ z nosa, pienisty wysięk w kącikach oczu', {ampv:1, mg:1, cor:1, ib:0, nd:0, hpai:0, ms:0}],
+    ['rzez', 'Rzężenia, kaszel, „chrapanie”, ptaki skupiają się przy grzaniu', {ib:1, mg:1, nd:1, coli:0, ort:0, ampv:0, ilt:0, ms:0}],
+    ['krew', 'Ciężka duszność z wyciąganiem szyi, kaszel z krwistym śluzem', {ilt:1, hpai:0, ort:0}],
+    ['sapanie', 'Szybki, ciężki oddech z otwartym dziobem, bez kataru', {asp:1, ort:1, chol:1, coli:0}]]},
+  {k:'d_glo', det:true, main:'glowa', short:'głowa', q:'Co dokładnie widać na głowie?', opts:[
+    ['zatoki', 'Obrzęk zatok pod okiem, wysięk z nosa', {mg:1, ampv:1, cor:1, coli:0, ib:0}],
+    ['sinica', 'Obrzęk i sinica grzebienia, dzwonków, korali; wybroczyny na skokach', {hpai:1, nd:0, chol:0, ery:0}],
+    ['dzwonki', 'Obrzęk samych dzwonków, często jednostronny i twardy', {chol:1, cor:0}],
+    ['oczy', 'Zapalenie spojówek, łzawienie, zlepione powieki', {ilt:1, mg:0, cor:0, ampv:0, ib:0}],
+    ['skora', 'Sina, pokrzywkowa, strupiejąca skóra głowy i dzwonka (indyki)', {ery:1, hpai:0}]]},
+  {k:'d_ner', det:true, main:'nerwowe', short:'objawy nerwowe', q:'Jakie są objawy nerwowe?', opts:[
+    ['drzenia', 'Drżenie głowy i szyi u piskląt, niezborność (do 4 tygodni życia)', {ae:1, nd:0}],
+    ['skret', 'Skręt szyi, chodzenie w kółko, przewracanie się', {nd:1, hpai:1, ampv:1, chol:0, asp:0}],
+    ['porazenie', 'Porażenie nóg lub skrzydeł – jedna noga w przód, druga w tył', {mar:1, nd:0}]]},
+  {k:'d_nog', det:true, main:'nogi', short:'nogi', q:'Co dzieje się z nogami?', opts:[
+    ['stawy', 'Obrzęk stawów skokowych lub podeszew, odciski na mostku', {ms:1, coli:1, chol:1, ery:0, pul:0}],
+    ['porazenie', 'Porażenie bez obrzęku – jedna noga w przód, druga w tył', {mar:1}],
+    ['piskleta', 'Pisklęta: niezborność, siedzą na skokach, drżą', {ae:1, pul:0}]]},
+  {k:'d_jaj', det:true, main:'niesnosc', short:'nieśność', q:'Jak wygląda spadek nieśności?', opts:[
+    ['skorupa', 'Jaja zdeformowane, cienka lub miękka skorupa, wodnisty białek', {ib:1, nd:1, ampv:1, hpai:0}],
+    ['szczyt', 'Cienka, przejrzysta skorupa na ostrym końcu jaja', {ms:1}],
+    ['krotki', 'Krótki spadek o 5–10%, jaja bez zmian', {ae:1, mg:0, ilt:0}],
+    ['ogolne', 'Spadek z objawami ogólnymi – osowiałość, biegunka, padnięcia', {hpai:1, nd:1, tyf:1, chol:0, coli:0, ery:0, kokc:0, cor:0, ort:0}]]},
+  {k:'d_sko', det:true, main:'skora', short:'skóra', q:'Jakie zmiany na skórze?', opts:[
+    ['mieszki', 'Powiększone mieszki piór, guzki w skórze', {mar:1}],
+    ['sina', 'Sina, pokrzywkowa, strupiejąca skóra (indyki)', {ery:1}]]}
+);
 const DX_SEK = {
   tch_krew:'Tchawica: krwotoki, krwisty śluz, czopy włóknikowe',
   tch_sluz:'Tchawica, zatoki: śluzowy lub serowaty wysięk',
@@ -6802,15 +6842,19 @@ function dxOcen(d){
   if(!out && DXS.main && !d.main.includes(DXS.main)) out = 'inny główny objaw';
   if(out) return {d, out, s:-99, why, neg};
   if(DXS.main){ s += d.main[0] === DXS.main ? 3 : 2; why.push('główny objaw'); }
+  let detOut = '';
   DX_Q.forEach(q => { const a = DXS.a[q.k]; if(!a || a === '?') return;
+    if(q.det){ if(q.main !== DXS.main) return; const o = q.opts.find(x => x[0] === a); if(!o) return; const w = o[2][d.id];
+      if(w === 1){ s += 4; why.push(o[1].split(' – ')[0].split(',')[0].toLowerCase()); } else if(w === 0) s += 1; else { s -= 5; neg.push('inny obraz: ' + q.short); detOut = `nie pasuje: ${q.short} – „${o[1].split(' – ')[0].split(',')[0].toLowerCase()}”`; } return; }
     if(q.opts){ const set = d[q.k] || []; if(set.includes(a)){ s += 2; why.push(q.opts.find(o => o[0] === a)[1]); } else { s -= 2; neg.push(q.opts.find(o => o[0] === a)[1]); } return; }
     const v = dxF(d, q.k);
-    if(a === 't'){ if(v === 1){ s += 2; why.push(DXQ_SHORT[q.k]); } else if(v === 0) s += 0.5; else { s -= 3; neg.push(DXQ_SHORT[q.k] + ' – nietypowe'); } }
+    if(a === 't'){ if(v === 1){ s += 2; why.push(DXQ_SHORT[q.k]); } else if(v === 0) s += 0.5; else { s -= 3; neg.push(DXQ_SHORT[q.k] + ' – nietypowe'); detOut = detOut || `nietypowe: ${DXQ_SHORT[q.k]}`; } }
     else if(a === 'n'){ if(v === 1){ s -= 2; neg.push('brak: ' + DXQ_SHORT[q.k]); } else if(v === -1) s += 0.5; } });
   Object.entries(DXS.sek).forEach(([k, a]) => { const v = d.sek[k];
     if(a === 't'){ if(v === 1){ s += 3; why.push('sekcja: ' + DX_SEK[k].split(':')[0].toLowerCase()); } else if(v === 0) s += 1; else { s -= 1; } }
     else if(a === 'n' && v === 1){ s -= 2; neg.push('w sekcji brak: ' + DX_SEK[k].split(':')[0].toLowerCase()); } });
   (d.war || []).forEach(k => { if(DXS.war[k]){ s += 1; why.push('sprzyja: ' + DX_WAR[k]); } });
+  if(detOut) return {d, out:detOut, s:-99, why, neg};
   return {d, out:'', s, why, neg};
 }
 const DXQ_SHORT = {szybko:'szybkie szerzenie', resp:'objawy oddechowe', krewTch:'krwisty śluz', glowa:'obrzęk głowy, zatok', sinica:'sinica grzebienia, dzwonków', nerw:'objawy nerwowe', nogi:'kulawizna, stawy', jaja:'spadek nieśności, zmienione jaja'};
@@ -6819,13 +6863,16 @@ function dxRank(){ const r = DX.map(dxOcen); const ok = r.filter(x => !x.out && 
 // najpierw pytania związane z głównym objawem, potem te, na które czołówka odpowiada najbardziej zdecydowanie (typowe vs nietypowe)
 const DX_PRIO = {padniecia:['smiert','szybko','sinica'], oddech:['krewTch','glowa','szybko'], glowa:['sinica','resp','szybko'], biegunka:['kal','smiert'], nerwowe:['nerw','nogi'], nogi:['nogi','nerw'], niesnosc:['jaja','resp'], apatia:['kal','szybko'], skora:['sinica']};
 function dxPytania(ok){
+  if(ok.length <= 1) return [];
+  const det = DX_Q.find(q => q.det && q.main === DXS.main && !DXS.a[q.k]);
+  if(det) return [det];
   const lead = ok.slice(0, 8), prio = DX_PRIO[DXS.main] || [], out = [];
-  DX_Q.forEach(q => { if(DXS.a[q.k]) return;
+  DX_Q.forEach(q => { if(q.det || DXS.a[q.k]) return;
     let score;
     if(q.opts) score = new Set(lead.map(x => (x.d[q.k] || []).join())).size > 1 ? 4 : 0;
     else { const v = lead.map(x => dxF(x.d, q.k)); score = v.includes(1) && v.some(x => x !== 1) ? v.filter(x => x !== 0).length : 0; }
     if(score > 0) out.push([score + (prio.includes(q.k) ? 20 - prio.indexOf(q.k) : 0), q]); });
-  return out.sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 1).map(x => x[1]);
 }
 function dxSekTagi(ok, all){ const t = new Set(); ok.slice(0, all ? 99 : 5).forEach(x => Object.entries(x.d.sek).forEach(([k, v]) => { if(all || v === 1) t.add(k); })); Object.keys(DXS.sek).forEach(k => t.add(k)); return Object.keys(DX_SEK).filter(k => t.has(k)); }
 // warunki w kurniku: proste granice (dyrektywa 2007/43/WE dla brojlerów: NH3 ≤ 20 ppm, CO2 ≤ 3000 ppm)
@@ -6861,11 +6908,15 @@ function dxBadaniaWP(ok){
 function dxRender(){
   const war = dxWarunki(), res = dxRank(), ok2 = res.ok, off2 = res.off;
   // pytania
-  const qs = dxPytania(ok2), done = DX_Q.filter(q => DXS.a[q.k]);
-  const odpTxt = q => { const a = DXS.a[q.k]; return a === '?' ? 'nie wiem' : q.opts ? q.opts.find(o => o[0] === a)[1] : a === 't' ? 'tak' : 'nie'; };
+  const qs = dxPytania(ok2), done = Object.keys(DXS.a).filter(k => DXS.a[k]).map(k => DX_Q.find(q => q.k === k)).filter(q => q && (!q.det || q.main === DXS.main));
+  const odpTxt = q => { const a = DXS.a[q.k]; if(a === '?') return 'nie wiem'; if(q.opts){ const t = q.opts.find(o => o[0] === a)[1]; return q.det ? t.split(' – ')[0].split(',')[0] : t; } return a === 't' ? 'tak' : 'nie'; };
   const btns = q => `<div class="dx-opts" role="group" aria-label="${esc(q.q)}">${(q.opts || [['t', 'tak'], ['n', 'nie']]).concat([['?', 'nie wiem']]).map(([v, l]) => `<button type="button" data-q="${q.k}" data-v="${v}" aria-pressed="${(DXS.a[q.k] || '') === v}">${esc(l)}</button>`).join('')}</div>`;
-  $('dx-qs').innerHTML = (done.length ? `<div class="dx-done">${done.map(q => `<button type="button" class="dx-chip" data-q="${q.k}" data-v="${DXS.a[q.k]}" title="Stuknij, żeby cofnąć odpowiedź">${esc(DXQ_SHORT[q.k] || q.q.replace(/\?$/, ''))}: <b>${esc(odpTxt(q))}</b> ✕</button>`).join('')}</div>` : '') +
-    (qs.length ? qs.map(q => `<div class="dxq"><span>${esc(q.q)}</span>${btns(q)}</div>`).join('') : '<p class="note">Pytania nie różnicują już pozostałych chorób – przejdź do sekcji i badań.</p>');
+  $('dx-qs').innerHTML = (done.length ? `<div class="dx-done">${done.map(q => `<button type="button" class="dx-chip" data-q="${q.k}" data-v="${DXS.a[q.k]}" title="Stuknij, żeby cofnąć odpowiedź">${esc(q.short || DXQ_SHORT[q.k] || q.q.replace(/\?$/, ''))}: <b>${esc(odpTxt(q))}</b> ✕</button>`).join('')}</div>` : '') +
+    `<p class="dx-ile">Zostało <b>${ok2.length}</b> ${ok2.length === 1 ? 'choroba' : ok2.length < 5 ? 'choroby' : 'chorób'} z ${DX.length} · krok ${done.length + 1}</p>` +
+    (qs.length ? qs.map(q => q.det
+      ? `<div class="dxq dxq-det"><span>${esc(q.q)}</span><div class="dx-main">${q.opts.map(([v, l]) => `<button type="button" class="dx-mb" data-q="${q.k}" data-v="${v}">${esc(l)}</button>`).join('')}<button type="button" class="dx-mb dx-skip" data-q="${q.k}" data-v="?">Nie wiem / inaczej – pomiń</button></div></div>`
+      : `<div class="dxq"><span>${esc(q.q)}</span>${btns(q)}</div>`).join('')
+      : `<p class="note">${ok2.length <= 1 ? 'Została jedna choroba.' : 'Pytania nie rozróżniają już pozostałych chorób.'} Dalej pomoże sekcja i badania.</p>`);
   const tags = dxSekTagi(ok2, S.dxSekAll);
   $('dx-sek').innerHTML = tags.map(k => `<div class="dxq"><span>${esc(DX_SEK[k])}</span><div class="dx-opts" role="group"><button type="button" data-s="${k}" data-v="t" aria-pressed="${DXS.sek[k] === 't'}">jest</button><button type="button" data-s="${k}" data-v="n" aria-pressed="${DXS.sek[k] === 'n'}">nie ma</button><button type="button" data-s="${k}" data-v="" aria-pressed="${!DXS.sek[k]}">nie oglądano</button></div></div>`).join('') +
     (S.dxSekAll ? '' : `<button type="button" class="btn small ghost" id="dx-sekall">Pokaż wszystkie zmiany (${Object.keys(DX_SEK).length})</button>`);
@@ -6906,7 +6957,7 @@ function dxZlecenie(ok){
 }
 function dxTekst(){
   const {ok} = dxRank(), sp = DXS.sp === 'kury' ? 'kury' : 'indyki', main = (DX_MAIN.find(m => m[0] === DXS.main) || [])[1] || '–';
-  const odp = DX_Q.filter(q => DXS.a[q.k] && DXS.a[q.k] !== '?').map(q => `${DXQ_SHORT[q.k] || q.q}: ${q.opts ? q.opts.find(o => o[0] === DXS.a[q.k])[1] : DXS.a[q.k] === 't' ? 'tak' : 'nie'}`);
+  const odp = DX_Q.filter(q => DXS.a[q.k] && DXS.a[q.k] !== '?' && (!q.det || q.main === DXS.main)).map(q => `${q.short || DXQ_SHORT[q.k] || q.q}: ${q.opts ? q.opts.find(o => o[0] === DXS.a[q.k])[1] : DXS.a[q.k] === 't' ? 'tak' : 'nie'}`);
   const sek = Object.entries(DXS.sek).filter(([, v]) => v === 't').map(([k]) => DX_SEK[k]);
   const lab = (S.dxLab || []).filter((r, i) => { const c = document.querySelector(`#dx-lab [data-lab="${i}"]`); return !c || c.checked; });
   return ['ZLECENIE BADAŃ LABORATORYJNYCH – projekt do uzgodnienia z lekarzem weterynarii',
@@ -6932,9 +6983,9 @@ function dxInit(){
   dxUI(); dxPane(lsGet('liczydlo.leczenie.pane') || 'dx');
   $('lc-seg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(b) dxPane(b.dataset.p); });
   $('dx-sp').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if(!b) return; DXS.sp = b.dataset.sp; dxUI(); });
-  $('dx-main').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if(!b) return; DXS.main = DXS.main === b.dataset.m ? '' : b.dataset.m; dxUI(); });
+  $('dx-main').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if(!b) return; DXS.main = DXS.main === b.dataset.m ? '' : b.dataset.m; DXS.a = {}; DXS.sek = {}; dxUI(); });
   $('lc-dx').addEventListener('click', e => {
-    const q = e.target.closest('[data-q]'); if(q){ DXS.a[q.dataset.q] = DXS.a[q.dataset.q] === q.dataset.v ? '' : q.dataset.v; dxRender(); return; }
+    const q = e.target.closest('[data-q]'); if(q){ if(DXS.a[q.dataset.q] === q.dataset.v) delete DXS.a[q.dataset.q]; else DXS.a[q.dataset.q] = q.dataset.v; dxRender(); return; }
     const s = e.target.closest('[data-s]'); if(s){ if(s.dataset.v) DXS.sek[s.dataset.s] = s.dataset.v; else delete DXS.sek[s.dataset.s]; dxRender(); return; }
     const lb = e.target.closest('[data-lek]'); if(lb){ dxPane('lek'); $('l-lek').value = lb.dataset.lek; $('l-lek').dispatchEvent(new Event('change')); if(DXS.sp && $('l-sp').querySelector(`option[value="${DXS.sp}"]`)){ $('l-sp').value = DXS.sp; $('l-sp').dispatchEvent(new Event('change')); } window.scrollTo({top:0}); return; }
     if(e.target.closest('#dx-sekall')){ S.dxSekAll = true; dxRender(); return; }

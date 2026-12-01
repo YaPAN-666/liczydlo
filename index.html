@@ -200,29 +200,29 @@ dl.kv dd{margin:0;min-width:0}
 .splash .brand .studio{font-family:"Space Grotesk",var(--f-head);font-weight:600;font-size:17px;line-height:1.05;letter-spacing:-.01em;color:#f1f6f2}
 .splash .brand .author{display:flex;align-items:center;gap:9px;font-family:var(--f-body);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cfe0d6}
 .splash .brand .author i{display:block;width:22px;height:2px;border-radius:2px;background:#e8a964}
-.splash .tap{margin-top:30px;font-size:13px;letter-spacing:.12em;color:#f1f6f2;opacity:0;animation:tapIn .6s ease 2.4s forwards,tapPulse 2.4s ease-in-out 3s infinite}
+.splash .tap{margin-top:30px;font-size:13px;letter-spacing:.12em;color:#f1f6f2;opacity:0;animation:tapIn 1s ease 4.2s forwards,tapPulse 3s ease-in-out 5.2s infinite}
 /* Strona tytułowa: pulsujące światło, iskra, odblask na napisie (kolory: --sp-*; edycja AVIPOINT ma własne) */
-.splash{overflow:hidden;--sp-a:rgba(232,169,100,.34);--sp-b:rgba(176,224,196,.16);--sp-c:rgba(241,246,242,.10);--sp-sheen:rgba(255,246,230,.95);--sp-spk:rgba(232,169,100,.9)}
+.splash{overflow:hidden;--sp-a:rgba(232,169,100,.46);--sp-b:rgba(176,224,196,.20);--sp-c:rgba(241,246,242,.14);--sp-sheen:rgba(255,246,230,.95);--sp-spk:rgba(232,169,100,.9)}
 .splash .center,.splash .brand{position:relative;z-index:1}
 .splash .sp-light{position:absolute;inset:0;pointer-events:none;z-index:0}
 .splash .sp-light i{position:absolute;left:50%;top:44%;width:min(150vw,980px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;
-  background:radial-gradient(closest-side,var(--sp-a) 0%,var(--sp-b) 38%,rgba(0,0,0,0) 72%);animation:spIn 1.6s ease .2s forwards,spPulse 4.8s ease-in-out 1.8s infinite}
-.splash .sp-light i+i{top:40%;width:min(80vw,520px);background:radial-gradient(closest-side,var(--sp-c),rgba(0,0,0,0) 70%);animation:spIn 1.2s ease .6s forwards,spPulse2 4.8s ease-in-out 2.4s infinite}
+  background:radial-gradient(closest-side,var(--sp-a) 0%,var(--sp-b) 38%,rgba(0,0,0,0) 72%);animation:spIn 2.6s ease .3s forwards,spPulse 6s ease-in-out 2.9s infinite}
+.splash .sp-light i+i{top:40%;width:min(80vw,520px);background:radial-gradient(closest-side,var(--sp-c),rgba(0,0,0,0) 70%);animation:spIn 2s ease 1s forwards,spPulse2 6s ease-in-out 3s infinite}
 @keyframes spIn{to{opacity:.75;transform:translate(-50%,-50%) scale(1)}}
-@keyframes spPulse{0%,100%{opacity:.62;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
-@keyframes spPulse2{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1.06)}50%{opacity:1;transform:translate(-50%,-50%) scale(.9)}}
-.splash .abacus{animation:abIn .9s cubic-bezier(.2,.8,.25,1) both}
+@keyframes spPulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:.25;transform:translate(-50%,-50%) scale(.8)}}
+@keyframes spPulse2{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:.2;transform:translate(-50%,-50%) scale(1.25)}}
+.splash .abacus{animation:abIn 1.5s cubic-bezier(.2,.8,.25,1) both}
 @keyframes abIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
-.splash .abacus .spk{transform-box:fill-box;transform-origin:center;animation:spkIn .7s cubic-bezier(.3,1.6,.5,1) .5s both,spkTw 4.8s ease-in-out 1.8s infinite;filter:drop-shadow(0 0 3px var(--sp-spk))}
+.splash .abacus .spk{transform-box:fill-box;transform-origin:center;animation:spkIn 1.2s cubic-bezier(.3,1.6,.5,1) .85s both,spkTw 6s ease-in-out 3s infinite;filter:drop-shadow(0 0 3px var(--sp-spk))}
 @keyframes spkIn{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:none}}
 @keyframes spkTw{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 2px var(--sp-spk))}45%{transform:scale(1.32) rotate(45deg);filter:drop-shadow(0 0 7px var(--sp-spk))}55%{transform:scale(1.32) rotate(45deg)}}
 .splash .name .sheen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:transparent;pointer-events:none;white-space:nowrap;opacity:0;
   background:linear-gradient(105deg,transparent 0 38%,var(--sp-sheen) 50%,transparent 62% 100%) no-repeat;background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text}
-.splash .name .sheen.go{animation:sheen 1.5s cubic-bezier(.4,.1,.3,1) forwards}
+.splash .name .sheen.go{animation:sheen 2.4s cubic-bezier(.4,.1,.3,1) forwards}
 @keyframes sheen{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
-.splash .name .txt.glow{animation:nmGlow 4.8s ease-in-out infinite}
-@keyframes nmGlow{0%,100%{text-shadow:0 0 0 rgba(0,0,0,0)}50%{text-shadow:0 0 28px var(--sp-a)}}
-.splash .app{animation:wetIn .8s ease 1.2s both}
+.splash .name .txt.glow{animation:nmGlow 6s ease-in-out infinite}
+@keyframes nmGlow{0%,100%{text-shadow:0 0 0 rgba(0,0,0,0)}50%{text-shadow:0 0 36px var(--sp-a),0 0 12px var(--sp-a)}}
+.splash .app{animation:wetIn 1.4s ease 2s both}
 @keyframes wetIn{from{opacity:0;letter-spacing:1.1em}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.splash .sp-light i,.splash .abacus,.splash .abacus .spk,.splash .app,.splash .name .txt.glow{animation:none!important}.splash .sp-light i{opacity:.75;transform:translate(-50%,-50%)}.splash .name .sheen{display:none}}
 @keyframes tapIn{to{opacity:.8}}
@@ -749,6 +749,49 @@ body.oglOtw{overflow:hidden}
 .qrF .qrSyg .author{display:flex;align-items:center;gap:9px;font-family:var(--f-body);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cfe0d6}
 .qrF .qrSyg .author i{display:block;width:22px;height:2px;border-radius:2px;background:#e8a964}
 @media (prefers-reduced-motion:reduce){.oglF *,.oglF{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+
+/* Leczenie – rozpoznanie */
+.lc-seg{margin:0 0 12px}
+.dx-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.dx-mb{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 .9rem/1.35 var(--f-body);cursor:pointer}
+.dx-mb[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 3px 0 0 var(--brand)}
+.dx-qs{display:grid;gap:10px}
+.dxq{display:grid;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dxq:last-child{border-bottom:0;padding-bottom:0}
+.dxq > span{font-size:.9rem}
+.dxq .seg{flex-wrap:wrap}
+.dx-c{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;background:var(--surface)}
+.dx-c[open]{border-color:var(--brand)}
+.dx-c summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;list-style:none}
+.dx-c summary::-webkit-details-marker{display:none}
+.dx-c summary b{flex:1 1 60%;font-weight:600;font-size:.92rem}
+.dx-c p{margin:6px 0 0;font-size:.86rem}
+.dx-bar{flex:0 0 100%;height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.dx-bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.dx-why{color:var(--ok)}
+.dx-neg{color:var(--muted)}
+.dx-zz{font-size:.72rem;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.dx-zz.zz-A{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.dx-zz.zz-DE,.dx-zz.zz-P{border-color:var(--warn);color:var(--ink);background:var(--warn-soft)}
+.dx-zz.zz-Z{border-color:var(--info);background:var(--info-soft);color:var(--ink)}
+.dx-off{margin-top:10px;font-size:.86rem;color:var(--muted)}
+.dx-off summary{cursor:pointer}
+ul.dx-lab{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.dx-lab .chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem}
+ul.dx-lab small{color:var(--muted)}
+.dx-opts{display:flex;flex-wrap:wrap;gap:6px}
+.dx-opts button{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:500 .86rem/1.3 var(--f-body);cursor:pointer}
+.dx-opts button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.dx-done{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dx-chip{padding:4px 10px;border:1px solid var(--brand);border-radius:999px;background:var(--brand-soft);color:var(--ink);font:400 .8rem/1.3 var(--f-body);cursor:pointer}
+.dx-chip b{font-weight:600}
+.dx-mb small{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+.dx-mini{margin:0;padding:8px 10px;border-radius:8px;background:var(--brand-soft);font-size:.86rem}
+.dx-mini:empty{display:none}
+.dx-mini a{white-space:nowrap}
+.dx-leki small{color:var(--muted)}
+.dx-lek{margin:3px 4px 0 0;padding:4px 10px;border:1px solid var(--brand);border-radius:999px;background:var(--surface);color:var(--ink);font:500 .82rem/1.3 var(--f-body);cursor:pointer}
+.dx-lek:hover{background:var(--brand-soft)}
 </style>
 </head>
 <body>
@@ -894,6 +937,7 @@ body.oglOtw{overflow:hidden}
     <div class="tabs-wrap">
     <nav class="tabs" id="tabs" aria-label="Sekcje">
       <a href="#obliczenia" data-tab="obliczenia">Obliczenia</a>
+      <a href="#leczenie" data-tab="leczenie">Leczenie</a>
       <a href="#raporty" data-tab="raporty">Raporty <span class="pill" id="rep-count">0</span></a>
       <a href="#szczepionki" data-tab="szczepionki">Szczepionki</a>
       <a href="#trasa" data-tab="trasa">Trasa</a>
@@ -1294,6 +1338,169 @@ body.oglOtw{overflow:hidden}
 </section>
 
 <!-- ============ PROGRAM SZCZEPIEŃ ============ -->
+<!-- ============ LECZENIE ============ -->
+<section class="view" id="v-leczenie" hidden>
+  <div class="seg lc-seg" id="lc-seg" role="group" aria-label="Leczenie">
+    <button type="button" data-p="dx" aria-pressed="true">Rozpoznanie</button>
+    <button type="button" data-p="lek" aria-pressed="false">Lek w wodzie</button>
+  </div>
+  <div id="lc-dx">
+  <div class="cols">
+    <div class="stack">
+      <div class="card">
+        <h2>1. Stado</h2>
+        <p class="note">Wybieraj po kolei – każda odpowiedź zawęża listę chorób po prawej (na telefonie – niżej). Baza: 23 najczęstsze choroby kur i indyków.</p>
+        <div class="row">
+          <label class="wide">Ferma (kurnik)
+            <input id="dx-ferma" type="text" autocomplete="off" placeholder="np. Nowak, kurnik 2"></label>
+        </div>
+        <div class="stack" style="gap:6px"><span class="note">Drób</span>
+          <div class="seg" id="dx-sp" role="group" aria-label="Drób"><button type="button" data-sp="kury" aria-pressed="false">Kury</button><button type="button" data-sp="indyki" aria-pressed="false">Indyki</button></div></div>
+        <div class="row">
+          <label>Wiek (dni)
+            <input id="dx-wiek" type="number" min="0" step="1" inputmode="numeric" placeholder="np. 28"></label>
+          <label>Liczba ptaków
+            <input id="dx-ile" type="number" min="1" step="1" inputmode="numeric" placeholder="np. 20000"></label>
+          <label>Padnięcia (szt./dobę)
+            <input id="dx-pad" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 40"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>2. Główny objaw zewnętrzny</h2>
+        <div class="dx-main" id="dx-main"></div>
+      </div>
+      <div class="card" id="dx-step2" hidden>
+        <h2>3. Doprecyzuj</h2>
+        <p class="dx-mini" id="dx-mini"></p>
+        <p class="note">Po kilka pytań naraz – tych, które najlepiej rozdzielają czołówkę. „Nie wiem” niczego nie wyklucza.</p>
+        <div id="dx-qs" class="dx-qs"></div>
+      </div>
+      <div class="card" id="dx-step3" hidden>
+        <h2>4. Sekcja – jeśli zrobiona</h2>
+        <p class="note">Sekcję 3–5 świeżo padłych lub chorych ptaków najlepiej zlecić lekarzowi albo laboratorium. Przy nagłych, masowych padnięciach nie otwieraj ptaków – najpierw lekarz weterynarii.</p>
+        <div id="dx-sek" class="dx-qs"></div>
+      </div>
+      <div class="card" id="dx-step4" hidden>
+        <h2>5. Warunki w kurniku, woda i pasza</h2>
+        <div class="row">
+          <label>Temperatura (°C)
+            <input id="dx-temp" type="text" inputmode="decimal" autocomplete="off" placeholder="na wysokości ptaków"></label>
+          <label>Wilgotność (%)
+            <input id="dx-wilg" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 65"></label>
+          <label>Amoniak (ppm)
+            <input id="dx-nh3" type="text" inputmode="decimal" autocomplete="off" placeholder="z miernika"></label>
+          <label>Amoniak wyczuwalny, szczypie w oczy?
+            <select id="dx-nh3o"><option value="">—</option><option value="t">tak</option><option value="n">nie</option></select></label>
+          <label>Ściółka
+            <select id="dx-sciol"><option value="">—</option><option value="sucha">sucha, luźna</option><option value="wilg">wilgotna miejscami</option><option value="mokra">mokra, zbita</option></select></label>
+          <label>Wentylacja
+            <select id="dx-wiatr"><option value="">—</option><option value="ok">bez zastrzeżeń</option><option value="duszno">duszno, kurz</option><option value="zimno">przeciągi, zimno</option></select></label>
+          <label>Spleśniała ściółka lub pasza?
+            <select id="dx-plesn"><option value="">—</option><option value="t">tak</option><option value="n">nie</option></select></label>
+          <label>Zmiana paszy w ostatnich dniach?
+            <select id="dx-pzm"><option value="">—</option><option value="t">tak</option><option value="n">nie</option></select></label>
+          <label>Kontakt z innym drobiem, wybieg, dzikie ptaki?
+            <select id="dx-wyb"><option value="">—</option><option value="t">tak</option><option value="n">nie</option></select></label>
+          <label>Badanie wody
+            <select id="dx-woda"><option value="">nie robiono</option><option value="t">zrobione – w normie</option><option value="z">zrobione – poza normą</option></select></label>
+          <label>Badanie paszy
+            <select id="dx-pasza"><option value="">nie robiono</option><option value="t">zrobione – w normie</option><option value="z">zrobione – poza normą</option></select></label>
+        </div>
+        <div class="msgs" id="dx-war-msgs" style="margin-top:10px"></div>
+      </div>
+      <div class="card" id="dx-step5" hidden>
+        <h2>6. Zlecenie badań laboratoryjnych</h2>
+        <p class="note">Materiały i badania dla najbardziej prawdopodobnych chorób – odznacz zbędne, skopiuj i uzgodnij z lekarzem weterynarii lub laboratorium.</p>
+        <div id="dx-lab"></div>
+        <div class="tools"><button class="btn" type="button" id="dx-copy">Kopiuj zlecenie</button></div>
+      </div>
+    </div>
+    <div class="stack sticky">
+      <div class="card" aria-live="polite" id="dx-wynik">
+        <div class="card-h"><h2>Możliwe choroby</h2></div>
+        <div id="dx-alarm"></div>
+        <div id="dx-res"></div>
+        <p class="note">To pomoc w zawężaniu, nie rozpoznanie. Dawkę i lek ustala lekarz weterynarii.</p>
+        <div class="tools"><button class="btn ghost" type="button" id="dx-dolek">Lek w wodzie →</button><button class="btn ghost" type="button" id="dx-reset">Od nowa</button></div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div id="lc-lek" hidden>
+  <div class="cols">
+    <div class="stack">
+      <div class="card">
+        <h2>Lek w wodzie do picia</h2>
+        <p class="note">Osobno od szczepień: ChPLW leków każą nie mieszać ich z innymi produktami, a szczepionkę podaje się w czystej wodzie. Lek liczy się na dobę – z masy ptaków i wody wypitej w ostatniej dobie.</p>
+        <div class="row">
+          <label class="wide"><span class="reqm" aria-hidden="true"></span>Lek
+            <select id="l-lek"></select></label>
+          <label>Drób
+            <select id="l-sp"></select></label>
+        </div>
+        <div class="row" id="l-inny" hidden>
+          <label class="wide">Nazwa leku
+            <input id="l-name" type="text" autocomplete="off" placeholder="z opakowania"></label>
+          <label>Produkt
+            <select id="l-unit"><option value="g">proszek (g)</option><option value="ml">płyn (ml)</option></select></label>
+          <label>Woda z lekiem trwała
+            <select id="l-tr"><option value="24">24 h</option><option value="12">12 h</option></select></label>
+          <label>Najgęstszy roztwór wg ChPLW – opcjonalnie
+            <input id="l-maxs" type="text" inputmode="decimal" autocomplete="off" placeholder="g/l albo ml/l">
+            <span class="hint">rozpuszczalność lub roztwór podstawowy</span></label>
+        </div>
+        <div class="row">
+          <label><span class="reqm" aria-hidden="true"></span>Liczba ptaków
+            <input id="l-birds" type="number" min="1" step="1" inputmode="numeric" placeholder="np. 20000"></label>
+          <label><span class="reqm" aria-hidden="true"></span>Średnia masa ptaka (kg)
+            <input id="l-mass" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 1,2">
+            <span class="hint">zważ kilkanaście ptaków</span></label>
+        </div>
+        <label><span class="reqm" aria-hidden="true"></span>Zużycie wody przez stado w ostatniej dobie (l)
+          <input id="l-water" type="text" inputmode="decimal" autocomplete="off" placeholder="z wodomierza, np. 3500">
+          <span class="hint">cała doba – lek idzie w wodzie przez całe 24 h</span></label>
+        <div class="row">
+          <label><span class="reqm" aria-hidden="true"></span><span class="lt">Dawka (<b id="l-dose-u" style="font-weight:inherit">mg/kg</b>)</span>
+            <input id="l-dose" type="text" inputmode="decimal" autocomplete="off">
+            <span class="hint" id="l-dose-hint"></span></label>
+          <label>Dni leczenia
+            <input id="l-days" type="number" min="1" step="1" inputmode="numeric">
+            <span class="hint" id="l-days-hint"></span></label>
+          <label>Początek leczenia
+            <input id="l-start" type="date"></label>
+        </div>
+        <label>Podawanie
+          <select id="l-tryb"><option value="zb">Zbiornik / beczka – cała woda z lekiem</option><option value="doz">Dozownik (%) – roztwór podstawowy</option></select></label>
+        <div id="l-doz-box" hidden>
+          <div class="row">
+            <label>Ustawienie dozownika
+              <select id="l-dset"><option value="auto">Dobierz do pojemnika</option><option value="pct">Mam ustawiony % – podaj litry</option></select></label>
+            <label id="l-pct-wrap">Ustawienie dozownika (%)
+              <input id="l-pct" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 1"></label>
+            <label id="l-buck-wrap">Pojemnik na roztwór – pojemność całkowita (l)
+              <input id="l-buck" type="text" inputmode="decimal" autocomplete="off" placeholder="60">
+              <span class="hint" id="l-buck-hint">efektywnie 90%</span></label>
+            <label>Zakres dozownika (%)
+              <input id="l-zakres" type="text" inputmode="decimal" autocomplete="off" value="0,2–5">
+              <span class="hint">z tabliczki, np. 0,2–2</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stack sticky">
+      <div class="card" aria-live="polite">
+        <div class="card-h"><h2>Wynik</h2></div>
+        <div class="msgs" id="l-need"></div>
+        <div class="tiles" id="l-tiles"></div>
+        <div class="msgs" id="l-msgs" style="margin-top:10px"></div>
+        <div id="l-steps"></div>
+        <div class="tools"><button class="btn ghost" type="button" id="l-copy">Kopiuj</button></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
 <section class="view" id="v-program" hidden>
   <div class="card">
     <h2>Program szczepień stada</h2>
@@ -2626,7 +2833,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.8';
+const APP_VERSION = '2.1.9';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -5642,8 +5849,9 @@ function opInit(){
 }
 
 /* ---------- Nawigacja i start ---------- */
-const TABS = ['obliczenia','raporty','szczepionki','trasa','program','zmiany','info'];
+const TABS = ['obliczenia','leczenie','raporty','szczepionki','trasa','program','zmiany','info'];
 function showTab(t){
+  if(t === 'leki'){ t = 'leczenie'; if(typeof dxPane === 'function') dxPane('lek'); }
   if(!TABS.includes(t)) t = 'obliczenia';
   TABS.forEach(x => { $('v-' + x).hidden = x !== t; });
   document.querySelectorAll('nav.tabs a').forEach(a => { if(a.dataset.tab === t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -5953,25 +6161,26 @@ function splashBeads(sp){
   fit(); setTimeout(fit, 150); setTimeout(fit, 600);
   if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(fit); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit); }
   const run = () => {
+    const T = 1.7;   // tempo animacji (1 = pierwotne; większe = wolniej)
     const off = W * U * 0.75;
-    rails.forEach((l, i) => l.animate([{opacity:0}, {opacity:1}], {duration:300, delay:i * 25, fill:'both'}));
+    rails.forEach((l, i) => l.animate([{opacity:0}, {opacity:1}], {duration:300 * T, delay:i * 25 * T, fill:'both'}));
     dots.forEach(({c, b}, i) => {
       const fromLeft = b.y % 2 === 0, dx = fromLeft ? -(off + b.x * U * 0.4) : (off + (W - b.x) * U * 0.4);
-      const delay = 120 + (fromLeft ? b.x : W - b.x) * 22 + (b.y * 13) % 60;
+      const delay = (120 + (fromLeft ? b.x : W - b.x) * 22 + (b.y * 13) % 60) * T;
       c.animate([{transform:`translateX(${dx}px)`, opacity:0}, {opacity:1, offset:0.2}, {transform:`translateX(${fromLeft ? 2.5 : -2.5}px)`, offset:0.82}, {transform:'translateX(0)', opacity:1}],
-        {duration:780, delay, easing:'cubic-bezier(.22,.7,.3,1)', fill:'both'});
+        {duration:780 * T, delay, easing:'cubic-bezier(.22,.7,.3,1)', fill:'both'});
     });
-    const end = 120 + W * 22 + 60 + 780;
-    setTimeout(() => { svg.animate([{opacity:1}, {opacity:0}], {duration:520, delay:380, fill:'both', easing:'ease'});
-      name.querySelector('.txt').animate([{opacity:0, filter:'blur(6px)'}, {opacity:1, filter:'blur(0)'}], {duration:520, delay:380, fill:'both', easing:'ease'}); }, end);
+    const end = (120 + W * 22 + 60 + 780) * T;
+    setTimeout(() => { svg.animate([{opacity:1}, {opacity:0}], {duration:520 * T, delay:380 * T, fill:'both', easing:'ease'});
+      name.querySelector('.txt').animate([{opacity:0, filter:'blur(6px)'}, {opacity:1, filter:'blur(0)'}], {duration:520 * T, delay:380 * T, fill:'both', easing:'ease'}); }, end);
     // po złożeniu napisu: odblask światła przez litery, potem napis „oddycha” razem ze światłem tła
-    setTimeout(() => { const sh = name.querySelector('.sheen'); if(sh) sh.classList.add('go'); }, end + 950);
-    setTimeout(() => { const t = name.querySelector('.txt'); if(t) t.classList.add('glow'); }, end + 2300);
+    setTimeout(() => { const sh = name.querySelector('.sheen'); if(sh) sh.classList.add('go'); }, end + 950 * T);
+    setTimeout(() => { const t = name.querySelector('.txt'); if(t) t.classList.add('glow'); }, end + 2300 * T);
     // koraliki liczydła w znaku wjeżdżają na pręty
     const ab = sp.querySelector('.abacus');
     if(ab) [...ab.querySelectorAll('ellipse')].forEach((e, i) => { const l = +e.getAttribute('cx') < 60;
-      e.animate([{transform:`translateX(${l ? -40 : 40}px)`, opacity:0}, {transform:'translateX(0)', opacity:1}], {duration:650, delay:250 + i * 45, easing:'cubic-bezier(.22,.7,.3,1)', fill:'both'}); });
-    return end + 900;
+      e.animate([{transform:`translateX(${l ? -40 : 40}px)`, opacity:0}, {transform:'translateX(0)', opacity:1}], {duration:650 * T, delay:(250 + i * 45) * T, easing:'cubic-bezier(.22,.7,.3,1)', fill:'both'}); });
+    return end + 900 * T;
   };
   return run;
 }
@@ -6112,6 +6321,636 @@ function storePaint(){ const el = $('i-store'); if(!el) return;
     : storeState === false ? 'aktualizacje ich nie ruszają, ale przeglądarka może je usunąć przy braku miejsca – zainstaluj aplikację i rób kopię'
     : 'aktualizacje ich nie ruszają'; }
 if(!IN_ARTIFACT) storePersist();
+
+/* ---------- Leki w wodzie do picia (osobno od szczepień – ChPLW: nie mieszać z innymi produktami) ----------
+   Wzór z ChPLW: produkt na dobę = dawka (produktu/kg m.c./dobę) × średnia masa × liczba ptaków;
+   stężenie w wodzie = produkt na dobę ÷ zużycie wody w ostatniej dobie.
+   Dozownik: roztwór podstawowy na dobę = woda × % ÷ 100; cały lek z doby idzie do tego roztworu.
+   Jednostki produktu: 'ml' (płyny) albo 'g' (proszki; dawkę podaję w mg/kg). */
+const LEK_KEY = 'liczydlo.lek.v1';
+const RPL_CHPL = 'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/';
+// gr – grupa w liście; wsk – wskazania z ChPLW (kury / indyki); dz – choroby z działu Rozpoznanie, które ChPLW wymienia wprost
+const LEKI = [
+  {id:'enro', gr:'Antybiotyki', n:'Enrofloksacyna Vet Planet 100 mg/ml', sub:'enrofloksacyna', subG:'enrofloksacyny', u:'ml', zaw:100, zawJ:'mg',
+    sp:{kury:{d:[0.1,0.1], dni:[3,5]}, indyki:{d:[0.1,0.1], dni:[3,5]}}, tr:24,
+    kar:{kury:'tkanki 7 dni', indyki:'tkanki 13 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 14 dni przed nieśnością',
+    wsk:'kury: Mycoplasma gallisepticum, M. synoviae, Avibacterium paragallinarum, Pasteurella multocida; indyki: M. gallisepticum, M. synoviae, P. multocida', dz:['mg','ms','cor','chol'],
+    dawkaTxt:'10 mg enrofloksacyny/kg m.c./dobę = 1 ml/10 kg', note:'Nie stosować profilaktycznie ani przy potwierdzonej w stadzie oporności na fluorochinolony. Wapń, magnez i glin w wodzie (twarda woda) osłabiają wchłanianie. Brak poprawy po 2–3 dniach – zmiana leku wg antybiogramu.',
+    url:RPL_CHPL + '16567/characteristic'},
+  {id:'floron', gr:'Antybiotyki', n:'Floron oral solution 100 mg/ml', sub:'florfenikol', subG:'florfenikolu', u:'ml', zaw:100, zawJ:'mg',
+    sp:{kury:{d:[0.2,0.2], dni:[3,5]}}, tr:24,
+    kar:{kury:'tkanki 5 dni'}, jaja:'nie stosować u niosek jaj konsumpcyjnych',
+    wsk:'kurczęta: E. coli, Pasteurella spp., Staphylococcus spp., Ornithobacterium rhinotracheale', dz:['coli','chol','ort'],
+    dawkaTxt:'20 mg florfenikolu/kg m.c./dobę = 0,2 ml/kg', note:'',
+    url:RPL_CHPL + '18602/characteristic'},
+  {id:'amox', gr:'Antybiotyki', n:'Amoksycylina Global Vet Health 500 mg/g', sub:'amoksycylina', subG:'amoksycyliny', u:'g', zaw:500, zawJ:'mg',
+    sp:{kury:{d:[30,30], dni:[3,5]}, indyki:{d:[30,40], dni:[3,5]}}, tr:24, maxS:5,
+    kar:{kury:'tkanki 1 dzień', indyki:'tkanki 5 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 3 tygodnie przed nieśnością',
+    wsk:'zakażenia bakteriami wrażliwymi na amoksycylinę (wskazanie ogólne – wybór wg antybiogramu)', dz:['ery'],
+    dawkaTxt:'kury 15 mg amoksycyliny/kg = 30 mg produktu/kg; indyki 15–20 mg/kg = 30–40 mg produktu/kg m.c./dobę; ciężkie przypadki 5 dni', note:'Rozpuszcza się tylko do 5 g/l i w wodzie co najmniej 20 °C – roztwór podstawowy nie gęstszy. Nie stosować przy bakteriach wytwarzających β-laktamazę.',
+    url:RPL_CHPL + '37259/characteristic'},
+  {id:'doxinyl', gr:'Antybiotyki', n:'Doxinyl 500 mg/g', sub:'doksycyklina', subG:'doksycykliny', u:'g', zaw:500, zawJ:'mg',
+    sp:{kury:{d:[40,40], dni:[5,5]}, indyki:{d:[50,50], dni:[5,5]}}, tr:24, maxS:50,
+    kar:{kury:'tkanki 5 dni', indyki:'tkanki 12 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 4 tygodnie przed nieśnością',
+    wsk:'kury i indyki: zakażenia dróg oddechowych z Mycoplasma gallisepticum', dz:['mg'],
+    dawkaTxt:'kury 20 mg doksycykliny/kg = 40 mg produktu/kg; indyki 25 mg/kg = 50 mg produktu/kg m.c./dobę', note:'Rozpuszczalność 50 g/l; stężony roztwór można podać dozownikiem. Nie stosować przy oporności stada na tetracykliny.',
+    url:RPL_CHPL + '44815/characteristic'},
+  {id:'doxivet', gr:'Antybiotyki', n:'DFV Doxivet 200 mg/ml', sub:'doksycyklina (hyklan)', subG:'hyklanu doksycykliny', u:'ml', zaw:200, zawJ:'mg',
+    sp:{kury:{d:[0.043,0.087], dni:[3,4]}}, tr:24,
+    kar:{kury:[[0.06, 'tkanki 3 dni (dawka 10 mg/kg)'], [9, 'tkanki 12 dni (dawka 20 mg/kg)']]}, jaja:'nie u niosek jaj konsumpcyjnych',
+    wsk:'kury: pastereloza (P. multocida) – dawka 0,043 ml/kg; zakażenia dróg oddechowych ORT – dawka 0,087 ml/kg', dz:['chol','ort'],
+    dawkaTxt:'pastereloza 10 mg/kg = 0,043 ml/kg; ORT 20 mg/kg = 0,087 ml/kg m.c./dobę', note:'W wodzie zasadowej wytrąca się. Nie przechowywać wody z lekiem w metalowych pojemnikach.',
+    url:RPL_CHPL + '26062/characteristic'},
+  {id:'tylan', gr:'Antybiotyki', n:'Tylan Soluble Powder', sub:'tylozyna', subG:'tylozyny', u:'g', zaw:900, zawJ:'mg',
+    sp:{kury:{d:[88,110], dni:[1,3]}, indyki:{d:[88,110], dni:[2,3]}}, tr:24, zal:[0.5,1],
+    kar:{kury:'tkanki 1 dzień', indyki:'tkanki 1 dzień'}, jaja:'nie stosować u niosek jaj konsumpcyjnych',
+    wsk:'kury i indyki: CRD i zapalenie worków powietrznych – Mycoplasma gallisepticum i M. synoviae', dz:['mg','ms'],
+    dawkaTxt:'80–100 mg tylozyny/kg m.c./dobę = 8,8–11 g produktu/100 kg', note:'Nie mieszać z innymi roztworami – wytrąca się. Brojlery 1–3 dni, kurczęta na nioski i indyki 2–3 dni.',
+    url:RPL_CHPL + '20497/characteristic'},
+  {id:'tialin', gr:'Antybiotyki', n:'Tialin 125 mg/ml', sub:'tiamulina', subG:'tiamuliny', u:'ml', zaw:125, zawJ:'mg',
+    sp:{kury:{d:[0.2,0.2], dni:[3,5]}, indyki:{d:[0.32,0.32], dni:[3,5], maxW:2}}, tr:24, maxS:500,
+    kar:{kury:'tkanki 2 dni, jaja 0 dni', indyki:'tkanki 6 dni'}, jaja:'',
+    wsk:'kury: CRD (M. gallisepticum), zapalenie worków powietrznych i błony maziowej (M. synoviae); indyki: zapalenie zatok i worków powietrznych (M. gallisepticum, M. synoviae, M. meleagridis)', dz:['mg','ms'],
+    dawkaTxt:'kury 0,2 ml/kg (25 mg/kg), indyki 0,32 ml/kg (40 mg/kg) m.c./dobę', note:'Najpierw roztwór stężony, potem docelowy. Nie podawać z monenzyną, narazyną ani salinomycyną – 7 dni przed i po leczeniu. Indyki: najwyżej 500 mg na 2 l wody (2 ml produktu/l), wyżej piją o ok. 20% mniej.',
+    url:RPL_CHPL + '40843/characteristic'},
+  {id:'trims', gr:'Antybiotyki', n:'Trimsulfasol 20/100 mg/ml', sub:'trimetoprim + sulfametoksazol', subG:'trimetoprimu z sulfametoksazolem', u:'ml', zaw:120, zawJ:'mg',
+    sp:{kury:{d:[0.375,0.375], dni:[3,3], maxW:2}}, tr:24, maxS:200,
+    kar:{kury:'tkanki 5 dni'}, jaja:'nie stosować u niosek jaj konsumpcyjnych',
+    wsk:'brojlery: kolibakterioza (E. coli), nieżyt nosa (Avibacterium paragallinarum)', dz:['coli','cor'],
+    dawkaTxt:'1 ml/2,67 kg m.c./dobę (brojlery)', note:'Powyżej 2 ml/l kury mogą nie pić (gorzki smak). Roztwór podstawowy wg ChPLW: 200 ml produktu na 1 l wody.',
+    url:RPL_CHPL + '39865/characteristic'},
+  {id:'colix', gr:'Antybiotyki', n:'Colixyme 22,5 MIU/g', sub:'kolistyna', subG:'kolistyny', u:'g', zaw:22.5, zawJ:'MIU',
+    sp:{kury:{d:[3.333,3.333], dni:[3,5]}, indyki:{d:[3.333,3.333], dni:[3,5]}}, tr:24,
+    kar:{kury:'tkanki 1 dzień, jaja 0 dni', indyki:'tkanki 1 dzień, jaja 0 dni'}, jaja:'',
+    wsk:'choroby jelitowe wywołane przez nieinwazyjne szczepy E. coli', dz:['coli'],
+    dawkaTxt:'75 000 IU kolistyny/kg m.c./dobę = 3,33 mg produktu/kg', note:'Działa tylko w jelitach – nie na posocznicę i zapalenia narządów. ChPLW dopuszcza pompę dozującą z roztworem podstawowym albo zbiornik na dobę.',
+    url:RPL_CHPL + '37932/characteristic'},
+  {id:'phenox', gr:'Antybiotyki', n:'Phenoxypen WSP 325 mg/g', sub:'fenoksymetylopenicylina', subG:'fenoksymetylopenicyliny', u:'g', zaw:325, zawJ:'mg',
+    sp:{kury:{d:[46,68], dni:[5,5]}}, tr:12, maxS:250,
+    kar:{kury:'tkanki 2 dni, jaja 0 dni'}, jaja:'',
+    wsk:'kury: zapobieganie upadkom z powodu martwiczego zapalenia jelit (Clostridium perfringens)', dz:['ne'],
+    dawkaTxt:'13,5–20 mg substancji = 46–68 mg produktu/kg m.c./dobę', note:'Woda z lekiem trwała 12 h – roztwór przygotowuje się dwa razy na dobę. Bez metalowych zbiorników i instalacji.',
+    url:RPL_CHPL + '18927/characteristic'},
+  {id:'lincocin', gr:'Antybiotyki', n:'Lincocin 400 mg/g', sub:'linkomycyna', subG:'linkomycyny', u:'g', zaw:400, zawJ:'mg',
+    sp:{kury:{d:[12.5,12.5], dni:[7,7]}}, tr:24,
+    kar:{kury:'tkanki 5 dni'}, jaja:'nie stosować u niosek jaj konsumpcyjnych',
+    wsk:'kury: martwicze zapalenie jelit (Clostridium perfringens)', dz:['ne'],
+    dawkaTxt:'5 mg linkomycyny/kg = 12,5 mg produktu/kg m.c./dobę', note:'',
+    url:RPL_CHPL + '19808/characteristic'},
+  {id:'linco', gr:'Antybiotyki', n:'Linco-Spectin 100', sub:'linkomycyna + spektynomycyna', u:'g', zaw:0, zawJ:'',
+    sp:{kury:{d:[75,75], dni:[7,7]}}, tr:24,
+    kar:{kury:'tkanki 5 dni'}, jaja:'nie u ptaków w okresie nieśności',
+    wsk:'kury: CRD wywołana przez Mycoplasma gallisepticum i E. coli (z niską śmiertelnością)', dz:['mg','coli'],
+    dawkaTxt:'16,65 mg linkomycyny + 33,35 mg spektynomycyny = 75 mg proszku/kg m.c./dobę', note:'Nie podawać razem z kaolinem i pektynami – zachować 2 h przerwy.',
+    url:RPL_CHPL + '18765/characteristic'},
+  {id:'zurit', gr:'Kokcydioza', n:'Zuritol 25 mg/ml', sub:'toltrazuryl', subG:'toltrazurylu', u:'ml', zaw:25, zawJ:'mg',
+    sp:{kury:{d:[0.28,0.28], dni:[2,2], maxW:3}}, tr:24, bezDoz:true,
+    kar:{kury:'tkanki 16 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 6 tygodni przed nieśnością',
+    wsk:'kokcydioza u młodych kur rzeźnych i kur przeznaczonych do reprodukcji', dz:['kokc'],
+    dawkaTxt:'7 mg toltrazurylu/kg m.c./dobę = 0,28 ml/kg (ok. 1,4 ml/l)', note:'ChPLW nie zaleca pompy dozującej ani wstępnego rozcieńczania – lek do zbiornika z całą wodą. Powyżej 3 ml/l tworzy się osad. Produkt silnie zasadowy.',
+    url:RPL_CHPL + '29983/characteristic'},
+  {id:'baycox', gr:'Kokcydioza', n:'Baycox 25 mg/ml', sub:'toltrazuryl', subG:'toltrazurylu', u:'ml', zaw:25, zawJ:'mg',
+    sp:{kury:{d:[0.28,0.28], dni:[2,2], maxW:3}, indyki:{d:[0.28,0.28], dni:[2,2], maxW:3}}, tr:24,
+    kar:{kury:'tkanki 14 dni', indyki:'tkanki 16 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 6 tygodni przed nieśnością',
+    wsk:'kokcydioza (Eimeria) u brojlerów, kurcząt reprodukcyjnych i indyków', dz:['kokc'],
+    dawkaTxt:'7 mg toltrazurylu/kg m.c./dobę przez 2 dni; ChPLW: 1 ml/l przez 24 h albo 3 ml/l przez 8 h dziennie', note:'pH wody do roztworu 8,5–10. Świeży roztwór codziennie.',
+    url:RPL_CHPL + '18647/characteristic'},
+  {id:'amprol', gr:'Kokcydioza', n:'Amproline 400 mg/ml', sub:'amprolium', subG:'amprolium', u:'ml', zaw:400, zawJ:'mg',
+    sp:{kury:{d:[0.05,0.05], dni:[5,7]}, indyki:{d:[0.05,0.05], dni:[5,7]}}, tr:24,
+    kar:{kury:'tkanki 0 dni, jaja 0 dni', indyki:'tkanki 0 dni, jaja 0 dni'}, jaja:'',
+    wsk:'kokcydioza jelitowa (Eimeria spp.) – kury (także nioski i stada zarodowe), indyki', dz:['kokc'],
+    dawkaTxt:'20 mg amprolium/kg = 0,5 ml/10 kg m.c./dobę', note:'Karencja zero dni – również dla jaj.',
+    url:RPL_CHPL + '39430/characteristic'},
+  {id:'sulfatyf', gr:'Kokcydioza', n:'Sulfatyf 330 mg/g', sub:'sulfachloropirazyna', subG:'sulfachloropirazyny', u:'g', zaw:330, zawJ:'mg',
+    sp:{kury:{d:[152,152], dni:[3,3]}, indyki:{d:[152,152], dni:[3,3]}}, tr:24,
+    kar:{kury:'tkanki 14 dni', indyki:'tkanki 21 dni'}, jaja:'nie u kur i indyczek jaj konsumpcyjnych',
+    wsk:'kliniczna kokcydioza (Eimeria spp., zwłaszcza E. tenella u kurcząt, E. adenoeides u indyków)', dz:['kokc'],
+    dawkaTxt:'50 mg sulfachloropirazyny sodowej = 152 mg produktu/kg m.c./dobę', note:'Nie stosować profilaktycznie ani przy odwodnieniu, chorobach wątroby i nerek.',
+    url:RPL_CHPL + '18581/characteristic'}
+];
+const lekKar = (L, sp, d) => { const k = L.kar[sp]; return Array.isArray(k) ? (k.find(([thr]) => d <= thr) || k[k.length - 1])[1] : k; };
+const LEK_SP = {kury:'Kury', indyki:'Indyki'};
+const lekGet = () => LEKI.find(x => x.id === $('l-lek').value) || null;
+// ilość produktu: ml albo g → tekst; małe ilości proszku w g z 1 miejscem, ml do 1 miejsca
+function lekIl(x, u){ if(!isNum(x)) return '–'; if(u === 'g') return x >= 1000 ? `${fmt(x / 1000, 2)} kg` : `${fmt(x, x < 10 ? 2 : 1)} g`; return x >= 1000 ? `${fmt(x / 1000, 2)} l` : `${fmt(x, x < 10 ? 2 : 1)} ml`; }
+function lekUnit(){ const L = lekGet(); return L ? L.u : $('l-unit').value === 'ml' ? 'ml' : 'g'; }
+function lekDoseUnit(u){ return u === 'ml' ? 'ml produktu/kg m.c./dobę' : 'mg produktu/kg m.c./dobę'; }
+function lekFill(){
+  const s = $('l-lek'), grs = [...new Set(LEKI.map(L => L.gr))];
+  s.innerHTML = `<option value="">— wybierz lek —</option>` + grs.map(g => `<optgroup label="${esc(g)}">${LEKI.filter(L => L.gr === g).map(L => `<option value="${L.id}">${esc(L.n)} · ${esc(L.sub)}</option>`).join('')}</optgroup>`).join('') + `<option value="inny">Inny lek – wpiszę dane z ChPLW</option>`;
+}
+// po wyborze leku: gatunki z ChPLW, dawka i dni z ChPLW (pole zostaje do poprawy – dawkę ustala lekarz)
+function lekOnPick(keepDose){
+  const L = lekGet(), inny = $('l-lek').value === 'inny';
+  $('l-inny').hidden = !inny;
+  const sps = L ? Object.keys(L.sp) : ['kury', 'indyki'], cur = $('l-sp').value;
+  $('l-sp').innerHTML = sps.map(k => `<option value="${k}">${LEK_SP[k]}</option>`).join('');
+  $('l-sp').value = sps.includes(cur) ? cur : sps[0];
+  lekSpPick(keepDose);
+}
+function lekSpPick(keepDose){
+  const L = lekGet(), u = lekUnit(), sp = L && L.sp[$('l-sp').value];
+  $('l-dose-u').textContent = u === 'ml' ? 'ml/kg m.c./dobę' : 'mg/kg m.c./dobę';
+  if(sp){
+    if(!keepDose){ $('l-dose').value = String(sp.d[0]).replace('.', ','); $('l-days').value = sp.dni[0]; }
+    $('l-dose-hint').textContent = `ChPLW: ${L.dawkaTxt}` + (sp.d[1] > sp.d[0] ? ` (zakres: ${fmtT(sp.d[0], 3)}–${fmtT(sp.d[1], 3)})` : '');
+    $('l-days-hint').textContent = `ChPLW: ${sp.dni[0] === sp.dni[1] ? sp.dni[0] : sp.dni[0] + '–' + sp.dni[1]} ${sp.dni[1] === 1 ? 'dzień' : 'dni'}`;
+  } else { $('l-dose-hint').textContent = `${u === 'ml' ? 'ml' : 'mg'} produktu na kg – z ChPLW albo zlecenia lekarza`; $('l-days-hint').textContent = ''; }
+  const bez = !!(L && L.bezDoz);
+  $('l-tryb').querySelector('option[value="doz"]').disabled = bez;
+  if(bez) $('l-tryb').value = 'zb';
+  lekTrybUI(); lekCalc();
+}
+function lekTrybUI(){ const doz = $('l-tryb').value === 'doz', auto = $('l-dset').value === 'auto';
+  $('l-doz-box').hidden = !doz; $('l-pct-wrap').hidden = !doz || auto; $('l-buck-wrap').hidden = !doz || !auto; }
+// Dozownik dla leku: ustawienie tak, żeby roztwór na dobę zmieścił się w pojemniku (90%), ale nie gęstszy,
+// niż pozwala ChPLW (rozpuszczalność / roztwór podstawowy). Gdy na dobę nie mieści się – pojemnik uzupełnia się
+// tym samym roztworem (lek rozkłada się równo, więc porcje mogą iść po kolei).
+function lekDoz(o){
+  const [min, max] = zakresDoz($('l-zakres').value), msgs = [];
+  const lim = o.u === 'ml' ? Math.min(o.maxS > 0 ? o.maxS : 1000, 1000) : o.maxS;   // płyn: nie gęściej niż sam produkt
+  const solMin = lim > 0 ? o.P / (lim * o.W) * 100 : 0;   // najniższy %, przy którym roztwór nie jest za gęsty
+  let pct;
+  if(o.auto){
+    const t = o.cap / (o.W / o.per) * 100;   // pojemnik na dobę (albo na 12 h)
+    pct = Math.floor(t * 10 + 1e-9) / 10;
+    const lo = Math.max(min, Math.ceil(solMin * 10 - 1e-9) / 10);
+    if(pct < lo) pct = lo; if(pct > max) pct = max;
+    if(lo > max) msgs.push(['bad', `Nawet przy ${fmtT(max)}% roztwór byłby gęstszy, niż pozwala ChPLW – podaj lek przez zbiornik.`]);
+  } else pct = o.pctIn;
+  if(!isNum(pct) || pct <= 0) return {pct:NaN, msgs};
+  if(!o.auto && (pct < min || pct > max)) msgs.push(['warn', `Ustawienie ${fmtT(pct)}% jest poza zakresem dozownika (${fmtT(min)}–${fmtT(max)}%).`]);
+  const tooThick = lim > 0 && pct < solMin - 1e-9;
+  if(tooThick) msgs.push(['bad', o.maxS > 0 ? `Przy ${fmtT(pct)}% roztwór miałby ${fmt(o.P / (o.W * pct / 100), 0)} ${o.u}/l – więcej niż ${fmt0(o.maxS)} ${o.u}/l z ChPLW. Ustaw co najmniej ${fmtT(Math.ceil(solMin * 10 - 1e-9) / 10)}%.`
+    : `Przy ${fmtT(pct)}% roztworu byłoby ${fmt(o.W * pct / 100, 1)} l, a samego leku ${lekIl(o.P, 'ml')} – nie zmieści się. Ustaw co najmniej ${fmtT(Math.ceil(solMin * 10 - 1e-9) / 10)}%.`]);
+  return {pct, msgs, solMin, tooThick};
+}
+function lekCalc(){
+  const L = lekGet(), inny = $('l-lek').value === 'inny', u = lekUnit(), spK = $('l-sp').value, sp = L && L.sp[spK];
+  const n = pf($('l-birds').value), m = pf($('l-mass').value), W = pf($('l-water').value), d = pf($('l-dose').value), days = pf($('l-days').value);
+  const tr = L ? L.tr : (pf($('l-tr').value) || 24), maxS = L ? L.maxS : pf($('l-maxs').value), maxW = sp ? sp.maxW : NaN;
+  const need = [];
+  if(!L && !inny) need.push(['l-lek', 'lek']);
+  if(!(n > 0)) need.push(['l-birds', 'liczbę ptaków']);
+  if(!(m > 0)) need.push(['l-mass', 'średnią masę ptaka']);
+  if(!(W > 0)) need.push(['l-water', 'zużycie wody w ostatniej dobie']);
+  if(!(d > 0)) need.push(['l-dose', 'dawkę']);
+  ['l-lek', 'l-birds', 'l-mass', 'l-water', 'l-dose'].forEach(id => { const b = $(id).closest('label'); if(b){ b.classList.add('req'); b.classList.toggle('need', need.some(x => x[0] === id)); } });
+  $('l-need').innerHTML = need.length ? `<div class="msg need">Uzupełnij: ${need.map(x => `<button type="button" class="need-go" data-f="${x[0]}">${esc(x[1])}</button>`).join(', ')} – z tego liczę lek na dobę i stężenie.</div>` : '';
+  const tiles = [], msgs = [];
+  if(need.length){ $('l-tiles').innerHTML = ''; $('l-msgs').innerHTML = ''; $('l-steps').innerHTML = ''; S.lekTxt = ''; lekSave(); return; }
+  const mass = n * m, P = d * mass / (u === 'g' ? 1000 : 1);   // produkt na dobę: ml albo g
+  const cW = P / W;                                               // ml/l albo g/l wody
+  const perBird = W / n * 1000;                                   // ml wody/ptaka/dobę
+  const name = L ? L.n : ($('l-name').value.trim() || 'lek');
+  tiles.push({k:'Lek na dobę', v:lekIl(P, u), s:`${fmtT(d, 3)} ${u === 'ml' ? 'ml' : 'mg'}/kg × ${fmt0(n)} ptaków × ${fmtT(m, 2)} kg = ${fmt0(mass)} kg`, main:true});
+  const sub = L && L.zaw > 0 ? ` · ${fmt0(cW * L.zaw * (L.zawJ === 'MIU' ? 1e6 : 1))} ${L.zawJ === 'MIU' ? 'IU' : 'mg'} ${L.subG}/l` : '';
+  tiles.push({k:'Stężenie w wodzie do picia', v:`${fmt(u === 'g' ? cW * 1000 : cW, u === 'g' ? 0 : 2)} ${u === 'g' ? 'mg' : 'ml'}/l`, s:`${lekIl(P, u)} ÷ ${fmt0(W)} l wody z ostatniej doby${sub}`});
+  if(tr === 12) tiles.push({k:'Co 12 h – świeży roztwór', v:lekIl(P / 2, u), s:`połowa dawki dobowej na ${fmt0(W / 2)} l wody; po 12 h resztę wylać`});
+  if(days > 0) tiles.push({k:`Na całe leczenie (${fmt0(days)} ${days === 1 ? 'dzień' : 'dni'})`, v:lekIl(P * days, u), s:'orientacyjnie – codziennie przelicz z wody i masy z ostatniej doby'});
+  // granice stężenia w wodzie z ChPLW
+  const cWml = cW;   // ml/l lub g/l
+  if(isNum(maxW) && cWml > maxW + 1e-9) msgs.push(['bad', `Stężenie ${fmt(cWml, 2)} ${u}/l przekracza ${fmtT(maxW)} ${u}/l z ChPLW (${L.id === 'zurit' ? 'osad' : L.id === 'trims' ? 'ptaki mogą nie pić' : 'ptaki piją mniej'}). Sprawdź zużycie wody i masę – lekarz może rozłożyć dawkę inaczej.`]);
+  if(L && L.zal){ const g = cW; if(g < L.zal[0] - 1e-9 || g > L.zal[1] + 1e-9) msgs.push(['warn', `ChPLW zaleca ${fmtT(L.zal[0])}–${fmtT(L.zal[1])} g/l, z dawki wychodzi ${fmt(g, 2)} g/l. Sprawdź masę ptaków i zużycie wody.`]); else msgs.push(['ok', `Stężenie ${fmt(g, 2)} g/l mieści się w zaleceniu ChPLW (${fmtT(L.zal[0])}–${fmtT(L.zal[1])} g/l).`]); }
+  if(sp && (d < sp.d[0] - 1e-9 || d > sp.d[1] + 1e-9)) msgs.push(['warn', `Dawka ${fmtT(d, 3)} ${lekDoseUnit(u)} jest inna niż w ChPLW (${fmtT(sp.d[0], 3)}${sp.d[1] > sp.d[0] ? '–' + fmtT(sp.d[1], 3) : ''}). Zmieniona dawka – tylko na zlecenie lekarza weterynarii.`]);
+  if(sp && days > 0 && (days < sp.dni[0] || days > sp.dni[1])) msgs.push(['warn', `Czas leczenia ${fmt0(days)} dni – ChPLW podaje ${sp.dni[0] === sp.dni[1] ? sp.dni[0] : sp.dni[0] + '–' + sp.dni[1]}.`]);
+  const kgW = W / mass;   // l wody na kg masy ciała
+  if(kgW < 0.05 || kgW > 0.5) msgs.push(['warn', `Wychodzi ${fmt(perBird, 0)} ml wody na ptaka na dobę (${fmt(kgW * 1000, 0)} ml/kg m.c.) – nietypowo. Sprawdź wodomierz, liczbę ptaków i masę.`]);
+  // podanie
+  const steps = [];
+  if($('l-tryb').value === 'doz'){
+    const auto = $('l-dset').value === 'auto', capTot = pf($('l-buck').value) > 0 ? pf($('l-buck').value) : 60, cap = capTot * POJ_EF;
+    const per = tr === 12 ? 2 : 1;
+    const D = lekDoz({auto, cap, W, P, u, maxS, per, pctIn:pf($('l-pct').value)});
+    $('l-buck-hint').textContent = `efektywnie 90%: ${fmt(cap, 1)} l` + (pf($('l-buck').value) > 0 ? '' : ' (pusto = 60 l)');
+    msgs.push(...D.msgs);
+    if(isNum(D.pct)){
+      const S1 = W * D.pct / 100, c = P / S1, Sp = S1 / per, fills = Math.ceil(Sp / cap - 1e-9);
+      tiles.push({k:'Ustaw dozownik', v:`${fmtT(D.pct)}%`, s:`${fmt(S1, 1)} l roztworu na ${fmt0(W)} l wody na dobę`, main:!D.tooThick, cls:D.tooThick ? 't-bad' : ''});
+      if(!D.tooThick){
+      tiles.push({k:'Roztwór podstawowy', v:`${fmt(c, u === 'g' ? 1 : 1)} ${u}/l`, s:`${fmt(c / 10, 2)}% ${u === 'g' ? '(w/v)' : '(v/v)'} · na każde 10 l roztworu: ${lekIl(c * 10, u)}`});
+      if(auto) tiles.push({k:'Pojemnik', v:fills <= 1 ? 'jeden na ' + (per === 2 ? '12 h' : 'dobę') : `${fills} × ${fmt(cap, 0)} l`, s:fills <= 1 ? `${fmt(Sp, 1)} l roztworu: ${lekIl(P / per, u)} + woda do ${fmt(Sp, 1)} l` : `na ${per === 2 ? '12 h' : 'dobę'} ${fmt(Sp, 1)} l – uzupełniaj pojemnik tym samym roztworem: ${fmt(cap, 0)} l wody + ${lekIl(c * cap, u)}`});
+      else tiles.push({k:'Przygotuj', v:`${fmt(Sp, 1)} l`, s:`roztworu na ${per === 2 ? '12 h' : 'dobę'}: ${lekIl(P / per, u)} + woda do ${fmt(Sp, 1)} l; pojemnik co najmniej ${fmt0(Math.ceil(Sp / POJ_EF))} l`});
+      steps.push(`Odmierz ${lekIl(P / per, u)} leku. ${maxS > 0 ? `Rozpuść najpierw w części wody – roztwór nie gęstszy niż ${fmt0(maxS)} ${u}/l.` : 'Rozpuść w części wody.'}`,
+        `Uzupełnij wodą do ${fmt(Sp, 1)} l i dokładnie wymieszaj; dozownik ustaw na ${fmtT(D.pct)}%.`);
+      }
+    }
+  } else {
+    const per = tr === 12 ? 2 : 1;
+    tiles.push({k:'Zbiornik / beczka', v:`na 100 l wody: ${lekIl(cW * 100, u)}`, s:`na ${per === 2 ? '12 h' : 'dobę'}: ${lekIl(P / per, u)} do ${fmt0(W / per)} l wody`});
+    steps.push(`Odmierz ${lekIl(P / per, u)} leku i rozpuść w części wody.`, `Wlej do zbiornika i dopełnij wodą do ${fmt0(W / per)} l; wymieszaj.`);
+  }
+  steps.push(`Woda z lekiem to jedyne źródło wody przez cały czas leczenia.`,
+    tr === 12 ? 'Po 12 h niewypitą wodę z lekiem wylej i przygotuj świeżą.' : 'Roztwór przygotowuj codziennie; po 24 h niewypitą wodę z lekiem wylej.',
+    'Codziennie przelicz dawkę z wody wypitej w ostatniej dobie i aktualnej masy ptaków.',
+    'Leku nie mieszaj ze szczepionką ani z innym lekiem. Przed szczepieniem do wody lek odstaw zwykle 24–48 h (wg ChPLW szczepionki).',
+    'Po leczeniu dokładnie wypłucz linie pojenia.');
+  if(L){ const k = lekKar(L, spK, d); const kv = k && /(\d+\s*(?:dni|dzień))/.exec(k); tiles.push({k:'Karencja – tkanki', v:kv ? kv[1] : 'wg ChPLW', s:[k, L.jaja].filter(Boolean).join(' · ') + lekKarDate(days, k), cls:'t-need'}); if(L.wsk) msgs.push(['info', 'Wskazania z ChPLW – ' + L.wsk + '.']); if(L.note) msgs.push(['info', L.note]); }
+  msgs.push(['info', 'Dawkę i czas leczenia ustala lekarz weterynarii – ChPLW daje widełki, a nie decyzję.']);
+  $('l-tiles').innerHTML = tiles.map(t => `<div class="tile${t.main ? ' main' : ''}${t.cls ? ' ' + t.cls : ''}"><span>${esc(t.k)}</span><b>${esc(t.v)}</b><small>${esc(t.s || '')}</small></div>`).join('');
+  $('l-msgs').innerHTML = msgs.map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join('');
+  $('l-steps').innerHTML = `<h4 class="steps-h">Krok po kroku</h4><ol class="steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` + (L ? `<p class="note">Źródło: <a href="${L.url}" target="_blank" rel="noopener">ChPLW ${esc(L.n)}</a></p>` : '');
+  S.lekTxt = [`Lek w wodzie – ${name}${spK ? ' (' + LEK_SP[spK] + ')' : ''}`, `${fmt0(n)} ptaków × ${fmtT(m, 2)} kg; woda ${fmt0(W)} l/dobę`]
+    .concat(tiles.map(t => `${t.k}: ${t.v}${t.s ? ' – ' + String(t.s).replace(/<[^>]+>/g, '') : ''}`)).concat(steps.map((x, i) => `${i + 1}. ${x}`)).join('\n');
+  lekSave();
+}
+function lekKarDate(days, k){
+  const st = $('l-start').value, nk = k && /(\d+)\s*dni|(\d+)\s*dzień/.exec(k);
+  if(!st || !(days > 0) || !nk) return '';
+  const kd = +(nk[1] || nk[2]), t = new Date(st + 'T12:00:00'); t.setDate(t.getDate() + days - 1 + kd + 1);
+  return ` · ubój najwcześniej ${fmtDate(`${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`)}`;
+}
+const LEK_POLA = ['l-lek', 'l-sp', 'l-birds', 'l-mass', 'l-water', 'l-dose', 'l-days', 'l-start', 'l-tryb', 'l-dset', 'l-pct', 'l-buck', 'l-zakres', 'l-name', 'l-unit', 'l-tr', 'l-maxs'];
+let lekSaveT = null;
+function lekSaveNow(){ clearTimeout(lekSaveT); lekSaveT = null; const o = {}; LEK_POLA.forEach(id => { o[id] = $(id).value; }); lsSet(LEK_KEY, o); }
+function lekSave(){ clearTimeout(lekSaveT); lekSaveT = setTimeout(lekSaveNow, 300); }
+window.addEventListener('pagehide', () => { if(lekSaveT) lekSaveNow(); });
+function lekInit(){
+  if(!$('lc-lek')) return;
+  lekFill();
+  const o = lsGet(LEK_KEY) || {};
+  ['l-lek', 'l-tryb', 'l-dset', 'l-unit', 'l-zakres'].forEach(id => { if(o[id] != null) $(id).value = o[id]; });
+  lekOnPick(true);
+  LEK_POLA.forEach(id => { if(o[id] != null && !['l-lek', 'l-tryb', 'l-dset', 'l-unit', 'l-zakres'].includes(id)) $(id).value = o[id]; });
+  if(!$('l-start').value) $('l-start').value = todayISO();
+  if(!$('l-dose').value) lekSpPick(false);
+  lekTrybUI(); lekCalc();
+  $('l-lek').addEventListener('change', () => lekOnPick(false));
+  $('l-sp').addEventListener('change', () => lekSpPick(false));
+  $('l-unit').addEventListener('change', () => lekSpPick(true));
+  ['l-tryb', 'l-dset'].forEach(id => $(id).addEventListener('change', () => { lekTrybUI(); lekCalc(); }));
+  $('lc-lek').addEventListener('input', ev => { if(!['l-lek', 'l-sp'].includes(ev.target.id)) lekCalc(); });
+  $('l-copy').addEventListener('click', () => { if(S.lekTxt) copyText(S.lekTxt); else toast('Najpierw uzupełnij dane.'); });
+}
+document.addEventListener('DOMContentLoaded', () => { try { lekInit(); } catch(e){ console.error(e); } });
+
+/* ---------- Leczenie: rozpoznanie (kreator zawężający) ----------
+   Baza chorób kur i indyków z MSD Veterinary Manual (wersja dla lekarzy) i przepisów UE/PL.
+   Pola: sp – gatunek (1 typowo, 0.5 rzadziej), wiek – [od, do] dni (null = bez granicy), main – główne objawy zewnętrzne,
+   f – cechy: 1 typowa, 0 możliwa, -1 nietypowa; kal i smiert – pasujące odpowiedzi; sek – zmiany w sekcji (1 typowa, 0 możliwa);
+   war – warunki sprzyjające; zz – 'A' (kat. A – zwalczana z urzędu), 'DE' (choroba z wykazu UE, kat. D+E), 'P' (obowiązek powiadamiania, Dz.U. 2026 poz. 288). */
+const DX_KEY = 'liczydlo.rozpoznanie.v1';
+const MSD = 'https://www.merckvetmanual.com/poultry/';
+const DX_MAIN = [
+  ['padniecia', 'Nagłe padnięcia – mało objawów'],
+  ['oddech', 'Objawy oddechowe – kaszel, rzężenia, duszność, wypływ z nosa'],
+  ['glowa', 'Obrzęk głowy lub zatok, zmiany na grzebieniu i dzwonkach'],
+  ['biegunka', 'Biegunka lub zmieniony kał'],
+  ['nerwowe', 'Objawy nerwowe – drżenia, skręt szyi, niezborność, paraliż'],
+  ['nogi', 'Kulawizna, obrzęk stawów, ptaki siedzą'],
+  ['niesnosc', 'Spadek nieśności, zmienione jaja'],
+  ['apatia', 'Osowiałość, nastroszone pióra, słaby wzrost'],
+  ['skora', 'Zmiany na skórze']
+];
+// pytania zamknięte – pokazuję tylko te, które jeszcze różnicują pozostałe choroby
+const DX_Q = [
+  {k:'szybko', q:'Choroba szybko obejmuje większość stada (1–3 dni)?'},
+  {k:'smiert', q:'Padnięcia w ostatnich dniach', opts:[['n', 'niskie – pojedyncze'], ['s', 'wyraźnie podwyższone'], ['w', 'wysokie, gwałtownie rosną']]},
+  {k:'resp', q:'Objawy oddechowe – kaszel, rzężenia, kichanie, wypływ z nosa?'},
+  {k:'krewTch', q:'Duszność z wyrzucaniem krwistego śluzu, krew na ścianach i poidłach?'},
+  {k:'glowa', q:'Obrzęk głowy, powiek albo zatok podoczodołowych?'},
+  {k:'sinica', q:'Siny lub ciemnoczerwony grzebień, dzwonki, korale; krwawe wybroczyny na skokach?'},
+  {k:'nerw', q:'Objawy nerwowe – drżenia głowy, skręt szyi, chodzenie w kółko, porażenia?'},
+  {k:'nogi', q:'Kulawizna, obrzęk stawów skokowych lub podeszew, ptaki nie wstają?'},
+  {k:'jaja', q:'Spadek nieśności, jaja o cienkiej, zdeformowanej skorupie, wodnisty białek?'},
+  {k:'kal', q:'Jaki kał?', opts:[['krew', 'z krwią'], ['zielony', 'zielonkawy, wodnisty'], ['zolty', 'żółty, siarkowy'], ['bialy', 'biały, oblepiona kloaka'], ['wodnisty', 'wodnisty / mokry, bez krwi'], ['norm', 'bez zmian']]}
+];
+const DX_SEK = {
+  tch_krew:'Tchawica: krwotoki, krwisty śluz, czopy włóknikowe',
+  tch_sluz:'Tchawica, zatoki: śluzowy lub serowaty wysięk',
+  worki:'Worki powietrzne mętne, pogrubiałe, z wysiękiem',
+  osierdzie:'Włóknikowe zapalenie osierdzia i torebki wątroby',
+  pluca_guzki:'Płuca, worki: żółtawe guzki lub płytki',
+  pluca_jednostr:'Płuco: jednostronne, włóknikowe zapalenie',
+  przedz:'Przedżołądek: wybroczyny w błonie śluzowej; krwotoczne ogniska w jelitach',
+  wybroczyny:'Wybroczyny na nasierdziu, błonach surowiczych, w mięśniach',
+  watroba_ogn:'Wątroba lub śledziona: liczne drobne ogniska martwicze',
+  watroba_tarcz:'Wątroba: duże, okrągłe, tarczowate ogniska z wgłębieniem',
+  watroba_zolta:'Wątroba powiększona, żółtawa, z krwotokami; płyn w worku osierdziowym',
+  watroba_zolc:'Wątroba obrzękła, krucha, podbarwiona żółcią; śledziona powiększona',
+  jel_balon:'Jelito cienkie rozdęte, kruche, cuchnąca treść, żółtawa pseudobłona',
+  jel_kokc:'Jelito cienkie: pogrubiała ściana, białe plamki lub wybroczyny',
+  jel_slepe_krew:'Jelita ślepe z krwią i skrzepami',
+  jel_slepe_ser:'Jelita ślepe: serowate czopy, owrzodzenia',
+  dwun_krew:'Dwunastnica przekrwiona, krew w świetle jelita',
+  sledz_marm:'Śledziona powiększona, krucha, biało nakrapiana (marmurkowata)',
+  torba:'Torba Fabrycjusza obrzękła, żółtawy wysięk lub krwotoki (u ozdrowieńców zanik)',
+  nerki:'Nerki powiększone, blade, kanaliki i moczowody pełne moczanów',
+  jajowod:'Jajowód: torbiele, zapalenie, żółtko w jamie ciała',
+  nerwy:'Nerwy obwodowe (kulszowy, ramienny) pogrubiałe, bez prążkowania; guzy w narządach',
+  zoladek:'Mięsień żołądka: szare lub białe ogniska',
+  stawy:'Stawy, pochewki ścięgien: kremowy lub serowaty wysięk',
+  skora_glowa:'Skóra głowy, dzwonka: sinica, pokrzywka, strupy'
+};
+const DX_WAR = {amoniak:'amoniak lub kurz w powietrzu', mokro:'mokra, zbita ściółka', plesn:'spleśniała ściółka lub pasza', pasza:'zmiana paszy, dużo pszenicy, jęczmienia, mączki zwierzęcej', woda:'woda złej jakości mikrobiologicznej', wybieg:'kontakt z innym drobiem, kurami, wybiegiem, dzikimi ptakami', zimno:'za zimno, przeciągi'};
+const DX = [
+  {id:'hpai', n:'Grypa ptaków (wysoce zjadliwa, HPAI)', sp:{kury:1, indyki:1}, main:['padniecia','glowa','nerwowe','oddech','biegunka','niesnosc','apatia'],
+    f:{szybko:1, resp:0, krewTch:0, glowa:1, sinica:1, nerw:0, nogi:-1, jaja:1}, kal:['zielony','wodnisty','norm'], smiert:['w'],
+    sek:{wybroczyny:1, przedz:0, tch_krew:0}, war:['wybieg'], zz:'A',
+    lab:[['Wymazy z jamy gębowo-gardłowej i kloaki', 'RT-PCR – pobiera urzędowy lekarz weterynarii']],
+    lecz:'Bez leczenia – choroba zwalczana z urzędu. Przy podejrzeniu: nie otwieraj padłych ptaków, nie wywoź próbek ani padliny, natychmiast powiadom powiatowego lekarza weterynarii.',
+    roz:'rzekomy pomór drobiu, ostra cholera drobiu, przegrzanie, brak wody', src:MSD + 'avian-influenza/avian-influenza'},
+  {id:'nd', n:'Rzekomy pomór drobiu (choroba Newcastle)', sp:{kury:1, indyki:0.5}, main:['padniecia','nerwowe','oddech','biegunka','niesnosc','glowa','apatia'],
+    f:{szybko:1, resp:1, krewTch:-1, glowa:0, sinica:0, nerw:1, nogi:0, jaja:1}, kal:['zielony','wodnisty','norm'], smiert:['s','w'],
+    sek:{przedz:1, wybroczyny:0, tch_sluz:0, jajowod:0}, war:['wybieg'], zz:'A',
+    lab:[['Wymazy z jamy gębowo-gardłowej i kloaki, narządy', 'RT-PCR z oceną zjadliwości – pobiera urzędowy lekarz weterynarii']],
+    lecz:'Bez leczenia – choroba zwalczana z urzędu. Indyki chorują łagodniej niż kury. Stada szczepione mogą mieć tylko spadek nieśności, a mimo to siać wirusa.',
+    roz:'grypa ptaków; łagodniej: zakaźne zapalenie oskrzeli, ILT, metapneumowirus, katar zakaźny, mykoplazmoza, cholera drobiu, aspergiloza', src:MSD + 'newcastle-disease-and-other-paramyxovirus-infections/newcastle-disease-in-poultry'},
+  {id:'ib', n:'Zakaźne zapalenie oskrzeli (IB)', sp:{kury:1}, main:['oddech','niesnosc','apatia','biegunka'],
+    f:{szybko:1, resp:1, krewTch:-1, glowa:0, sinica:-1, nerw:-1, nogi:-1, jaja:1}, kal:['wodnisty','norm'], smiert:['n','s'],
+    sek:{tch_sluz:1, nerki:1, jajowod:1, worki:0}, war:['zimno','amoniak'], zz:'P',
+    lab:[['Tchawica, migdałki jelit ślepych, nerki', 'RT-PCR i typowanie szczepu (gen S1)'], ['Surowica – dwie próby w odstępie 2–3 tygodni', 'ELISA lub HI']],
+    lecz:'Leki nie zmieniają przebiegu. Antybiotyk tylko na wtórne zakażenia bakteryjne. Postać nerkowa: elektrolity w wodzie, mniej białka w paszy, cieplej przy chłodzie.',
+    roz:'rzekomy pomór, metapneumowirus, ILT, mykoplazmozy, katar zakaźny, ORT', src:MSD + 'infectious-bronchitis/infectious-bronchitis-in-poultry'},
+  {id:'ilt', n:'Zakaźne zapalenie krtani i tchawicy (ILT)', sp:{kury:1, indyki:0.5}, main:['oddech','padniecia','niesnosc'],
+    f:{szybko:0, resp:1, krewTch:1, glowa:0, sinica:0, nerw:-1, nogi:-1, jaja:0}, kal:['norm'], smiert:['n','s'],
+    sek:{tch_krew:1, tch_sluz:1}, war:['wybieg'], zz:'P',
+    lab:[['Tchawica, krtań, spojówka', 'PCR; histopatologia (komórki olbrzymie, ciałka wtrętowe)']],
+    lecz:'Brak leczenia. Szczepienie i bioasekuracja; antybiotyk tylko na wtórne zakażenia.',
+    roz:'rzekomy pomór, IB, grypa ptaków, ospa (postać błonicza)', src:MSD + 'infectious-laryngotracheitis/infectious-laryngotracheitis-in-poultry'},
+  {id:'mg', n:'Mykoplazmoza MG – przewlekła choroba oddechowa; u indyków zakaźne zapalenie zatok', sp:{kury:1, indyki:1}, main:['oddech','glowa','niesnosc','apatia'],
+    f:{szybko:-1, resp:1, krewTch:-1, glowa:0, sinica:-1, nerw:-1, nogi:0, jaja:0}, fsp:{indyki:{glowa:1}}, kal:['norm'], smiert:['n','s'],
+    sek:{tch_sluz:1, worki:1, osierdzie:0}, war:['amoniak'], zz:'DE',
+    lab:[['Wymazy z rozpadliny podniebiennej, tchawicy, zatok', 'real-time PCR'], ['Surowica', 'aglutynacja płytowa lub ELISA; dodatnie potwierdzić HI']],
+    lecz:'Antybiotyki (np. tylozyna, tetracykliny) łagodzą objawy i ograniczają przenoszenie przez jajo, ale nie usuwają zakażenia. Nie działają penicyliny. Choroba z wykazu UE – w stadach hodowlanych obowiązują badania i zgłoszenie.',
+    roz:'kolibakterioza wtórna, rzekomy pomór, grypa ptaków, IB, metapneumowirus', src:MSD + 'mycoplasmosis/mycoplasma-gallisepticum-infection-in-poultry'},
+  {id:'ms', n:'Mykoplazmoza MS – zakaźne zapalenie błon maziowych', sp:{kury:1, indyki:1}, main:['nogi','oddech','niesnosc','apatia'],
+    f:{szybko:-1, resp:0, krewTch:-1, glowa:-1, sinica:0, nerw:-1, nogi:1, jaja:0}, kal:['norm'], smiert:['n'],
+    sek:{stawy:1, worki:0, tch_sluz:0}, war:[], zz:'',
+    lab:[['Wymazy ze stawów, tchawicy', 'real-time PCR'], ['Surowica', 'aglutynacja lub ELISA; potwierdzenie HI']],
+    lecz:'Antybiotyk w paszy może zapobiec zapaleniu stawów, w zaawansowanych przypadkach nie pomaga. U kur nieśnych możliwe jaja z cienką, przejrzystą skorupą na ostrym końcu.',
+    roz:'wirusowe zapalenie ścięgien, gronkowcowe zapalenie stawów, uraz, mykoplazmoza MG', src:MSD + 'mycoplasmosis/mycoplasma-synoviae-infection-in-poultry'},
+  {id:'ampv', n:'Metapneumowirus – zakaźne zapalenie nosa i tchawicy indyków (TRT), zespół obrzęku głowy kur (SHS)', sp:{kury:1, indyki:1}, main:['oddech','glowa','niesnosc','nerwowe'],
+    f:{szybko:1, resp:1, krewTch:-1, glowa:1, sinica:-1, nerw:0, nogi:-1, jaja:1}, kal:['norm'], smiert:['n','s'],
+    sek:{tch_sluz:1, worki:0, jajowod:0}, war:['amoniak','zimno'], zz:'P',
+    lab:[['Wymazy z tchawicy i rozpadliny podniebiennej – w pierwszych dniach choroby', 'RT-PCR'], ['Surowica – dwie próby', 'ELISA']],
+    lecz:'Brak leczenia wirusa. Antybiotyk tylko na wtórne zakażenia (E. coli, ORT, Bordetella), wg antybiogramu. Wentylacja, obsada, temperatura. TRT u indyków – obowiązek powiadamiania.',
+    roz:'rzekomy pomór, IB, grypa ptaków, mykoplazmozy, zakażenia bakteryjne', src:MSD + 'avian-metapneumovirus/avian-metapneumovirus'},
+  {id:'coli', n:'Kolibakterioza (E. coli)', sp:{kury:1, indyki:1}, main:['padniecia','oddech','apatia','glowa','nogi','niesnosc','biegunka'],
+    f:{szybko:0, resp:0, krewTch:-1, glowa:0, sinica:0, nerw:-1, nogi:0, jaja:0}, kal:['wodnisty','norm','zielony'], smiert:['n','s'],
+    sek:{osierdzie:1, worki:1, jajowod:0, stawy:0}, war:['amoniak','woda','mokro'], zz:'',
+    lab:[['Krew z serca, wątroba, szpik, zmienione narządy', 'posiew i antybiogram']],
+    lecz:'Antybiotyk tylko na podstawie antybiogramu – szczepy są często oporne na tetracykliny, streptomycynę i sulfonamidy. Najczęściej zakażenie wtórne – szukaj przyczyny (wirusy, mykoplazmy, amoniak, kurz). Oczyść linie pojenia, popraw wentylację i ściółkę.',
+    roz:'mykoplazmoza MG, ORT, cholera drobiu, salmonelloza', src:MSD + 'colibacillosis/colibacillosis-in-poultry'},
+  {id:'ort', n:'Ornitobakterioza (ORT)', sp:{indyki:1, kury:1}, main:['oddech','padniecia','niesnosc','apatia'],
+    f:{szybko:0, resp:1, krewTch:0, glowa:0, sinica:-1, nerw:-1, nogi:-1, jaja:0}, kal:['norm'], smiert:['n','s'],
+    sek:{pluca_jednostr:1, worki:1, osierdzie:0, tch_sluz:0}, war:['amoniak'], zz:'',
+    lab:[['Tchawica, płuca – suche wymazy (do 2 dni w 4 °C)', 'posiew, PCR, antybiogram']],
+    lecz:'Bakteria łatwo nabywa oporność – antybiotyk wg antybiogramu (wrażliwość różni się między krajami i fermami).',
+    roz:'kolibakterioza, cholera drobiu, metapneumowirus, mykoplazmozy', src:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7157751'},
+  {id:'asp', n:'Aspergiloza (zapalenie płuc piskląt)', sp:{kury:1, indyki:1}, wiek:[7, 40], main:['oddech','padniecia','apatia','nerwowe'],
+    f:{szybko:-1, resp:1, krewTch:-1, glowa:-1, sinica:0, nerw:0, nogi:-1, jaja:-1}, kal:['norm'], smiert:['s','w'],
+    sek:{pluca_guzki:1, worki:0}, war:['plesn','mokro'], zz:'',
+    lab:[['Guzki i płytki z płuc, worków powietrznych', 'posiew mykologiczny, histopatologia']],
+    lecz:'Brak skutecznego leczenia. Usuń źródło zarodników (spleśniała ściółka, pasza), wentylacja; nie przenosi się z ptaka na ptaka.',
+    roz:'zapalenia płuc bakteryjne, pulloroza (guzki), choroby oddechowe wirusowe', src:MSD + 'aspergillosis/aspergillosis-in-poultry'},
+  {id:'chol', n:'Cholera drobiu (pastereloza)', sp:{indyki:1, kury:1}, main:['padniecia','oddech','glowa','nogi','nerwowe','biegunka','apatia'],
+    f:{szybko:1, resp:0, krewTch:-1, glowa:0, sinica:0, nerw:0, nogi:0, jaja:0}, fsp:{indyki:{resp:1}}, kal:['wodnisty','zielony','norm'], smiert:['s','w'],
+    sek:{wybroczyny:1, watroba_ogn:1, pluca_jednostr:0, stawy:0}, war:['wybieg'], zz:'',
+    lab:[['Wątroba, szpik, krew z serca', 'posiew; odcisk z wątroby (dwubiegunowe pałeczki); antybiogram']],
+    lecz:'Sulfonamidy i tetracykliny zmniejszają padnięcia, ale po odstawieniu wracają. Leczenie wcześnie, wg antybiogramu. Sulfonamidów nie u niosek jaj konsumpcyjnych. Szybko usuwaj padłe ptaki.',
+    roz:'kolibakterioza, salmonelloza, ORT, różyca', src:MSD + 'fowl-cholera/fowl-cholera'},
+  {id:'cor', n:'Zakaźny katar kur (coryza)', sp:{kury:1}, main:['glowa','oddech','niesnosc'],
+    f:{szybko:0, resp:1, krewTch:-1, glowa:1, sinica:-1, nerw:-1, nogi:-1, jaja:1}, kal:['norm','wodnisty'], smiert:['n'],
+    sek:{tch_sluz:1}, war:['wybieg'], zz:'',
+    lab:[['Wymaz z zatoki podoczodołowej', 'PCR; posiew']],
+    lecz:'Stosuje się m.in. erytromycynę, oksytetracyklinę, sulfonamidy z trimetoprimem – wybór i dawka wg lekarza. Po odstawieniu leku choroba może wrócić.',
+    roz:'cholera drobiu, mykoplazmoza, ILT, rzekomy pomór, IB, grypa, metapneumowirus, niedobór witaminy A', src:MSD + 'infectious-coryza/infectious-coryza-in-chickens'},
+  {id:'kokc', n:'Kokcydioza', sp:{kury:1, indyki:1}, wiek:[7, null], wsp:{indyki:[7, 56]}, main:['biegunka','apatia','padniecia','niesnosc'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:0}, kal:['krew','wodnisty'], smiert:['n','s','w'],
+    sek:{jel_kokc:1, jel_slepe_krew:1}, war:['mokro'], zz:'',
+    lab:[['Kał zbiorczy', 'flotacja – oocysty (ich liczba słabo oddaje ciężkość)'], ['Zeskrobiny błony śluzowej jelit z sekcji', 'mikroskopia; ocena zmian w odcinkach jelita']],
+    lecz:'Lek przeciwkokcydiozowy w wodzie wg lekarza (np. toltrazuryl, amprolium). Osusz ściółkę. U kur krew w jelitach ślepych – E. tenella.',
+    roz:'martwicze zapalenie jelit, krwotoczne zapalenie jelit indyków, histomonoza', src:MSD + 'coccidiosis/coccidiosis-in-poultry'},
+  {id:'ne', n:'Martwicze zapalenie jelit (Clostridium perfringens)', sp:{kury:1, indyki:1}, wiek:[14, 35], wsp:{indyki:[49, 84]}, main:['padniecia','biegunka','apatia'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:0, nerw:-1, nogi:-1, jaja:0}, kal:['wodnisty','krew'], smiert:['s','w'],
+    sek:{jel_balon:1, jel_kokc:0}, war:['mokro','pasza'], zz:'',
+    lab:[['Zeskrobina błony śluzowej jelita', 'preparat barwiony metodą Grama'], ['Treść jelita', 'posiew beztlenowy, antybiogram'], ['Jelito', 'histopatologia']],
+    lecz:'W wodzie stosuje się m.in. penicylinę albo linkomycynę – wybór i dawka wg lekarza. Podstawa: opanować kokcydiozę, ograniczyć pszenicę, jęczmień i mączkę zwierzęcą, unikać nagłej zmiany paszy.',
+    roz:'kokcydioza (E. brunetti), wrzodziejące zapalenie jelit', src:MSD + 'necrotic-enteritis/necrotic-enteritis-in-poultry'},
+  {id:'hist', n:'Histomonoza (czarna główka)', sp:{indyki:1, kury:0.5}, main:['apatia','biegunka','padniecia'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:-1}, kal:['zolty'], smiert:['s','w'],
+    sek:{watroba_tarcz:1, jel_slepe_ser:1}, war:['wybieg'], zz:'',
+    lab:[['Wątroba i jelita ślepe', 'PCR; mikroskopia zeskrobin; histopatologia']],
+    lecz:'W UE nie ma dopuszczonych leków. Oddziel indyki od kur, odrobaczaj kury (nicień Heterakis przenosi pierwotniaka), bioasekuracja. Mimo nazwy głowa nie sinieje.',
+    roz:'kokcydioza, salmonelloza, gruźlica, białaczka', src:MSD + 'histomoniasis/histomoniasis-in-poultry'},
+  {id:'pul', n:'Pulloroza (Salmonella Pullorum)', sp:{kury:1, indyki:1}, wiek:[0, 28], main:['biegunka','padniecia','apatia','nogi'],
+    f:{szybko:0, resp:0, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:0, jaja:0}, kal:['bialy'], smiert:['s','w'],
+    sek:{pluca_guzki:1, watroba_ogn:1, jel_slepe_ser:1, stawy:0}, war:[], zz:'DE',
+    lab:[['Narządy padłych piskląt', 'posiew, identyfikacja i serotypowanie'], ['Surowica stada rodzicielskiego', 'aglutynacja (przesiew)']],
+    lecz:'Leczenie niezalecane – nie usuwa nosicielstwa. Choroba z wykazu UE – zgłoś lekarzowi weterynarii.',
+    roz:'tyfus drobiu, kolibakterioza (zapalenie pępka), aspergiloza', src:MSD + 'salmonelloses/pullorum-disease-in-poultry'},
+  {id:'tyf', n:'Tyfus drobiu (Salmonella Gallinarum)', sp:{kury:1, indyki:0.5}, main:['apatia','biegunka','padniecia','niesnosc'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:0}, kal:['wodnisty','zielony','zolty'], smiert:['s','w'],
+    sek:{watroba_zolc:1, watroba_ogn:0}, war:[], zz:'DE',
+    lab:[['Wątroba, śledziona, szpik', 'posiew i serotypowanie'], ['Surowica', 'aglutynacja (jak przy pullorozie)']],
+    lecz:'Leczenie niezalecane – celem jest usunięcie zarazka ze stada. Choroba z wykazu UE – zgłoś lekarzowi weterynarii.',
+    roz:'pulloroza, cholera drobiu, kolibakterioza', src:MSD + 'salmonelloses/fowl-typhoid'},
+  {id:'ibd', n:'Choroba Gumboro (IBD)', sp:{kury:1}, wiek:[21, 126], main:['apatia','biegunka','padniecia'],
+    f:{szybko:1, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:0, nogi:-1, jaja:-1}, kal:['wodnisty','bialy'], smiert:['s','w'],
+    sek:{torba:1, wybroczyny:0}, war:[], zz:'P',
+    lab:[['Torba Fabrycjusza', 'RT-PCR; histopatologia'], ['Surowica', 'ELISA (przeszkadzają przeciwciała matczyne)']],
+    lecz:'Brak leczenia. Choroba osłabia odporność na lata – wtórne zakażenia, słabsza odpowiedź na szczepienia.',
+    roz:'choroba Mareka, zapalenie wątroby z ciałami wtrętowymi, aflatoksykoza, stres', src:MSD + 'infectious-bursal-disease/infectious-bursal-disease-in-poultry'},
+  {id:'mar', n:'Choroba Mareka', sp:{kury:1, indyki:0.5}, wiek:[21, null], main:['nogi','nerwowe','apatia','skora'],
+    f:{szybko:-1, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:1, nogi:1, jaja:-1}, kal:['norm'], smiert:['n','s'],
+    sek:{nerwy:1}, war:[], zz:'P',
+    lab:[['Nerwy obwodowe, guzy, skóra', 'histopatologia, immunohistochemia, PCR']],
+    lecz:'Brak leczenia. Szczepienie w wylęgarni (in ovo lub w 1. dniu). Typowo jedna noga w przód, druga w tył.',
+    roz:'białaczka limfatyczna (zwykle po 14. tygodniu), retikuloendotelioza', src:MSD + 'neoplasms/marek-disease-in-poultry'},
+  {id:'ae', n:'Zakaźne zapalenie mózgu i rdzenia (AE)', sp:{kury:1, indyki:0.5}, wiek:[0, 28], main:['nerwowe','nogi','niesnosc'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:1, nogi:0, jaja:0}, kal:['norm'], smiert:['n','s'],
+    sek:{zoladek:0}, war:[], zz:'P',
+    lab:[['Mózg; dwunastnica z trzustką', 'RT-PCR, immunohistochemia'], ['Surowica', 'ELISA']],
+    lecz:'Brak leczenia; chore pisklęta zwykle się usypia. Szczepienie stad rodzicielskich. U niosek krótki spadek nieśności o 5–10% bez zmian skorupy.',
+    roz:'encefalomalacja (niedobór witaminy E), choroba Mareka, rzekomy pomór', src:MSD + 'avian-encephalomyelitis/avian-encephalomyelitis'},
+  {id:'he', n:'Krwotoczne zapalenie jelit indyków (HE)', sp:{indyki:1}, wiek:[28, 84], main:['padniecia','biegunka','apatia'],
+    f:{szybko:1, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:-1}, kal:['krew'], smiert:['s','w'],
+    sek:{dwun_krew:1, sledz_marm:1}, war:[], zz:'',
+    lab:[['Śledziona, jelito', 'PCR; histopatologia'], ['Surowica – dwie próby w odstępie 3 tygodni', 'ELISA']],
+    lecz:'Brak leczenia wirusa. Po 10–14 dniach możliwy drugi szczyt padnięć z zakażeń wtórnych – antybiotyk wg antybiogramu. Szczepienie w 4.–5. tygodniu.',
+    roz:'kokcydioza, martwicze zapalenie jelit', src:MSD + 'hemorrhagic-enteritis-and-marble-spleen-disease/hemorrhagic-enteritis-and-marble-spleen-disease-in-poultry'},
+  {id:'ibh', n:'Zapalenie wątroby z ciałami wtrętowymi (IBH, adenowirus)', sp:{kury:1}, wiek:[4, 42], main:['padniecia','apatia','biegunka'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:-1}, kal:['zielony','zolty'], smiert:['s','w'],
+    sek:{watroba_zolta:1, wybroczyny:0}, war:[], zz:'',
+    lab:[['Wątroba, serce', 'histopatologia (ciałka wtrętowe w jądrach), PCR']],
+    lecz:'Brak leczenia; antybiotyk tylko na wtórne zakażenia. Szczepienie stad rodzicielskich.',
+    roz:'choroba Gumboro (immunosupresja), zatrucia', src:MSD + 'inclusion-body-hepatitis-and-hydropericardium-syndrome/inclusion-body-hepatitis-and-hepatitis-hydropericardium-syndrome-in-poultry'},
+  {id:'ery', n:'Różyca (Erysipelothrix)', sp:{indyki:1, kury:0.5}, main:['padniecia','skora','glowa','nogi','apatia','niesnosc','biegunka'],
+    f:{szybko:0, resp:-1, krewTch:-1, glowa:0, sinica:1, nerw:-1, nogi:0, jaja:0}, kal:['wodnisty','norm'], smiert:['s','w'],
+    sek:{skora_glowa:1, wybroczyny:1}, war:[], zz:'', zoon:true,
+    lab:[['Wątroba, śledziona, szpik', 'odcisk (Gram-dodatnie pałeczki); posiew, PCR']],
+    lecz:'Lek z wyboru: penicylina krótko działająca – dawka wg lekarza. Szczepienie stad zagrożonych. Zoonoza – praca w rękawicach, uwaga na skaleczenia.',
+    roz:'cholera drobiu, kolibakterioza, salmonelloza', src:MSD + 'erysipelas/erysipelas-in-poultry'}
+];
+const DX_ZZ = {A:'Choroba kategorii A – zwalczana z urzędu', DE:'Choroba z wykazu UE (kat. D+E) – zgłoszenie', P:'Obowiązek powiadamiania (Dz.U. 2026 poz. 288)'};
+const DX_SRC_ZZ = 'https://eur-lex.europa.eu/eli/reg_impl/2018/1882/2024-02-01/eng/pdf', DX_SRC_P = 'https://api.sejm.gov.pl/eli/acts/DU/2026/288/text.pdf';
+let DXS = {sp:'', wiek:'', main:'', a:{}, sek:{}, war:{}, woda:'', pasza:'', ile:'', pad:'', ferma:''};
+function dxSave(){ lsSet(DX_KEY, DXS); }
+function dxF(d, k){ const o = d.fsp && d.fsp[DXS.sp]; return o && k in o ? o[k] : (d.f[k] ?? 0); }
+function dxWiek(d){ return (d.wsp && d.wsp[DXS.sp]) || d.wiek || null; }
+// ocena jednej choroby: odrzucenie (gatunek, wiek, główny objaw) albo punkty z odpowiedzi
+function dxOcen(d){
+  const why = [], neg = []; let s = 0, out = '';
+  if(DXS.sp && !d.sp[DXS.sp]) out = `nie dotyczy: ${DXS.sp}`;
+  else if(DXS.sp && d.sp[DXS.sp] < 1){ s -= 1; neg.push(`u ${DXS.sp === 'kury' ? 'kur' : 'indyków'} rzadziej`); }
+  const w = pf(DXS.wiek), r = dxWiek(d);
+  if(!out && isNum(w) && r){ const [a, b] = r;
+    if((a != null && w < a * 0.5) || (b != null && w > b * 1.5)) out = `wiek ${fmt0(w)} d – choroba typowo ${a != null ? a : 0}–${b != null ? b + ' d' : '…'}`;
+    else if((a != null && w < a) || (b != null && w > b)){ s -= 2; neg.push(`wiek na skraju (typowo ${a ?? 0}–${b ?? '…'} d)`); }
+    else { s += 1; why.push('wiek pasuje'); } }
+  if(!out && DXS.main && !d.main.includes(DXS.main)) out = 'inny główny objaw';
+  if(out) return {d, out, s:-99, why, neg};
+  if(DXS.main){ s += d.main[0] === DXS.main ? 3 : 2; why.push('główny objaw'); }
+  DX_Q.forEach(q => { const a = DXS.a[q.k]; if(!a || a === '?') return;
+    if(q.opts){ const set = d[q.k] || []; if(set.includes(a)){ s += 2; why.push(q.opts.find(o => o[0] === a)[1]); } else { s -= 2; neg.push(q.opts.find(o => o[0] === a)[1]); } return; }
+    const v = dxF(d, q.k);
+    if(a === 't'){ if(v === 1){ s += 2; why.push(DXQ_SHORT[q.k]); } else if(v === 0) s += 0.5; else { s -= 3; neg.push(DXQ_SHORT[q.k] + ' – nietypowe'); } }
+    else if(a === 'n'){ if(v === 1){ s -= 2; neg.push('brak: ' + DXQ_SHORT[q.k]); } else if(v === -1) s += 0.5; } });
+  Object.entries(DXS.sek).forEach(([k, a]) => { const v = d.sek[k];
+    if(a === 't'){ if(v === 1){ s += 3; why.push('sekcja: ' + DX_SEK[k].split(':')[0].toLowerCase()); } else if(v === 0) s += 1; else { s -= 1; } }
+    else if(a === 'n' && v === 1){ s -= 2; neg.push('w sekcji brak: ' + DX_SEK[k].split(':')[0].toLowerCase()); } });
+  (d.war || []).forEach(k => { if(DXS.war[k]){ s += 1; why.push('sprzyja: ' + DX_WAR[k]); } });
+  return {d, out:'', s, why, neg};
+}
+const DXQ_SHORT = {szybko:'szybkie szerzenie', resp:'objawy oddechowe', krewTch:'krwisty śluz', glowa:'obrzęk głowy, zatok', sinica:'sinica grzebienia, dzwonków', nerw:'objawy nerwowe', nogi:'kulawizna, stawy', jaja:'spadek nieśności, zmienione jaja'};
+function dxRank(){ const r = DX.map(dxOcen); const ok = r.filter(x => !x.out && x.s > -5).sort((a, b) => b.s - a.s); const off = r.filter(x => x.out || x.s <= -5); return {ok, off}; }
+// pytania, które jeszcze coś zmieniają: różne wartości u pozostałych chorób
+// najpierw pytania związane z głównym objawem, potem te, na które czołówka odpowiada najbardziej zdecydowanie (typowe vs nietypowe)
+const DX_PRIO = {padniecia:['smiert','szybko','sinica'], oddech:['krewTch','glowa','szybko'], glowa:['sinica','resp','szybko'], biegunka:['kal','smiert'], nerwowe:['nerw','nogi'], nogi:['nogi','nerw'], niesnosc:['jaja','resp'], apatia:['kal','szybko'], skora:['sinica']};
+function dxPytania(ok){
+  const lead = ok.slice(0, 8), prio = DX_PRIO[DXS.main] || [], out = [];
+  DX_Q.forEach(q => { if(DXS.a[q.k]) return;
+    let score;
+    if(q.opts) score = new Set(lead.map(x => (x.d[q.k] || []).join())).size > 1 ? 4 : 0;
+    else { const v = lead.map(x => dxF(x.d, q.k)); score = v.includes(1) && v.some(x => x !== 1) ? v.filter(x => x !== 0).length : 0; }
+    if(score > 0) out.push([score + (prio.includes(q.k) ? 20 - prio.indexOf(q.k) : 0), q]); });
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+}
+function dxSekTagi(ok, all){ const t = new Set(); ok.slice(0, all ? 99 : 5).forEach(x => Object.entries(x.d.sek).forEach(([k, v]) => { if(all || v === 1) t.add(k); })); Object.keys(DXS.sek).forEach(k => t.add(k)); return Object.keys(DX_SEK).filter(k => t.has(k)); }
+// warunki w kurniku: proste granice (dyrektywa 2007/43/WE dla brojlerów: NH3 ≤ 20 ppm, CO2 ≤ 3000 ppm)
+function dxWarunki(){
+  const msgs = [], t = pf($('dx-temp').value), h = pf($('dx-wilg').value), nh = pf($('dx-nh3').value), w = pf(DXS.wiek);
+  const war = {};
+  if(isNum(nh) && nh > 20){ msgs.push(['warn', `Amoniak ${fmt0(nh)} ppm – powyżej 20 ppm (dyrektywa 2007/43/WE). Drażni drogi oddechowe, sprzyja kolibakteriozie i wirusom oddechowym.`]); war.amoniak = 1; }
+  if($('dx-nh3o').value === 't'){ war.amoniak = 1; if(!(nh > 20)) msgs.push(['warn', 'Amoniak wyczuwalny, szczypie w oczy – zwykle znaczy ponad 20 ppm. Zmierz i popraw wentylację.']); }
+  if(isNum(h) && h > 70){ msgs.push(['warn', `Wilgotność ${fmt0(h)}% – powyżej 70% ściółka wilgotnieje: sprzyja kokcydiozie, martwiczemu zapaleniu jelit, E. coli.`]); war.mokro = 1; }
+  if(isNum(h) && h < 40){ msgs.push(['info', `Wilgotność ${fmt0(h)}% – bardzo sucho, dużo kurzu: drażni drogi oddechowe.`]); war.amoniak = 1; }
+  if(isNum(t) && isNum(w)){ const lo = w <= 7 ? 28 : w <= 21 ? 24 : w <= 35 ? 20 : 16, hi = w <= 7 ? 34 : w <= 21 ? 31 : 28;
+    if(t < lo){ msgs.push(['warn', `Temperatura ${fmtT(t, 1)} °C – za zimno dla ptaków w wieku ${fmt0(w)} d (orientacyjnie co najmniej ${lo} °C; dokładnie wg poradnika linii).`]); war.zimno = 1; }
+    else if(t > hi) msgs.push(['warn', `Temperatura ${fmtT(t, 1)} °C – za ciepło dla ptaków w wieku ${fmt0(w)} d (orientacyjnie do ${hi} °C). Przegrzanie samo w sobie daje padnięcia.`]); }
+  const sc = $('dx-sciol').value; if(sc === 'mokra'){ war.mokro = 1; msgs.push(['warn', 'Mokra, zbita ściółka – sprzyja kokcydiozie, martwiczemu zapaleniu jelit, E. coli, a po przeschnięciu – pleśni (aspergiloza).']); }
+  if($('dx-wiatr').value === 'zimno'){ war.zimno = 1; msgs.push(['info', 'Przeciągi, zimno – nasilają choroby oddechowe (IB, metapneumowirus).']); }
+  if($('dx-wiatr').value === 'duszno') war.amoniak = 1;
+  if($('dx-plesn').value === 't'){ war.plesn = 1; msgs.push(['warn', 'Spleśniała ściółka lub pasza – źródło Aspergillus i mykotoksyn. Usuń, nie poruszaj kurzu przy ptakach.']); }
+  if($('dx-pzm').value === 't') war.pasza = 1;
+  if($('dx-wyb').value === 't') war.wybieg = 1;
+  DXS.war = war;
+  return msgs;
+}
+function dxBadaniaWP(ok){
+  const top = ok.slice(0, 4).map(x => x.d.id), msgs = [], woda = DXS.woda, pasza = DXS.pasza;
+  const potrzWoda = top.some(i => ['coli', 'ne', 'kokc', 'ib'].includes(i)) || DXS.main === 'biegunka';
+  const potrzPasza = top.some(i => ['ne', 'asp', 'ibd', 'ibh'].includes(i)) || DXS.war.plesn || DXS.war.pasza;
+  if(potrzWoda && woda !== 't') msgs.push(['warn', 'Zbadaj wodę: bakteriologia (E. coli, ogólna liczba bakterii), pH, twardość (wapń, magnez), żelazo, mangan, azotany i azotyny; pobierz z początku i z końca linii pojenia. Twarda woda osłabia też niektóre leki (enrofloksacyna, kolistyna, doksycyklina).']);
+  if(potrzPasza && pasza !== 't') msgs.push(['warn', 'Zbadaj paszę: mykotoksyny (aflatoksyny, DON, ochratoksyna), pleśń i wilgotność; przy problemach z jelitami – skład (pszenica, jęczmień, mączka zwierzęca). Zachowaj próbkę z każdej dostawy.']);
+  if(woda === 'z') msgs.push(['bad', 'Wynik badania wody poza normą – popraw wodę (płukanie linii, dezynfekcja, uzdatnianie) przed leczeniem; lek w złej wodzie działa słabiej.']);
+  if(pasza === 'z') msgs.push(['bad', 'Wynik badania paszy poza normą – skontaktuj się z wytwórnią; przy mykotoksynach zmień partię.']);
+  return msgs;
+}
+function dxRender(){
+  const war = dxWarunki(), res = dxRank(), ok2 = res.ok, off2 = res.off;
+  // pytania
+  const qs = dxPytania(ok2), done = DX_Q.filter(q => DXS.a[q.k]);
+  const odpTxt = q => { const a = DXS.a[q.k]; return a === '?' ? 'nie wiem' : q.opts ? q.opts.find(o => o[0] === a)[1] : a === 't' ? 'tak' : 'nie'; };
+  const btns = q => `<div class="dx-opts" role="group" aria-label="${esc(q.q)}">${(q.opts || [['t', 'tak'], ['n', 'nie']]).concat([['?', 'nie wiem']]).map(([v, l]) => `<button type="button" data-q="${q.k}" data-v="${v}" aria-pressed="${(DXS.a[q.k] || '') === v}">${esc(l)}</button>`).join('')}</div>`;
+  $('dx-qs').innerHTML = (done.length ? `<div class="dx-done">${done.map(q => `<button type="button" class="dx-chip" data-q="${q.k}" data-v="${DXS.a[q.k]}" title="Stuknij, żeby cofnąć odpowiedź">${esc(DXQ_SHORT[q.k] || q.q.replace(/\?$/, ''))}: <b>${esc(odpTxt(q))}</b> ✕</button>`).join('')}</div>` : '') +
+    (qs.length ? qs.map(q => `<div class="dxq"><span>${esc(q.q)}</span>${btns(q)}</div>`).join('') : '<p class="note">Pytania nie różnicują już pozostałych chorób – przejdź do sekcji i badań.</p>');
+  const tags = dxSekTagi(ok2, S.dxSekAll);
+  $('dx-sek').innerHTML = tags.map(k => `<div class="dxq"><span>${esc(DX_SEK[k])}</span><div class="dx-opts" role="group"><button type="button" data-s="${k}" data-v="t" aria-pressed="${DXS.sek[k] === 't'}">jest</button><button type="button" data-s="${k}" data-v="n" aria-pressed="${DXS.sek[k] === 'n'}">nie ma</button><button type="button" data-s="${k}" data-v="" aria-pressed="${!DXS.sek[k]}">nie oglądano</button></div></div>`).join('') +
+    (S.dxSekAll ? '' : `<button type="button" class="btn small ghost" id="dx-sekall">Pokaż wszystkie zmiany (${Object.keys(DX_SEK).length})</button>`);
+  $('dx-mini').innerHTML = DXS.sp && DXS.main && ok2.length ? `Teraz najbardziej pasuje: <b>${ok2.slice(0, 3).map(x => esc(x.d.n.split(' (')[0].split(' – ')[0])).join(' · ')}</b> <a href="#dx-wynik" class="dx-go">wszystkie ↓</a>` : '';
+  // wynik
+  // alarm tylko gdy choroba kat. A prowadzi albo są gwałtowne padnięcia przy chorobie kat. A w czołówce
+  const topA = ok2.slice(0, 3).some(x => x.d.zz === 'A');
+  const alarm = (ok2[0] && ok2[0].d.zz === 'A') || (topA && (DXS.a.smiert === 'w' || DXS.a.sinica === 't' || (DXS.a.szybko === 't' && DXS.a.smiert === 's')));
+  $('dx-alarm').innerHTML = alarm ? `<div class="msg bad"><b>Możliwa choroba zwalczana z urzędu (grypa ptaków, rzekomy pomór).</b> Nie rób sekcji na fermie, nie wywoź padłych ani próbek, nie przemieszczaj ptaków i jaj. Natychmiast powiadom powiatowego lekarza weterynarii – to obowiązek prawny.</div>` : '';
+  const max = ok2.length ? Math.max(1, ok2[0].s) : 1;
+  const zzTxt = d => d.zz ? `<span class="dx-zz zz-${d.zz}">${esc(DX_ZZ[d.zz])}</span>` : '';
+  $('dx-res').innerHTML = !DXS.sp ? '<p class="note">Wybierz drób, wiek i główny objaw – lista chorób będzie się zawężać z każdą odpowiedzią.</p>'
+    : `<p class="note">Pasuje: <b>${ok2.length}</b> z ${DX.length}. Ranking to podpowiedź do rozmowy z lekarzem – rozpoznanie potwierdza badanie laboratoryjne.</p>` +
+    ok2.slice(0, 8).map((x, i) => `<details class="dx-c"${i === 0 ? ' open' : ''}><summary><span class="dx-bar"><i style="width:${Math.max(6, Math.min(100, x.s / max * 100)).toFixed(0)}%"></i></span><b>${esc(x.d.n)}</b>${zzTxt(x.d)}${x.d.zoon ? '<span class="dx-zz zz-Z">zoonoza</span>' : ''}</summary>
+      ${x.why.length ? `<p class="dx-why">Za: ${esc([...new Set(x.why)].join(', '))}</p>` : ''}${x.neg.length ? `<p class="dx-neg">Przeciw: ${esc([...new Set(x.neg)].join(', '))}</p>` : ''}
+      <p><b>Postępowanie:</b> ${esc(x.d.lecz)}</p>${dxLeki(x.d)}<p class="note">Różnicować: ${esc(x.d.roz)}. Źródło: <a href="${x.d.src}" target="_blank" rel="noopener">MSD Veterinary Manual</a>${x.d.zz === 'P' ? ` · <a href="${DX_SRC_P}" target="_blank" rel="noopener">Dz.U. 2026 poz. 288</a>` : x.d.zz ? ` · <a href="${DX_SRC_ZZ}" target="_blank" rel="noopener">rozp. (UE) 2018/1882</a>` : ''}</p></details>`).join('') +
+    (off2.length ? `<details class="dx-off"><summary>Odrzucone (${off2.length})</summary><ul class="list">${off2.map(x => `<li>${esc(x.d.n)} – ${esc(x.out || [...new Set(x.neg)].slice(0, 2).join(', '))}</li>`).join('')}</ul></details>` : '');
+  $('dx-war-msgs').innerHTML = war.concat(dxBadaniaWP(ok2)).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join('');
+  dxZlecenie(ok2);
+  $('dx-step2').hidden = $('dx-step3').hidden = $('dx-step4').hidden = $('dx-step5').hidden = !DXS.sp || !DXS.main;
+  dxSave();
+}
+// zlecenie badań: materiały i badania z 3 najwyżej ocenionych chorób, do zaznaczenia
+// leki z bazy, których ChPLW wymienia tę chorobę (dla wybranego gatunku)
+function dxLeki(d){
+  if(typeof LEKI === 'undefined') return '';
+  const L = LEKI.filter(l => (l.dz || []).includes(d.id) && (!DXS.sp || l.sp[DXS.sp]));
+  return L.length ? `<p class="dx-leki"><b>Leki z bazy wskazane w ChPLW${DXS.sp ? ' (' + DXS.sp + ')' : ''}:</b> ${L.map(l => `<button type="button" class="dx-lek" data-lek="${l.id}">${esc(l.n)}</button>`).join(' ')}<br><small>Wybór leku i dawki – lekarz weterynarii${L.some(l => l.gr === 'Antybiotyki') ? ', antybiotyk najlepiej po antybiogramie' : ''}.</small></p>` : '';
+}
+function dxZlecenie(ok){
+  const top = ok.filter((x, i) => i < 3 && x.s > 0), rows = [], seen = new Set();
+  top.forEach(x => x.d.lab.forEach(([m, t]) => { const k = m + '|' + t; if(!seen.has(k)){ seen.add(k); rows.push({m, t, d:x.d.n}); } }));
+  rows.push({m:'Kilka padłych lub chorych ptaków (świeże, schłodzone)', t:'sekcja w laboratorium, posiew z antybiogramem', d:'ogólnie'});
+  const zz = top.some(x => x.d.zz === 'A');
+  $('dx-lab').innerHTML = !DXS.sp || !DXS.main ? '' : zz ? '<div class="msg bad">Przy podejrzeniu choroby kategorii A próbki pobiera wyłącznie urzędowy lekarz weterynarii.</div>' :
+    `<ul class="dx-lab">${rows.map((r, i) => `<li><label class="chk"><input type="checkbox" data-lab="${i}" checked> <span><b>${esc(r.m)}</b> – ${esc(r.t)}<small> (${esc(r.d)})</small></span></label></li>`).join('')}</ul>`;
+  S.dxLab = rows;
+}
+function dxTekst(){
+  const {ok} = dxRank(), sp = DXS.sp === 'kury' ? 'kury' : 'indyki', main = (DX_MAIN.find(m => m[0] === DXS.main) || [])[1] || '–';
+  const odp = DX_Q.filter(q => DXS.a[q.k] && DXS.a[q.k] !== '?').map(q => `${DXQ_SHORT[q.k] || q.q}: ${q.opts ? q.opts.find(o => o[0] === DXS.a[q.k])[1] : DXS.a[q.k] === 't' ? 'tak' : 'nie'}`);
+  const sek = Object.entries(DXS.sek).filter(([, v]) => v === 't').map(([k]) => DX_SEK[k]);
+  const lab = (S.dxLab || []).filter((r, i) => { const c = document.querySelector(`#dx-lab [data-lab="${i}"]`); return !c || c.checked; });
+  return ['ZLECENIE BADAŃ LABORATORYJNYCH – projekt do uzgodnienia z lekarzem weterynarii',
+    `Ferma: ${$('dx-ferma').value || '–'}    Data: ${fmtDate(todayISO())}`,
+    `Drób: ${sp}, wiek ${DXS.wiek || '–'} d, liczba ptaków ${$('dx-ile').value || '–'}, padnięcia ${$('dx-pad').value || '–'}`,
+    `Główny objaw: ${main}`, odp.length ? 'Objawy: ' + odp.join('; ') : '', sek.length ? 'Sekcja: ' + sek.join('; ') : '',
+    'Podejrzenie (kolejność wg aplikacji): ' + ok.slice(0, 3).map(x => x.d.n).join('; '),
+    'Materiał i badania:', ...lab.map(r => `– ${r.m}: ${r.t}`),
+    `Woda badana: ${DXS.woda === 't' ? 'tak, w normie' : DXS.woda === 'z' ? 'tak, poza normą' : 'nie'}; pasza badana: ${DXS.pasza === 't' ? 'tak, w normie' : DXS.pasza === 'z' ? 'tak, poza normą' : 'nie'}`].filter(Boolean).join('\n');
+}
+function dxReset(){ S.dxSekAll = false; DXS = {sp:DXS.sp, wiek:DXS.wiek, main:'', a:{}, sek:{}, war:{}, woda:'', pasza:''}; ['dx-temp','dx-wilg','dx-nh3'].forEach(id => $(id).value = ''); ['dx-nh3o','dx-sciol','dx-wiatr','dx-plesn','dx-pzm','dx-wyb','dx-woda','dx-pasza'].forEach(id => $(id).value = ''); dxUI(); }
+function dxUI(){
+  document.querySelectorAll('#dx-sp [data-sp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sp === DXS.sp)));
+  $('dx-main').innerHTML = DX_MAIN.filter(([k]) => !DXS.main || DXS.main === k).map(([k, l]) => `<button type="button" class="dx-mb" data-m="${k}" aria-pressed="${DXS.main === k}">${esc(l)}${DXS.main === k ? '<small>zmień ✕</small>' : ''}</button>`).join('');
+  $('dx-wiek').value = DXS.wiek || '';
+  dxRender();
+}
+function dxPane(p){ document.querySelectorAll('#lc-seg [data-p]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p))); $('lc-dx').hidden = p !== 'dx'; $('lc-lek').hidden = p !== 'lek'; lsSet('liczydlo.leczenie.pane', p); }
+function dxInit(){
+  if(!$('lc-dx')) return;
+  const o = lsGet(DX_KEY); if(o && typeof o === 'object') DXS = Object.assign(DXS, o, {war:{}});
+  ['dx-ferma','dx-ile','dx-pad','dx-temp','dx-wilg','dx-nh3','dx-nh3o','dx-sciol','dx-wiatr','dx-plesn','dx-pzm','dx-wyb','dx-woda','dx-pasza'].forEach(id => { if(o && o['f_' + id] != null) $(id).value = o['f_' + id]; });
+  dxUI(); dxPane(lsGet('liczydlo.leczenie.pane') || 'dx');
+  $('lc-seg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(b) dxPane(b.dataset.p); });
+  $('dx-sp').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if(!b) return; DXS.sp = b.dataset.sp; dxUI(); });
+  $('dx-main').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if(!b) return; DXS.main = DXS.main === b.dataset.m ? '' : b.dataset.m; dxUI(); });
+  $('lc-dx').addEventListener('click', e => {
+    const q = e.target.closest('[data-q]'); if(q){ DXS.a[q.dataset.q] = DXS.a[q.dataset.q] === q.dataset.v ? '' : q.dataset.v; dxRender(); return; }
+    const s = e.target.closest('[data-s]'); if(s){ if(s.dataset.v) DXS.sek[s.dataset.s] = s.dataset.v; else delete DXS.sek[s.dataset.s]; dxRender(); return; }
+    const lb = e.target.closest('[data-lek]'); if(lb){ dxPane('lek'); $('l-lek').value = lb.dataset.lek; $('l-lek').dispatchEvent(new Event('change')); if(DXS.sp && $('l-sp').querySelector(`option[value="${DXS.sp}"]`)){ $('l-sp').value = DXS.sp; $('l-sp').dispatchEvent(new Event('change')); } window.scrollTo({top:0}); return; }
+    if(e.target.closest('#dx-sekall')){ S.dxSekAll = true; dxRender(); return; }
+    if(e.target.closest('.dx-go')){ e.preventDefault(); $('dx-wynik').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if(e.target.closest('#dx-copy')) copyText(dxTekst());
+    if(e.target.closest('#dx-reset')) dxReset();
+    if(e.target.closest('#dx-dolek')){ dxPane('lek'); const sp = DXS.sp; if(sp && $('l-sp').querySelector(`option[value="${sp}"]`)){ $('l-sp').value = sp; $('l-sp').dispatchEvent(new Event('change')); } window.scrollTo({top:0}); }
+  });
+  $('lc-dx').addEventListener('input', e => { const id = e.target.id;
+    if(id === 'dx-wiek'){ DXS.wiek = e.target.value; }
+    if(id === 'dx-woda') DXS.woda = e.target.value; if(id === 'dx-pasza') DXS.pasza = e.target.value;
+    if(id && id.startsWith('dx-') && e.target.matches('input,select')) DXS['f_' + id] = e.target.value;
+    if(e.target.matches('[data-lab]')) return;
+    dxRender(); });
+}
+document.addEventListener('DOMContentLoaded', () => { try { dxInit(); } catch(e){ console.error(e); } });
 
 
 /* ================= TRASA – adresy ferm, dokładne punkty i plan objazdu =================

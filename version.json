@@ -1,9 +1,12 @@
 {
- "wersja": "2.1.8",
+ "wersja": "2.1.9",
  "data": "2026-12-01",
  "zmiany": [
-  "Woda do picia: najpierw zużycie wody przez stado w ostatniej dobie (od obsługi fermy) – aplikacja dzieli je na godziny (światła albo 24 h), rozpisuje wodę na 1, 1,5 i 2 h i liczy ilość na wybrany czas pojenia (wg ChPLW albo 1–4 h, z ostrzeżeniem po przekroczeniu czasu z ChPLW).",
-  "Dozownik: „Wiadro” zmienione na „Pojemnik”. „Dobierz do pojemnika” – wpisujesz pojemność całkowitą, aplikacja liczy na 90% (pojemność efektywna). „Mam ustawiony %” – aplikacja podaje litry roztworu i najmniejszy pojemnik, a pojemnik dobierasz sam.",
+  "Nowa zakładka „Leczenie” – Rozpoznanie: drób i wiek, główny objaw zewnętrzny, potem pytania zamknięte, które zawężają listę 23 najczęstszych chorób kur i indyków (MSD Veterinary Manual), zmiany w sekcji, warunki w kurniku, badania wody i paszy oraz projekt zlecenia badań laboratoryjnych do skopiowania. Ostrzega przy podejrzeniu choroby zwalczanej z urzędu i oznacza choroby z obowiązkiem zgłoszenia.",
+  "Leczenie – Lek w wodzie do picia: baza 16 leków z ChPLW (Rejestr Produktów Leczniczych) – antybiotyki: enrofloksacyna, florfenikol, amoksycylina, doksycyklina (2), tylozyna, tiamulina, trimetoprim z sulfametoksazolem, kolistyna, fenoksymetylopenicylina, linkomycyna, linkomycyna ze spektynomycyną; na kokcydiozę: toltrazuryl (2), amprolium, sulfachloropirazyna. Każdy ze wskazaniami, dawką, karencją i granicą rozpuszczalności; liczy lek na dobę, stężenie, zbiornik albo dozownik, karencję i kroki. Przy chorobie w Rozpoznaniu – leki, których ChPLW ją wymienia.",
+  "Strona tytułowa: spokojniejsza animacja i wyraźniejsze pulsowanie światła.",
+  "(2.1.8) Woda do picia: najpierw zużycie wody przez stado w ostatniej dobie (od obsługi fermy) – aplikacja dzieli je na godziny (światła albo 24 h), rozpisuje wodę na 1, 1,5 i 2 h i liczy ilość na wybrany czas pojenia (wg ChPLW albo 1–4 h, z ostrzeżeniem po przekroczeniu czasu z ChPLW).",
+  "(2.1.8) Dozownik: „Wiadro” zmienione na „Pojemnik”. „Dobierz do pojemnika” – wpisujesz pojemność całkowitą, aplikacja liczy na 90% (pojemność efektywna). „Mam ustawiony %” – aplikacja podaje litry roztworu i najmniejszy pojemnik, a pojemnik dobierasz sam.",
   "(2.1.7) Woda przez dozownik: wykres ustawienia dozownika – jak widełki kropli – z zakresem dozownika, ustawieniami, przy których roztwór mieści się w wiadrze, i litrami roztworu pod osią. Poprawki rachunków i opisów przy dozowniku.",
   "(2.1.6) Pola, z których aplikacja liczy dawkę, wodę i stężenie, mają kropkę przy nazwie – zależnie od drogi podania i trybu dozownika; brakujące świecą na pomarańczowo.",
   "(2.1.6) Woda do picia: wynik i raport podają stężenie szczepionki – w wiadrze (dawek na litr roztworu, 1 dawka w ilu ml) i w wodzie do picia po rozcieńczeniu przez dozownik.",

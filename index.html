@@ -796,6 +796,11 @@ ul.dx-lab small{color:var(--muted)}
 .dx-ile b{color:var(--ink)}
 .dxq-det > span{font-weight:600;font-size:.95rem}
 .dx-skip{color:var(--muted);border-style:dashed}
+.l-sug{margin:4px 0 12px;padding:10px 12px;border:1px solid var(--brand);border-radius:8px;background:var(--brand-soft)}
+.l-sug h3{margin:0 0 4px;font-size:.92rem}
+.l-sug p{margin:6px 0;font-size:.88rem}
+.l-sug small{color:var(--muted)}
+.dx-lek.on{background:var(--brand);color:var(--brand-ink)}
 </style>
 </head>
 <body>
@@ -1435,6 +1440,7 @@ ul.dx-lab small{color:var(--muted)}
     <div class="stack">
       <div class="card">
         <h2>Lek w wodzie do picia</h2>
+        <div id="l-sug"></div>
         <p class="note">Osobno od szczepień: ChPLW leków każą nie mieszać ich z innymi produktami, a szczepionkę podaje się w czystej wodzie. Lek liczy się na dobę – z masy ptaków i wody wypitej w ostatniej dobie.</p>
         <div class="row">
           <label class="wide"><span class="reqm" aria-hidden="true"></span>Lek
@@ -2837,7 +2843,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.11';
+const APP_VERSION = '2.1.12';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -5996,7 +6002,16 @@ function setNozzle(noz, quiet){
 }
 function applyDefaultsSpray(){ if(noVac()) return; const sd = sprayDefault(curVac(), Math.max(0, Math.round(num('age',0)))); $('s-ml').value = sd.ml; $('s-ml-hint').textContent = sd.hint; }
 /* ---------- Szkic formularza: wpisane dane przetrwają przypadkowe odświeżenie strony ---------- */
-const DRAFT_KEY = 'liczydlo.szkic.v1', DRAFT_H = 24 * 3650;   // szkic nie wygasa – znika tylko po „Nowe obliczenie”
+const DRAFT_KEY = 'liczydlo.szkic.v1', DRAFT_H = 1;   // szkic chroni przed przypadkowym wyjściem; po godzinie bez używania – czysty start
+// Dane robocze (szkic obliczeń, lek w wodzie, rozpoznanie) – po godzinie bez używania aplikacja zaczyna od zera.
+const IDLE_MS = 3600e3, WORK_KEYS = ['liczydlo.szkic.v1', 'liczydlo.lek.v1', 'liczydlo.rozpoznanie.v1'];
+let lastAct = Date.now();
+['pointerdown', 'keydown', 'input'].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); }, {capture:true, passive:true}));
+function workClear(){ WORK_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch(e){} }); }
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState !== 'visible' || Date.now() - lastAct < IDLE_MS || IN_ARTIFACT) return;
+  clearTimeout(draftT); draftT = null; S.restoring = true; workClear(); location.reload();
+});
 let draftT = null;
 function draftFields(){ return [...document.querySelectorAll('#v-obliczenia input[id], #v-obliczenia select[id], #v-obliczenia textarea[id]')].filter(e => e.type !== 'file' && e.type !== 'hidden'); }
 function draftSave(){
@@ -6566,13 +6581,13 @@ function lekKarDate(days, k){
 }
 const LEK_POLA = ['l-lek', 'l-sp', 'l-birds', 'l-mass', 'l-water', 'l-dose', 'l-days', 'l-start', 'l-tryb', 'l-dset', 'l-pct', 'l-buck', 'l-zakres', 'l-name', 'l-unit', 'l-tr', 'l-maxs'];
 let lekSaveT = null;
-function lekSaveNow(){ clearTimeout(lekSaveT); lekSaveT = null; const o = {}; LEK_POLA.forEach(id => { o[id] = $(id).value; }); lsSet(LEK_KEY, o); }
+function lekSaveNow(){ clearTimeout(lekSaveT); lekSaveT = null; const o = {t:Date.now()}; LEK_POLA.forEach(id => { o[id] = $(id).value; }); lsSet(LEK_KEY, o); }
 function lekSave(){ clearTimeout(lekSaveT); lekSaveT = setTimeout(lekSaveNow, 300); }
 window.addEventListener('pagehide', () => { if(lekSaveT) lekSaveNow(); });
 function lekInit(){
   if(!$('lc-lek')) return;
   lekFill();
-  const o = lsGet(LEK_KEY) || {};
+  let o = lsGet(LEK_KEY) || {}; if(!(o.t > Date.now() - 3600e3)) o = {};   // po godzinie bez używania – od zera
   ['l-lek', 'l-tryb', 'l-dset', 'l-unit', 'l-zakres'].forEach(id => { if(o[id] != null) $(id).value = o[id]; });
   lekOnPick(true);
   LEK_POLA.forEach(id => { if(o[id] != null && !['l-lek', 'l-tryb', 'l-dset', 'l-unit', 'l-zakres'].includes(id)) $(id).value = o[id]; });
@@ -6826,7 +6841,7 @@ const DX = [
 const DX_ZZ = {A:'Choroba kategorii A – zwalczana z urzędu', DE:'Choroba z wykazu UE (kat. D+E) – zgłoszenie', P:'Obowiązek powiadamiania (Dz.U. 2026 poz. 288)'};
 const DX_SRC_ZZ = 'https://eur-lex.europa.eu/eli/reg_impl/2018/1882/2024-02-01/eng/pdf', DX_SRC_P = 'https://api.sejm.gov.pl/eli/acts/DU/2026/288/text.pdf';
 let DXS = {sp:'', wiek:'', main:'', a:{}, sek:{}, war:{}, woda:'', pasza:'', ile:'', pad:'', ferma:''};
-function dxSave(){ lsSet(DX_KEY, DXS); }
+function dxSave(){ DXS.t = Date.now(); lsSet(DX_KEY, DXS); lekSug(); }
 function dxF(d, k){ const o = d.fsp && d.fsp[DXS.sp]; return o && k in o ? o[k] : (d.f[k] ?? 0); }
 function dxWiek(d){ return (d.wsp && d.wsp[DXS.sp]) || d.wiek || null; }
 // ocena jednej choroby: odrzucenie (gatunek, wiek, główny objaw) albo punkty z odpowiedzi
@@ -6912,7 +6927,7 @@ function dxRender(){
   const odpTxt = q => { const a = DXS.a[q.k]; if(a === '?') return 'nie wiem'; if(q.opts){ const t = q.opts.find(o => o[0] === a)[1]; return q.det ? t.split(' – ')[0].split(',')[0] : t; } return a === 't' ? 'tak' : 'nie'; };
   const btns = q => `<div class="dx-opts" role="group" aria-label="${esc(q.q)}">${(q.opts || [['t', 'tak'], ['n', 'nie']]).concat([['?', 'nie wiem']]).map(([v, l]) => `<button type="button" data-q="${q.k}" data-v="${v}" aria-pressed="${(DXS.a[q.k] || '') === v}">${esc(l)}</button>`).join('')}</div>`;
   $('dx-qs').innerHTML = (done.length ? `<div class="dx-done">${done.map(q => `<button type="button" class="dx-chip" data-q="${q.k}" data-v="${DXS.a[q.k]}" title="Stuknij, żeby cofnąć odpowiedź">${esc(q.short || DXQ_SHORT[q.k] || q.q.replace(/\?$/, ''))}: <b>${esc(odpTxt(q))}</b> ✕</button>`).join('')}</div>` : '') +
-    `<p class="dx-ile">Zostało <b>${ok2.length}</b> ${ok2.length === 1 ? 'choroba' : ok2.length < 5 ? 'choroby' : 'chorób'} z ${DX.length} · krok ${done.length + 1}</p>` +
+    `<p class="dx-ile">Zostało <b>${ok2.length}</b> ${ok2.length === 1 ? 'choroba' : ok2.length < 5 ? 'choroby' : 'chorób'} z ${DX.length}${qs.length ? ` · pytanie ${done.length + 1}` : ""}</p>` +
     (qs.length ? qs.map(q => q.det
       ? `<div class="dxq dxq-det"><span>${esc(q.q)}</span><div class="dx-main">${q.opts.map(([v, l]) => `<button type="button" class="dx-mb" data-q="${q.k}" data-v="${v}">${esc(l)}</button>`).join('')}<button type="button" class="dx-mb dx-skip" data-q="${q.k}" data-v="?">Nie wiem / inaczej – pomiń</button></div></div>`
       : `<div class="dxq"><span>${esc(q.q)}</span>${btns(q)}</div>`).join('')
@@ -6924,17 +6939,17 @@ function dxRender(){
   // wynik
   // alarm tylko gdy choroba kat. A prowadzi albo są gwałtowne padnięcia przy chorobie kat. A w czołówce
   const topA = ok2.slice(0, 3).some(x => x.d.zz === 'A');
-  const alarm = (ok2[0] && ok2[0].d.zz === 'A') || (topA && (DXS.a.smiert === 'w' || DXS.a.sinica === 't' || (DXS.a.szybko === 't' && DXS.a.smiert === 's')));
+  const alarm = DXS.sp && DXS.main && ((ok2[0] && ok2[0].d.zz === 'A') || (topA && (DXS.a.smiert === 'w' || DXS.a.sinica === 't' || (DXS.a.szybko === 't' && DXS.a.smiert === 's'))));
   $('dx-alarm').innerHTML = alarm ? `<div class="msg bad"><b>Możliwa choroba zwalczana z urzędu (grypa ptaków, rzekomy pomór).</b> Nie rób sekcji na fermie, nie wywoź padłych ani próbek, nie przemieszczaj ptaków i jaj. Natychmiast powiadom powiatowego lekarza weterynarii – to obowiązek prawny.</div>` : '';
   const max = ok2.length ? Math.max(1, ok2[0].s) : 1;
   const zzTxt = d => d.zz ? `<span class="dx-zz zz-${d.zz}">${esc(DX_ZZ[d.zz])}</span>` : '';
-  $('dx-res').innerHTML = !DXS.sp ? '<p class="note">Wybierz drób, wiek i główny objaw – lista chorób będzie się zawężać z każdą odpowiedzią.</p>'
+  $('dx-res').innerHTML = !DXS.sp || !DXS.main ? `<p class="note">${!DXS.sp ? 'Wybierz drób, wiek i główny objaw' : 'Wybierz główny objaw zewnętrzny'} – potem lista chorób będzie się zawężać z każdą odpowiedzią.</p>`
     : `<p class="note">Pasuje: <b>${ok2.length}</b> z ${DX.length}. Ranking to podpowiedź do rozmowy z lekarzem – rozpoznanie potwierdza badanie laboratoryjne.</p>` +
     ok2.slice(0, 8).map((x, i) => `<details class="dx-c"${i === 0 ? ' open' : ''}><summary><span class="dx-bar"><i style="width:${Math.max(6, Math.min(100, x.s / max * 100)).toFixed(0)}%"></i></span><b>${esc(x.d.n)}</b>${zzTxt(x.d)}${x.d.zoon ? '<span class="dx-zz zz-Z">zoonoza</span>' : ''}</summary>
       ${x.why.length ? `<p class="dx-why">Za: ${esc([...new Set(x.why)].join(', '))}</p>` : ''}${x.neg.length ? `<p class="dx-neg">Przeciw: ${esc([...new Set(x.neg)].join(', '))}</p>` : ''}
       <p><b>Postępowanie:</b> ${esc(x.d.lecz)}</p>${dxLeki(x.d)}<p class="note">Różnicować: ${esc(x.d.roz)}. Źródło: <a href="${x.d.src}" target="_blank" rel="noopener">MSD Veterinary Manual</a>${x.d.zz === 'P' ? ` · <a href="${DX_SRC_P}" target="_blank" rel="noopener">Dz.U. 2026 poz. 288</a>` : x.d.zz ? ` · <a href="${DX_SRC_ZZ}" target="_blank" rel="noopener">rozp. (UE) 2018/1882</a>` : ''}</p></details>`).join('') +
     (off2.length ? `<details class="dx-off"><summary>Odrzucone (${off2.length})</summary><ul class="list">${off2.map(x => `<li>${esc(x.d.n)} – ${esc(x.out || [...new Set(x.neg)].slice(0, 2).join(', '))}</li>`).join('')}</ul></details>` : '');
-  $('dx-war-msgs').innerHTML = war.concat(dxBadaniaWP(ok2)).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join('');
+  $('dx-war-msgs').innerHTML = war.concat(DXS.main ? dxBadaniaWP(ok2) : []).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join('');
   dxZlecenie(ok2);
   $('dx-step2').hidden = $('dx-step3').hidden = $('dx-step4').hidden = $('dx-step5').hidden = !DXS.sp || !DXS.main;
   dxSave();
@@ -6946,6 +6961,17 @@ function dxLeki(d){
   const L = LEKI.filter(l => (l.dz || []).includes(d.id) && (!DXS.sp || l.sp[DXS.sp]));
   return L.length ? `<p class="dx-leki"><b>Leki z bazy wskazane w ChPLW${DXS.sp ? ' (' + DXS.sp + ')' : ''}:</b> ${L.map(l => `<button type="button" class="dx-lek" data-lek="${l.id}">${esc(l.n)}</button>`).join(' ')}<br><small>Wybór leku i dawki – lekarz weterynarii${L.some(l => l.gr === 'Antybiotyki') ? ', antybiotyk najlepiej po antybiogramie' : ''}.</small></p>` : '';
 }
+// „Lek w wodzie”: preparaty z bazy dla chorób z czołówki rozpoznania (ChPLW wymienia chorobę, gatunek się zgadza)
+function lekSug(){
+  const box = $('l-sug'); if(!box) return;
+  if(!DXS.sp || !DXS.main){ box.innerHTML = ''; return; }
+  const {ok} = dxRank(), top = ok.filter((x, i) => i < 2 && x.s > 0 && (i === 0 || x.s >= ok[0].s - 2));
+  if(!top.length){ box.innerHTML = ''; return; }
+  const rows = top.map(x => { const L = LEKI.filter(l => (l.dz || []).includes(x.d.id) && l.sp[DXS.sp]);
+    return `<p><b>${esc(x.d.n)}</b>${L.length ? `<br>${L.map(l => `<button type="button" class="dx-lek${$('l-lek').value === l.id ? ' on' : ''}" data-lek="${l.id}">${esc(l.n)}</button>`).join(' ')}` : `<br><small>W bazie nie ma leku, którego ChPLW wymienia tę chorobę. ${esc(x.d.lecz.split('. ')[0])}.</small>`}</p>`; }).join('');
+  box.innerHTML = `<div class="l-sug"><h3>Z rozpoznania (${DXS.sp})</h3>${rows}<small>Leki, których ChPLW wymienia tę chorobę. Wybór i dawka – lekarz weterynarii${top.some(x => LEKI.some(l => (l.dz || []).includes(x.d.id) && l.gr === 'Antybiotyki')) ? '; antybiotyk najlepiej po antybiogramie' : ''}.</small></div>`;
+}
+function lekWybierz(id){ $('l-lek').value = id; $('l-lek').dispatchEvent(new Event('change')); if(DXS.sp && $('l-sp').querySelector(`option[value="${DXS.sp}"]`)){ $('l-sp').value = DXS.sp; $('l-sp').dispatchEvent(new Event('change')); } lekSug(); }
 function dxZlecenie(ok){
   const top = ok.filter((x, i) => i < 3 && x.s > 0), rows = [], seen = new Set();
   top.forEach(x => x.d.lab.forEach(([m, t]) => { const k = m + '|' + t; if(!seen.has(k)){ seen.add(k); rows.push({m, t, d:x.d.n}); } }));
@@ -6978,21 +7004,24 @@ function dxUI(){
 function dxPane(p){ document.querySelectorAll('#lc-seg [data-p]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p))); $('lc-dx').hidden = p !== 'dx'; $('lc-lek').hidden = p !== 'lek'; lsSet('liczydlo.leczenie.pane', p); }
 function dxInit(){
   if(!$('lc-dx')) return;
-  const o = lsGet(DX_KEY); if(o && typeof o === 'object') DXS = Object.assign(DXS, o, {war:{}});
+  let o = lsGet(DX_KEY); if(!(o && o.t > Date.now() - 3600e3)) o = null;   // po godzinie bez używania – od zera
+  if(o && typeof o === 'object') DXS = Object.assign(DXS, o, {war:{}});
   ['dx-ferma','dx-ile','dx-pad','dx-temp','dx-wilg','dx-nh3','dx-nh3o','dx-sciol','dx-wiatr','dx-plesn','dx-pzm','dx-wyb','dx-woda','dx-pasza'].forEach(id => { if(o && o['f_' + id] != null) $(id).value = o['f_' + id]; });
-  dxUI(); dxPane(lsGet('liczydlo.leczenie.pane') || 'dx');
-  $('lc-seg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(b) dxPane(b.dataset.p); });
+  dxUI(); dxPane(lsGet('liczydlo.leczenie.pane') || 'dx'); lekSug();
+  $('lc-seg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if(b){ dxPane(b.dataset.p); lekSug(); } });
+  $('l-sug').addEventListener('click', e => { const b = e.target.closest('[data-lek]'); if(b) lekWybierz(b.dataset.lek); });
+  $('l-lek').addEventListener('change', () => setTimeout(lekSug, 0));
   $('dx-sp').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if(!b) return; DXS.sp = b.dataset.sp; dxUI(); });
   $('dx-main').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if(!b) return; DXS.main = DXS.main === b.dataset.m ? '' : b.dataset.m; DXS.a = {}; DXS.sek = {}; dxUI(); });
   $('lc-dx').addEventListener('click', e => {
     const q = e.target.closest('[data-q]'); if(q){ if(DXS.a[q.dataset.q] === q.dataset.v) delete DXS.a[q.dataset.q]; else DXS.a[q.dataset.q] = q.dataset.v; dxRender(); return; }
     const s = e.target.closest('[data-s]'); if(s){ if(s.dataset.v) DXS.sek[s.dataset.s] = s.dataset.v; else delete DXS.sek[s.dataset.s]; dxRender(); return; }
-    const lb = e.target.closest('[data-lek]'); if(lb){ dxPane('lek'); $('l-lek').value = lb.dataset.lek; $('l-lek').dispatchEvent(new Event('change')); if(DXS.sp && $('l-sp').querySelector(`option[value="${DXS.sp}"]`)){ $('l-sp').value = DXS.sp; $('l-sp').dispatchEvent(new Event('change')); } window.scrollTo({top:0}); return; }
+    const lb = e.target.closest('[data-lek]'); if(lb){ dxPane('lek'); lekWybierz(lb.dataset.lek); window.scrollTo({top:0}); return; }
     if(e.target.closest('#dx-sekall')){ S.dxSekAll = true; dxRender(); return; }
     if(e.target.closest('.dx-go')){ e.preventDefault(); $('dx-wynik').scrollIntoView({behavior:'smooth', block:'start'}); return; }
     if(e.target.closest('#dx-copy')) copyText(dxTekst());
     if(e.target.closest('#dx-reset')) dxReset();
-    if(e.target.closest('#dx-dolek')){ dxPane('lek'); const sp = DXS.sp; if(sp && $('l-sp').querySelector(`option[value="${sp}"]`)){ $('l-sp').value = sp; $('l-sp').dispatchEvent(new Event('change')); } window.scrollTo({top:0}); }
+    if(e.target.closest('#dx-dolek')){ dxPane('lek'); lekSug(); const sp = DXS.sp; if(sp && $('l-sp').querySelector(`option[value="${sp}"]`)){ $('l-sp').value = sp; $('l-sp').dispatchEvent(new Event('change')); } window.scrollTo({top:0}); }
   });
   $('lc-dx').addEventListener('input', e => { const id = e.target.id;
     if(id === 'dx-wiek'){ DXS.wiek = e.target.value; }

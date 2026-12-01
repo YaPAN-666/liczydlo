@@ -876,10 +876,10 @@ ul.dx-lab small{color:var(--muted)}
   <div class="gate-in author-in">
     <h2 id="author-h">Słowo od autora</h2>
     <div class="author-txt">
-      <p><span class="lz-l">L</span>iczydło zaczęło się od małego kalkulatora. Miał pomagać w pracy mojej pięknej żonie, Małgosi.</p>
-      <p>Z czasem aplikacja rosła, aż doszła do obecnej postaci. Nie wiem, jak będzie wyglądać ostatecznie, i chyba nigdy nie o to chodziło. Liczydło rozwija się razem z ludźmi, którzy z niego korzystają. Wiele rozwiązań, które dziś w nim widzicie, powstało z czyjejś uwagi, pytania albo pomysłu zgłoszonego w trakcie pracy.</p>
+      <p><span class="lz-l">L</span>iczydło zaczęło się od małego kalkulatora dla mojej żony, Małgosi. Miało jej oszczędzić liczenia na kartce w kurniku. Trochę się rozrosło.</p>
+      <p>Nie wiem, jak będzie wyglądać ostatecznie, i chyba nie o to chodzi. Liczydło rozwija się razem z ludźmi, którzy z niego korzystają. Wiele rozwiązań, które dziś w nim widzicie, powstało z czyjejś uwagi, pytania albo pomysłu zgłoszonego w trakcie pracy.</p>
       <p>Dlatego proszę Was o komentarze, zgłoszenia i krytykę, także tę ostrą. Jeśli coś liczy się źle, czegoś brakuje albo coś da się zrobić prościej, napiszcie w zakładce <b>O aplikacji → Sugestie i zgłoszenia</b>. Przeczytam każdą wiadomość.</p>
-      <p>Aplikację stworzyłem ja, ale jej właścicielką jest Małgorzata. To ona wspaniałomyślnie postanowiła udostępnić Liczydło swoim braciom i siostrom na wspólnym froncie ferm drobiu.</p>
+      <p>Ja je zbudowałem, ale właścicielką jest Małgosia. Uznała, że skoro jej pomaga, pomoże też innym – i tak trafiło do Was.</p>
       <p class="author-sign">Owocnej pracy!</p>
     </div>
     <p class="credit">Studio Pracy Umysłowej<br><span>Paweł Czarnocki</span></p>
@@ -2833,7 +2833,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.9';
+const APP_VERSION = '2.1.10';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];

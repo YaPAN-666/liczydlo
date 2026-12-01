@@ -1112,18 +1112,15 @@ body.oglOtw{overflow:hidden}
             </select></label>
           <label id="w-dset-wrap">Ustawienie dozownika
             <select id="w-dset">
-              <option value="auto">Dobierz do wiadra</option>
-              <option value="pct">Wpiszę własny %</option>
+              <option value="auto">Dobierz do pojemnika</option>
+              <option value="pct">Mam ustawiony % – podaj litry</option>
             </select></label>
           <label id="w-pct-wrap">Ustawienie dozownika (%)
             <input id="w-pct" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 1">
             <span class="hint">1% = 1 l roztworu na 100 l wody</span></label>
-          <label id="w-buck-wrap">Wiadro na roztwór (l)
+          <label id="w-buck-wrap">Pojemnik na roztwór – pojemność całkowita (l)
             <input id="w-buck" type="text" inputmode="decimal" autocomplete="off" placeholder="15">
-            <span class="hint" id="w-buck-hint">ile roztworu zmieścisz w wiadrze – więcej podzielę na porcje</span></label>
-          <label id="w-chce-wrap">Ile roztworu przygotować (l)
-            <input id="w-chce" type="text" inputmode="decimal" autocomplete="off" placeholder="9">
-            <span class="hint">pusto = 90% wiadra; z tego wyliczę ustawienie dozownika</span></label>
+            <span class="hint" id="w-buck-hint">efektywnie 90%</span></label>
           <label id="w-dozm-wrap">Dozownik
             <select id="w-dozm">
               <option value="0.2-2">0,2–2% · Dosatron D25AL2, D25RE2, D9AL2</option>
@@ -1152,14 +1149,18 @@ body.oglOtw{overflow:hidden}
           </div>
           <label id="w-dose-wrap" hidden>Która dawka
             <select id="w-dose"></select></label>
-          <label><span>Zmierzone zużycie stada w <span id="w-h">2</span> h (l) – opcjonalnie</span>
-            <input id="w-meas" type="number" min="0" step="1" placeholder="pusto = wg ChPLW" inputmode="decimal">
-            <span class="hint">dzień wcześniej, o tej samej porze</span></label>
-          <label>Wczorajsze zużycie stada (l/dobę) – opcjonalnie
-            <input id="w-day" type="number" min="0" step="1" inputmode="decimal" placeholder="z wodomierza">
-            <span class="hint" id="w-day-hint">gdy nie mierzysz godzinowo: dobę dzielę przez godziny światła</span></label>
-          <label>Godziny światła na dobę
-            <input id="w-light" type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="np. 17"></label>
+          <label>Zużycie wody przez stado w ostatniej dobie (l/24 h)
+            <input id="w-day" type="number" min="0" step="1" inputmode="decimal" placeholder="z wodomierza – zapytaj obsługę">
+            <span class="hint" id="w-day-hint">dobę dzielę na godziny i liczę wodę na czas pojenia</span></label>
+          <label>Godziny światła na dobę – opcjonalnie
+            <input id="w-light" type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="pusto = 24 h">
+            <span class="hint">ptaki piją głównie przy świetle – dokładniej</span></label>
+          <label>Czas pojenia szczepionką
+            <select id="w-czas"><option value="">wg ChPLW</option><option value="1">1 h</option><option value="1.5">1,5 h</option><option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option></select>
+            <span class="hint" id="w-czas-hint"></span></label>
+          <label><span>Albo zmierzone zużycie w <span id="w-h">2</span> h (l)</span>
+            <input id="w-meas" type="number" min="0" step="1" placeholder="opcjonalnie" inputmode="decimal">
+            <span class="hint">dzień wcześniej, o tej samej porze – ma pierwszeństwo</span></label>
           <label class="wide">Stabilizator wody
             <select id="w-stab">
               <option value="vacsafe">Vac-Safe (MSD) – 1 tabletka na 100 l</option>
@@ -2577,12 +2578,12 @@ function reqMissing(route, v){
   return m;
 }
 // Pola, z których liczę dawkę, wodę i stężenie (dla wybranej drogi podania) – oznaczone kropką; puste potrzebne – na pomarańczowo
-const REQ_MARK = ['bird', 'age', 'birds', 'vac', 'packs-sel', 's-spr', 's-noz', 's-ml', 's-p', 's-nn', 's-src', 's-q', 's-qp', 'w-mode', 'w-meas', 'w-dset', 'w-pct', 'w-buck', 'w-chce', 'w-dozm', 'w-zakres', 'w-vml', 'w-dose', 'w-stab', 'w-stab-amt', 'w-stab-unit', 'w-milk', 'o-ml', 'i-ml', 'i-loss', 'i-app', 'i-vac2', 'i-ml2'];
+const REQ_MARK = ['bird', 'age', 'birds', 'vac', 'packs-sel', 's-spr', 's-noz', 's-ml', 's-p', 's-nn', 's-src', 's-q', 's-qp', 'w-mode', 'w-meas', 'w-day', 'w-light', 'w-czas', 'w-dset', 'w-pct', 'w-buck', 'w-dozm', 'w-zakres', 'w-vml', 'w-dose', 'w-stab', 'w-stab-amt', 'w-stab-unit', 'w-milk', 'o-ml', 'i-ml', 'i-loss', 'i-app', 'i-vac2', 'i-ml2'];
 function reqFields(route){
   const f = ['bird', 'age', 'birds', 'vac', 'packs-sel'];
   if(route === 'spray') f.push('s-spr', 's-noz', 's-ml', 's-p', 's-nn', 's-src', 's-q', 's-qp');
-  if(route === 'woda'){ f.push('w-mode', 'w-meas', 'w-dose', 'w-stab', 'w-stab-amt', 'w-stab-unit', 'w-milk', 'w-vml');
-    if($('w-mode').value === 'doz') f.push('w-dset', 'w-buck', ...($('w-dset').value === 'pct' ? ['w-pct'] : ['w-chce', 'w-dozm', 'w-zakres'])); }
+  if(route === 'woda'){ f.push('w-mode', 'w-day', 'w-czas', 'w-dose', 'w-stab', 'w-stab-amt', 'w-stab-unit', 'w-milk', 'w-vml');
+    if($('w-mode').value === 'doz') f.push('w-dset', ...($('w-dset').value === 'pct' ? ['w-pct'] : ['w-buck', 'w-dozm', 'w-zakres'])); }
   if(route === 'oko') f.push('o-ml');
   if(route === 'inj') f.push('i-ml', 'i-loss', 'i-app', 'i-vac2', 'i-ml2');
   return new Set(f);
@@ -2625,7 +2626,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.7';
+const APP_VERSION = '2.1.8';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -2725,7 +2726,7 @@ function sprayerUI(){
 }
 // Ostatnio używany sprzęt zostaje w telefonie – technik zwykle pracuje tym samym opryskiwaczem i dyszą.
 const EQ_KEY = 'liczydlo.sprzet.v1';
-function saveEquipment(){ lsSet(EQ_KEY, {spr:$('s-spr').value, noz:$('s-noz').value, nn:$('s-nn').value, wmode:$('w-mode').value, wpct:$('w-pct').value, wbuck:$('w-buck').value, dset:$('w-dset').value, dozm:$('w-dozm').value, chce:$('w-chce').value, zakres:$('w-zakres').value, stab:$('w-stab').value, stabAmt:$('w-stab-amt').value, stabUnit:$('w-stab-unit').value}); }
+function saveEquipment(){ lsSet(EQ_KEY, {spr:$('s-spr').value, noz:$('s-noz').value, nn:$('s-nn').value, wmode:$('w-mode').value, wpct:$('w-pct').value, wbuck:$('w-buck').value, dset:$('w-dset').value, dozm:$('w-dozm').value, zakres:$('w-zakres').value, stab:$('w-stab').value, stabAmt:$('w-stab-amt').value, stabUnit:$('w-stab-unit').value}); }
 function loadEquipment(){
   const e = lsGet(EQ_KEY); if(!e) return;
   if(SPRAYERS[e.spr]) $('s-spr').value = e.spr;
@@ -2735,7 +2736,6 @@ function loadEquipment(){
   if(e.wpct && isNum(pf(e.wpct))) $('w-pct').value = e.wpct;
   if(e.wbuck && pf(e.wbuck) > 0) $('w-buck').value = e.wbuck;
   if(e.dset === 'auto' || e.dset === 'pct') $('w-dset').value = e.dset;
-  if(e.chce && pf(e.chce) > 0) $('w-chce').value = e.chce;
   if(e.zakres) $('w-zakres').value = e.zakres;
   if(['0.2-2', '1-5', '0.5-3', '0.2-5', 'inny'].includes(e.dozm)) $('w-dozm').value = e.dozm;
   if(STAB[e.stab]) $('w-stab').value = e.stab;
@@ -2793,7 +2793,7 @@ const STAB = {
 };
 function stabId(){ return STAB[$('w-stab').value] ? $('w-stab').value : 'vacsafe'; }
 function stabUI(){ const sid = stabId(); $('w-milk-wrap').hidden = sid !== 'mleko'; $('w-stab-amt-wrap').hidden = $('w-stab-unit-wrap').hidden = sid !== 'inny'; $('w-stab-hint').textContent = STAB[sid].h; }
-// Ilość stabilizatora na V litrów wody (przy dozowniku – cała ilość do wiadra)
+// Ilość stabilizatora na V litrów wody (przy dozowniku – cała ilość do pojemnika)
 function stabAmount(id, V, milkGl){
   const s = STAB[id] || STAB.vacsafe;
   if(id === 'avistab'){ const g = V * s.g / s.per, n = Math.round(V / s.per * 10) / 10, whole = Number.isInteger(n);
@@ -2823,44 +2823,44 @@ function chkState(){
 // Sygnały kur nieśnych (Roodbont): ocena reakcji poszczepiennej i kontrola przeciwciał
 const REAKCJA_TXT = 'Przez kilka dni obserwuj stado: podobne, łagodne objawy u wszystkich ptaków to dobry znak; objawy tylko u części – szczepionka nie dotarła do wszystkich. Pył i amoniak nasilają reakcję – zadbaj o wentylację (Sygnały kur nieśnych).';
 const SEROL_TXT = 'Kontrola odporności: krew od kilkunastu ptaków 4–6 tyg. po szczepieniu do badania na przeciwciała – pobranie i ocena z lekarzem weterynarii (Sygnały kur nieśnych).';
-// Dozownik: roztwór (woda × %) rozrabia się w wiadrze. Gdy nie mieści się w jednym, dzielę go na porcje:
-// fiolki zostają całe, woda i stabilizator idą proporcjonalnie do dawek w porcji. Każde wiadro przygotowuje się
-// osobno, tuż przed użyciem. Gdy fiolek jest mniej niż wiader – fiolki rozpuszcza się razem i koncentrat dzieli równo.
+// Dozownik: roztwór (woda × %) rozrabia się w pojemniku. Gdy nie mieści się w jednym, dzielę go na porcje:
+// fiolki zostają całe, woda i stabilizator idą proporcjonalnie do dawek w porcji. Każdy pojemnik przygotowuje się
+// osobno, tuż przed użyciem. Gdy fiolek jest mniej niż pojemników – fiolki rozpuszcza się razem i koncentrat dzieli równo.
 const WIADRO_DOM = 15;   // na fermach zwykle wiaderko 15 albo 18 l
-// Dobór ustawienia dozownika do wiadra: % = roztwór ÷ woda × 100, zaokrąglone w dół do 0,1 (skala dozownika),
-// w zakresie dozownika. Roztwór liczony z ustawienia, żeby wiadro zeszło równo przez cały czas pojenia.
+const POJ_EF = 0.9;      // pojemność efektywna pojemnika: 90% całkowitej
+// Dobór ustawienia dozownika do pojemnika: % = roztwór ÷ woda × 100, zaokrąglone w dół do 0,1 (skala dozownika),
+// w zakresie dozownika. Roztwór liczony z ustawienia, żeby pojemnik zszedł równo przez cały czas pojenia.
 function zakresDoz(t){ const m = String(t || '').replace(/,/g, '.').match(/(\d*\.?\d+)\s*[–\-—]\s*(\d*\.?\d+)/); const a = m ? parseFloat(m[1]) : 0.2, b = m ? parseFloat(m[2]) : 5;
   return a > 0 && b > a && b <= 20 ? [a, b] : [0.2, 5]; }
 function dozDobor(o){
   const [min, max] = zakresDoz(o.zakres), msgs = [];
   if(!o.auto) return {auto:false, pct:o.pctIn > 0 ? o.pctIn : NaN, min, max, msgs};
   if(!(o.V > 0)) return {auto:true, pct:NaN, min, max, msgs};
-  const want = o.chce > 0 ? o.chce : Math.floor(o.cap * 0.9 * 2) / 2;
-  if(o.chce > o.cap + 1e-9) msgs.push(['warn', `${fmtT(o.chce)} l roztworu nie zmieści się w wiadrze ${fmtT(o.cap)} l – podzielę go na wiadra albo wpisz mniej.`]);
+  const want = o.cap;   // pojemność efektywna (90% całkowitej)
   const t = want / o.V * 100; let pct = Math.floor(t * 10 + 1e-9) / 10;
   if(t < min){ pct = min;
-    msgs.push(['warn', `Żeby cały roztwór zmieścił się w ${fmtT(want)} l, dozownik musiałby mieć ${fmtT(Math.round(t * 1000) / 1000)}% – poniżej jego zakresu (${fmtT(min)}%). Ustaw ${fmtT(min)}%: roztworu będzie ${fmt(o.V * min / 100, 1)} l – ${o.V * min / 100 > 2 * o.cap ? `najwygodniej w większym pojemniku (ok. ${fmt0(Math.ceil(o.V * min / 100 / 5) * 5 + 5)} l), inaczej porcjami z wiader` : 'porcjami z wiader albo w większym pojemniku'}.`]); }
+    msgs.push(['warn', `Żeby cały roztwór zmieścił się w ${fmtT(want)} l, dozownik musiałby mieć ${fmtT(Math.round(t * 1000) / 1000)}% – poniżej jego zakresu (${fmtT(min)}%). Ustaw ${fmtT(min)}%: roztworu będzie ${fmt(o.V * min / 100, 1)} l – ${o.V * min / 100 > 2 * o.cap ? `najwygodniej w większym pojemniku (ok. ${fmt0(Math.ceil(o.V * min / 100 / 5) * 5 + 5)} l), inaczej porcjami z kilku pojemników` : 'porcjami z kilku pojemników albo w większym pojemniku'}.`]); }
   else if(pct > max){ pct = max;
-    msgs.push(['info', `Przy najwyższym ustawieniu (${fmtT(max)}%) roztworu będzie ${fmt(o.V * max / 100, 1)} l – mniej, niż chcesz przygotować; w wiadrze zostanie miejsce.`]); }
+    msgs.push(['info', `Przy najwyższym ustawieniu (${fmtT(max)}%) roztworu będzie ${fmt(o.V * max / 100, 1)} l – w pojemniku zostanie miejsce.`]); }
   else if(pct < min) pct = min;
   const stock = o.V * pct / 100;
-  if(t >= min && t <= max && Math.abs(stock - want) > 0.05) msgs.push(['info', `Ustawienie zaokrąglone w dół do skali dozownika: ${fmtT(pct)}% daje ${fmt(stock, 1)} l roztworu (zamiast ${fmtT(want)} l), żeby wiadro wystarczyło na całą wodę.`]);
+  if(t >= min && t <= max && Math.abs(stock - want) > 0.05) msgs.push(['info', `Ustawienie zaokrąglone w dół do skali dozownika: ${fmtT(pct)}% daje ${fmt(stock, 1)} l roztworu (zamiast ${fmtT(want)} l), żeby pojemnik wystarczył na całą wodę.`]);
   if(pct >= 2) msgs.push(['info', `Przy ${fmtT(pct)}% roztwór jest rzadszy – stabilizator i szczepionka łatwo się w nim rozpuszczają.`]);
-  msgs.push(['info', `Dobór: ${fmt(stock, 1)} l roztworu ÷ ${fmt0(o.V)} l wody × 100 = ${fmtT(pct)}%. Wiadro zejdzie równo przez cały czas pojenia – każdy litr wody w liniach niesie tę samą porcję szczepionki.`]);
+  msgs.push(['info', `Dobór: ${fmt(stock, 1)} l roztworu ÷ ${fmt0(o.V)} l wody × 100 = ${fmtT(pct)}%. Roztwór z pojemnika zejdzie równo przez cały czas pojenia – każdy litr wody w liniach niesie tę samą porcję szczepionki.`]);
   return {auto:true, pct, min, max, msgs, want};
 }
 // Wykres dozownika (jak widełki kropli): skala 0–5% (zakres dozowników), kreskowane – poza zakresem tego dozownika,
-// zielony pas – ustawienia, przy których roztwór mieści się w wiadrze; znacznik – wybrane ustawienie; pod osią litry roztworu.
+// zielony pas – ustawienia, przy których roztwór mieści się w pojemniku; znacznik – wybrane ustawienie; pod osią litry roztworu.
 let ZV_KEY = '';
 function zvMarker(o, X){
   const {V, cap, DS, pct} = o, pB = cap / V * 100, lo = DS.min, hi = Math.min(DS.max, pB), fit = hi >= lo - 1e-9, inB = isNum(pct) && pct <= pB + 1e-9;
   $('w-zv').className = 'dropviz dozviz dv-' + (!isNum(pct) ? 'none' : inB ? 'ok' : 'warn');
-  $('zv-st').textContent = !isNum(pct) ? 'wpisz ustawienie' : inB ? '✓ jedno wiadro' : `! ${fmt(V * pct / 100, 1)} l – więcej niż wiadro ${fmtT(cap)} l`;
+  $('zv-st').textContent = !isNum(pct) ? 'wpisz ustawienie' : inB ? '✓ jeden pojemnik' : `! ${fmt(V * pct / 100, 1)} l – więcej niż mieści pojemnik (${fmt(cap, 1)} l = 90%)`;
   $('zv-mk').hidden = !isNum(pct);
   if(isNum(pct)){ $('zv-mk').style.left = X(pct) + '%'; $('zv-v').textContent = `${fmtT(pct)}% · ${fmt(V * pct / 100, 1)} l`;
     $('zv-v').style.transform = X(pct) > 78 ? 'translateX(calc(-100% + 10px))' : X(pct) < 22 ? 'translateX(-10px)' : ''; }
-  $('zv-tip').textContent = !isNum(pct) ? '' : fit ? `Dobre ustawienia: ${fmtT(Math.round(lo * 100) / 100)}–${fmtT(Math.round(hi * 100) / 100)}% – roztwór zmieści się w wiadrze ${fmtT(cap)} l.`
-    : `Wiadro ${fmtT(cap)} l wymagałoby ${fmtT(Math.round(pB * 1000) / 1000)}% – poniżej zakresu dozownika (od ${fmtT(DS.min)}%). Weź większy pojemnik albo podziel roztwór na porcje.`;
+  $('zv-tip').textContent = !isNum(pct) ? '' : fit ? `Dobre ustawienia: ${fmtT(Math.round(lo * 100) / 100)}–${fmtT(Math.round(hi * 100) / 100)}% – roztwór zmieści się w pojemniku (${fmt(cap, 1)} l = 90% pojemności).`
+    : `Pojemnik (${fmt(cap, 1)} l = 90%) wymagałby ${fmtT(Math.round(pB * 1000) / 1000)}% – poniżej zakresu dozownika (od ${fmtT(DS.min)}%). Weź większy pojemnik albo podziel roztwór na porcje.`;
   $('zv-plot').setAttribute('aria-label', `Dozownik ${isNum(pct) ? fmtT(pct) + '%' : '–'}; ${$('zv-st').textContent}`);
 }
 // rysuję w następnej klatce – przy szybkich zmianach (wpisywanie) tylko ostatni stan
@@ -2879,7 +2879,7 @@ function dozVizNow(o){
     $('zv-grid').innerHTML = ticks.filter(x => x > 0 && x < XM).map(x => `<i style="left:${X(x)}%"></i>`).join('');
     $('zv-axis').innerHTML = lab.map(x => `<span class="${x === 0 ? 'first' : x === XM ? 'last' : ''}" style="left:${X(x)}%">${fmtT(x)}%</span>`).join('');
     $('zv-l1').innerHTML = lab.filter(x => x > 0).map(x => `<span class="${x === XM ? 'last' : ''}${V * x / 100 > cap + 1e-9 ? '' : ' on'}" style="left:${X(x)}%">${fmt(V * x / 100, V * x / 100 < 10 ? 1 : 0)} l</span>`).join('');
-    $('zv-leg').innerHTML = '<span><i class="sw w"></i>ustawienia dobre – roztwór mieści się w wiadrze</span><span><i class="sw o"></i>poza zakresem dozownika</span><span>pod osią: litry roztworu</span>';
+    $('zv-leg').innerHTML = '<span><i class="sw w"></i>ustawienia dobre – roztwór mieści się w pojemniku</span><span><i class="sw o"></i>poza zakresem dozownika</span><span>pod osią: litry roztworu</span>';
   }
   zvMarker(o, X);
 }
@@ -2897,17 +2897,17 @@ function wiadra(stock, cap, use, stab){
   if(!P){ konc = n0 > 1; P = Array.from({length:n0}, () => ({v:n0 > 1 ? null : vials, d:1})); }
   const D = P.reduce((a, y) => a + y.d, 0);
   P.forEach(y => { y.f = y.d / D; y.l = stock * y.f; y.vt = y.v ? fiolkiTxt(y.v) : ''; });
-  // stabilizator do każdego wiadra
+  // stabilizator do każdego pojemnika
   const s = stab && isNum(stab.qty) ? stab : null, st = s ? STAB[s.id] || {} : {};
   if(s){
     const whole = (st.u && s.id !== 'avistab') || (s.id === 'inny' && s.unit === 'szt.');
-    // całe tabletki / nakrętki: do każdego wiadra w górę – nigdy mniej, niż potrzeba na wodę, którą to wiadro obsłuży
+    // całe tabletki / nakrętki: do każdego pojemnika w górę – nigdy mniej, niż potrzeba na wodę, którą ten pojemnik obsłuży
     if(whole){ const k = P.map(y => Math.max(1, Math.ceil(s.qty * y.f - 1e-9)));
       P.forEach((y, i) => { y.stN = k[i]; y.st = s.id === 'inny' ? `${k[i]} szt. stabilizatora` : `${k[i]} ${pl(k[i], ...st.u)} ${s.n}`; }); }
     else P.forEach(y => { const q = s.qty * y.f;
       y.st = s.id === 'mleko' ? `${fmt0(q * 1000)} g mleka w proszku` : s.id === 'avistab' ? `${fmt(q, q < 10 ? 1 : 0)} g ${s.n}` : `${fmt(q, q < 10 ? 1 : 0)} ${s.unit || ''} stabilizatora`; });
   }
-  // grupy jednakowych wiader do opisu
+  // grupy jednakowych pojemników do opisu
   const G = []; P.forEach(y => { const key = [y.vt, fmt(y.l, 1), y.st || ''].join('|'), g = G.find(x => x.key === key); if(g) g.c++; else G.push({key, c:1, y}); });
   const stSum = P.every(y => isNum(y.stN)) ? P.reduce((a, y) => a + y.stN, 0) : null;
   return {n:P.length, P, G, konc, cap, stSum};
@@ -2926,15 +2926,15 @@ function waterSteps(o){
     'Poidła wyczyść mechanicznie, bez chemii, i zdejmij filtry – osad w nich trzyma resztki leków i środków (MSD). Linie ustaw poziomo. W martwej przestrzeni instalacji może zostać do 10% wody – sprawdź swoją (MSD).',
     o.lay ? `Sprawdź wydatek smoczków w kilku liniach: naczynie pod smoczkiem przez 1 min. Młode kury: wiek w dniach + 20 ml/min${isNum(o.age) && o.age > 0 && o.age < 140 ? ` – teraz ok. ${fmt0(Math.min(100, o.age + 20))} ml/min` : ''}, najwyżej ok. 100 ml/min. Za słaby przepływ – ptaki nie wypiją roztworu na czas; smoczki na wysokości, przy której kura pije z wyprostowaną szyją (Sygnały kur nieśnych).` : null,
     o.broil ? 'Dostęp do wody na czas szczepienia (MSD, brojlery): najwyżej 15 ptaków na smoczek albo 35 na miseczkę, poidło dzwonowe 0,6 cm na ptaka. Gdy poideł dzwonowych za mało – dostaw na czas szczepienia.' : null,
-    o.doz ? `Umyj dozownik, wiadro i wąż ssący samą wodą. Sprawdź, czy dozownik daje ustawiony %: ${o.pct > 0 ? `przy ${fmtT(o.pct)}% ubytek 1 l z wiadra = ${fmt0(100 / o.pct)} l na wodomierzu` : 'ubytek z wiadra porównaj z wodomierzem'}.` : 'Umyj zbiornik samą wodą – bez detergentów i środków dezynfekcyjnych.',
+    o.doz ? `Umyj dozownik, pojemnik i wąż ssący samą wodą. Sprawdź, czy dozownik daje ustawiony %: ${o.pct > 0 ? `przy ${fmtT(o.pct)}% ubytek 1 l z pojemnika = ${fmt0(100 / o.pct)} l na wodomierzu` : 'ubytek z pojemnika porównaj z wodomierzem'}.` : 'Umyj zbiornik samą wodą – bez detergentów i środków dezynfekcyjnych.',
     o.doz ? 'Najlepiej próba bez szczepionki: woda + stabilizator z barwnikiem przez dozownik – widać, ile roztworu zejdzie i czy barwnik dochodzi do końca linii.' : null,
-    sb.id === 'brak' ? null : isNum(sb.qty) ? `Przygotuj stabilizator: ${sb.txt} (${sb.rule}) – liczony na całą wodę${o.doz ? Bn > 1 ? `, rozdzielony na ${Bn} ${pl(Bn, 'wiadro', 'wiadra', 'wiader')}${isNum(o.B.stSum) && o.B.stSum !== sb.qty ? ` (każde wiadro w górę, razem ${o.B.stSum})` : ''}: ${o.B.G.map(g => g.c > 1 ? `po ${g.y.st} do ${g.c} wiader` : `${g.y.st} do jednego`).join(', ')}` : ', cała ilość idzie do wiadra' : ''}.` : `Przygotuj stabilizator – dawka z ${sb.id === 'mleko' ? 'ChPLW' : 'etykiety'}, liczona na całą wodę${o.doz ? '; cała ilość idzie do wiadra' : ''}.`];
+    sb.id === 'brak' ? null : isNum(sb.qty) ? `Przygotuj stabilizator: ${sb.txt} (${sb.rule}) – liczony na całą wodę${o.doz ? Bn > 1 ? `, rozdzielony na ${Bn} ${pl(Bn, 'pojemnik', 'pojemniki', 'pojemników')}${isNum(o.B.stSum) && o.B.stSum !== sb.qty ? ` (każdy pojemnik w górę, razem ${o.B.stSum})` : ''}: ${o.B.G.map(g => g.c > 1 ? `po ${g.y.st} do ${g.c} pojemników` : `${g.y.st} do jednego`).join(', ')}` : ', cała ilość idzie do pojemnika' : ''}.` : `Przygotuj stabilizator – dawka z ${sb.id === 'mleko' ? 'ChPLW' : 'etykiety'}, liczona na całą wodę${o.doz ? '; cała ilość idzie do pojemnika' : ''}.`];
   const day = [
     `Rano zakręć wodę i podnieś linie poideł – wstrzymanie ${o.thirst || '1–2 h wg ChPLW (krócej w upale)'}. Spuść z linii wodę z chlorem.`,
-    o.doz ? Bn > 1 ? `Roztwór rozrabiaj w ${Bn} wiadrach po kolei (${wiadraTxt(o.B)}), każde tuż przed użyciem. Do wiadra: woda${o.B.P[0].st ? ' + jego część stabilizatora' : ''}${wt}.` : `Do wiadra: ${o.vml > 0 && isNum(o.stock) ? `${fmt(o.stock - o.vml / 1000, 1)} l wody (szczepionka ${fmt0(o.vml)} ml dopełni do ${st} l)` : `${st} l wody`}${mk}${wt}${isNum(sb.qty) && (STAB[sb.id] || {}).u && isNum(o.stock) && sb.qty / o.stock >= 1 ? ' – przy tylu tabletkach w małej ilości wody mieszaj, aż wszystkie całkiem się rozpuszczą' : ''}.` : `Do zbiornika: ${fmt0(o.V)} l wody${mk}${wt}.`,
-    'Woda chłodna: MSD – w linii 8–15 °C (ciepło osłabia szczepionkę), Ceva – w zbiorniku 14–20 °C. Wiadro plastikowe, mieszadło plastikowe albo drewniane – metale inaktywują szczepionkę. Temperaturę i wygląd wody sprawdź na początku i na końcu linii – na końcu bywa gorsza (Sygnały kur nieśnych).',
-    `Fiolki${o.packs && o.packs !== '–' ? ` (${o.packs} dawek)` : ''} otwieraj pod wodą, w rękawicach ochronnych (Sygnały kur nieśnych), przepłucz kilka razy, wlej ${o.doz ? Bn > 1 ? o.B.konc ? 'wszystkie do ok. 1 l wody, wymieszaj i koncentrat podziel równo do wiader' : `do wiader – ${o.B.G.map(g => g.c > 1 ? `po ${g.y.vt} do ${g.c} wiader (po ${fmt(g.y.l, 1)} l)` : `${g.y.vt} do wiadra ${fmt(g.y.l, 1)} l`).join(', ')}` : 'do wiadra' : 'do zbiornika'} i wymieszaj${Bn > 1 ? '; wiadro uzupełnij wodą do podanej ilości' : ''}.`,
-    o.doz ? `Ustaw dozownik na ${o.pct > 0 ? fmtT(o.pct) : '…'}% i włóż wąż ssący do ${Bn > 1 ? 'pierwszego wiadra. Gdy w wiadrze zostanie ok. 1 l, przełóż wąż do następnego, gotowego wiadra – dozownik nie może zassać powietrza' : 'wiadra'}.` : null,
+    o.doz ? Bn > 1 ? `Roztwór rozrabiaj w ${Bn} pojemnikach po kolei (${wiadraTxt(o.B)}), każdy tuż przed użyciem. Do wiadra: woda${o.B.P[0].st ? ' + jego część stabilizatora' : ''}${wt}.` : `Do pojemnika: ${o.vml > 0 && isNum(o.stock) ? `${fmt(o.stock - o.vml / 1000, 1)} l wody (szczepionka ${fmt0(o.vml)} ml dopełni do ${st} l)` : `${st} l wody`}${mk}${wt}${isNum(sb.qty) && (STAB[sb.id] || {}).u && isNum(o.stock) && sb.qty / o.stock >= 1 ? ' – przy tylu tabletkach w małej ilości wody mieszaj, aż wszystkie całkiem się rozpuszczą' : ''}.` : `Do zbiornika: ${fmt0(o.V)} l wody${mk}${wt}.`,
+    'Woda chłodna: MSD – w linii 8–15 °C (ciepło osłabia szczepionkę), Ceva – w zbiorniku 14–20 °C. Pojemnik plastikowy, mieszadło plastikowe albo drewniane – metale inaktywują szczepionkę. Temperaturę i wygląd wody sprawdź na początku i na końcu linii – na końcu bywa gorsza (Sygnały kur nieśnych).',
+    `Fiolki${o.packs && o.packs !== '–' ? ` (${o.packs} dawek)` : ''} otwieraj pod wodą, w rękawicach ochronnych (Sygnały kur nieśnych), przepłucz kilka razy, wlej ${o.doz ? Bn > 1 ? o.B.konc ? 'wszystkie do ok. 1 l wody, wymieszaj i koncentrat podziel równo do pojemników' : `do pojemników – ${o.B.G.map(g => g.c > 1 ? `po ${g.y.vt} do ${g.c} pojemników (po ${fmt(g.y.l, 1)} l)` : `${g.y.vt} do pojemnika ${fmt(g.y.l, 1)} l`).join(', ')}` : 'do pojemnika' : 'do zbiornika'} i wymieszaj${Bn > 1 ? '; pojemnik uzupełnij wodą do podanej ilości' : ''}.`,
+    o.doz ? `Ustaw dozownik na ${o.pct > 0 ? fmtT(o.pct) : '…'}% i włóż wąż ssący do ${Bn > 1 ? 'pierwszego pojemnika. Gdy w pojemniku zostanie ok. 1 l, przełóż wąż do następnego, gotowego pojemnika – dozownik nie może zassać powietrza' : 'pojemnika'}.` : null,
     `Napełnij linie: otwórz końce linii i spuszczaj, aż ${dye === 1 ? 'pojawi się zabarwiony roztwór' : dye === 2 ? 'pojawi się roztwór ze stabilizatorem (zabarwiony, jeśli preparat ma barwnik)' : sb.id === 'mleko' ? 'pojawi się mleczny roztwór' : 'spłynie woda stojąca w liniach'} (Aviagen: ok. 1 l na każde 3 m linii smoczkowej). Zamknij końce. Najlepiej przy przyciemnionym świetle.`,
     `Opuść linie, zapal światło i obchodź kurnik, żeby ptaki piły – zwłaszcza boczne strefy, gdzie siedzą słabsze ptaki (Sygnały brojlerów). Roztwór ma zejść w ${o.win}.`,
     'Tuż przed końcem roztworu odkręć dopływ czystej wody – linie się nie zapowietrzą (MSD).',
@@ -3663,11 +3663,19 @@ function calc(){
   if(route === 'woda'){
     const w = (v && v.r && v.r.woda) || null; const meas = parseFloat(String($('w-meas').value).replace(',','.'));
     let V, L, basis, range = null;
-    // Bez pomiaru godzinowego: zużycie z doby ÷ godziny światła × czas pojenia (Turkey Signals, Roodbont 2019)
-    const wh = w && w.h ? w.h : 2, wDay = pf($('w-day').value), wLight = pf($('w-light').value), byDay = isNum(wDay) && wDay > 0 && isNum(wLight) && wLight > 0 && wLight <= 24 ? wDay / wLight * wh : null;
-    $('w-day-hint').textContent = byDay ? `≈ ${fmt0(wDay / wLight)} l/h → ${fmt0(byDay)} l w ${fmtT(wh)} h` : 'gdy nie mierzysz godzinowo: dobę dzielę przez godziny światła';
+    // Standard: obsługa fermy podaje zużycie wody z ostatniej doby; dzielę je na godziny (światła, gdy podane – ptaki piją
+    // głównie przy świetle, Turkey Signals, Roodbont 2019; inaczej 24 h) i liczę wodę na czas pojenia (wg ChPLW albo wybrany).
+    const whCh = w && w.h ? w.h : 2, whSel = pf($('w-czas').value), wh = whSel > 0 ? whSel : whCh;
+    const winMaxH = (() => { const m = String((w && w.win) || '').replace(/,/g, '.').match(/(\d+(?:\.\d+)?)\s*h/); return m ? parseFloat(m[1]) : null; })();
+    $('w-czas').options[0].textContent = `wg ChPLW (${fmtT(whCh)} h)`; $('w-h').textContent = fmtT(wh);
+    $('w-czas-hint').textContent = w && w.win ? `ChPLW: wypić w ${w.win}` : 'zwykle 1–2 h';
+    if(whSel > 0 && winMaxH && whSel > winMaxH + 1e-9) msgs.push(['warn', `Czas pojenia ${fmtT(whSel)} h – dłużej, niż podaje ChPLW (${w.win}). Szczepionka w wodzie traci miano – skróć czas albo zmniejsz ilość wody.`]);
+    const wDay = pf($('w-day').value), wLight = pf($('w-light').value), hrs = isNum(wLight) && wLight > 0 && wLight <= 24 ? wLight : 24;
+    const perH = isNum(wDay) && wDay > 0 ? wDay / hrs : null, byDay = perH ? perH * wh : null;
+    $('w-day-hint').textContent = perH ? `${fmt0(wDay)} l ÷ ${fmtT(hrs)} h${hrs < 24 ? ' światła' : ''} = ${fmt0(perH)} l/h → 1 h: ${fmt0(perH)} l · 1,5 h: ${fmt0(perH * 1.5)} l · 2 h: ${fmt0(perH * 2)} l` : 'dobę dzielę na godziny i liczę wodę na czas pojenia';
     if(isFinite(meas) && meas > 0){ V = meas; L = birds > 0 ? meas / (birds/1000) : null; basis = `zmierzone zużycie w ${fmtT(wh)} h`; }
-    else if(byDay){ V = byDay; L = birds > 0 ? byDay / (birds/1000) : null; basis = `z doby: ${fmt0(wDay)} l ÷ ${fmtT(wLight)} h światła × ${fmtT(wh)} h`; }
+    else if(byDay){ V = byDay; L = birds > 0 ? byDay / (birds/1000) : null; basis = `z doby: ${fmt0(wDay)} l ÷ ${fmtT(hrs)} h${hrs < 24 ? ' światła' : ''} × ${fmtT(wh)} h pojenia`;
+      if(hrs === 24) msgs.push(['info', `Doba podzielona na 24 h. Ptaki piją głównie przy świetle – podaj godziny światła, a wody na ${fmtT(wh)} h wyjdzie więcej i dokładniej.`]); }
     else {
       const lw = layWater($('bird').value, age); if(lw) msgs.push(['info', `Sygnały kur nieśnych: ${lw.txt}${birds > 0 ? ` – przy ${fmt0(birds)} ptakach ok. ${fmt0(lw.l20 * birds / 1000)} l na dobę (upał: ${fmt0(lw.l32 * birds / 1000)} l)` : ''}. Do szczepienia wpisz wyżej zużycie z doby i godziny światła albo – pewniej – odczyt z wodomierza.`]);
       const res = (w && w.rule !== 'measured') ? waterRule(w, age, !!bird.repro, parseInt($('w-dose').value || '0', 10), $('bird').value) : {l:null, warn:[]};
@@ -3683,56 +3691,57 @@ function calc(){
     }
     const sid = stabId(), milk = sid === 'mleko' ? Math.max(0, num('w-milk',0)) : 0, wmode = $('w-mode').value, doz = wmode === 'doz';
     const stab = stabAmount(sid, V, milk);
-    const cap = pf($('w-buck').value) > 0 ? pf($('w-buck').value) : WIADRO_DOM;
+    // Pojemnik: tylko przy doborze – wpisana pojemność całkowita, liczę na 90% (pojemność efektywna).
+    // „Mam ustawiony %” – bez pojemnika: aplikacja podaje litry roztworu, pojemnik dobierasz sam.
+    const auto = doz && $('w-dset').value !== 'pct', capTot = pf($('w-buck').value) > 0 ? pf($('w-buck').value) : WIADRO_DOM, cap = auto ? capTot * POJ_EF : Infinity;
     // objętość szczepionki: płynna – z ChPLW (ml na ptaka) albo wpisana; liofilizat w fiolkach – pomijalna
     const vmlIn = pf($('w-vml').value), vmlCh = w && isNum(w.vacc) && birds > 0 ? birds * w.vacc : null, vml = vmlIn >= 0 && isNum(vmlIn) ? vmlIn : (vmlCh || 0);
     $('w-vml').placeholder = vmlCh ? fmt0(vmlCh) : '0';
     $('w-vml-hint').textContent = vmlCh ? `wg ChPLW ${fmtT(w.vacc, 3)} ml na ptaka = ${fmt0(vmlCh)} ml; pusto = tyle` : 'liofilizat w fiolkach – pomijalna; płynna – wpisz';
-    const DS = doz ? dozDobor({V, cap, auto:$('w-dset').value !== 'pct', pctIn:pf($('w-pct').value), chce:pf($('w-chce').value), zakres:$('w-dozm').value === 'inny' ? $('w-zakres').value : $('w-dozm').value, vL:vml / 1000}) : null;
+    const DS = doz ? dozDobor({V, cap, auto, pctIn:pf($('w-pct').value), zakres:$('w-dozm').value === 'inny' ? $('w-zakres').value : $('w-dozm').value, vL:vml / 1000}) : null;
     const pct = DS ? DS.pct : NaN, win = (w && w.win) || '1,5–2 h', stock = DS && pct > 0 ? V * pct / 100 : null;
     const B = doz && isNum(stock) ? wiadra(stock, cap, bp && bp.use, stab) : null;
-    const auto = doz && $('w-dset').value !== 'pct';
-    dozViz(doz && DS && V > 0 ? {V, cap, DS, pct, stock} : null);
-    $('w-buck-wrap').hidden = $('w-dset-wrap').hidden = !doz; $('w-pct-wrap').hidden = !doz || auto; $('w-chce-wrap').hidden = $('w-dozm-wrap').hidden = !auto; $('w-zakres-wrap').hidden = !auto || $('w-dozm').value !== 'inny'; $('w-vml-wrap').hidden = !doz;
-    $('w-chce').placeholder = fmtT(Math.floor(cap * 0.9 * 2) / 2);
-    $('w-buck-hint').textContent = auto ? 'pojemność wiadra (zwykle 15 albo 18 l); pusto = 15 l' : 'ile roztworu zmieścisz w wiadrze (pusto = 15 l) – więcej podzielę na porcje';
+    dozViz(auto && DS && V > 0 ? {V, cap, DS, pct, stock} : null);
+    $('w-dset-wrap').hidden = !doz; $('w-buck-wrap').hidden = !auto; $('w-pct-wrap').hidden = !doz || auto; $('w-dozm-wrap').hidden = !auto; $('w-zakres-wrap').hidden = !auto || $('w-dozm').value !== 'inny'; $('w-vml-wrap').hidden = !doz;
+    $('w-buck-hint').textContent = `efektywnie 90%: ${fmt(capTot * POJ_EF, 1)} l${pf($('w-buck').value) > 0 ? '' : ' – pusto = 15 l (zwykle wiaderko 15 albo 18 l)'}`;
     if(auto && isNum(pct)) $('w-pct').value = fmtT(pct);
     tiles.push({k:doz ? 'Woda przez dozownik' : 'Woda', v:fmt0(V) + ' l', s:basis, main:true});
-    if(DS && DS.auto && isNum(pct)) tiles.push({k:'Ustaw dozownik', v:fmtT(pct) + '%', main:true, s:`${fmt(stock, 1)} l roztworu na ${fmt0(V)} l wody – ${B && B.n > 1 ? 'porcjami z wiader' : 'jedno wiadro'} na cały czas pojenia`});
-    if(B && B.n === 1) tiles.push({k:'Roztwór w wiadrze', v:fmt(stock, stock < 10 ? 2 : 1) + ' l', main:!!(DS && DS.auto), s:vml > 0 ? `woda ${fmt(stock - vml / 1000, 1)} l + szczepionka ${fmt0(vml)} ml${stab.txt && isNum(stab.qty) ? ' + stabilizator' : ''}` : `dozownik ${fmtT(pct)}% · woda${stab.txt && isNum(stab.qty) ? ' + stabilizator' : ''} + wszystkie fiolki`});
-    else if(B) tiles.push({k:`Roztwór – ${B.n} ${pl(B.n, 'wiadro', 'wiadra', 'wiader')} po kolei`, v:wiadraTxt(B), main:true,
-      s:B.konc ? `wiadro do ${fmtT(cap)} l · fiolki rozpuść razem i koncentrat podziel równo${B.P[0].st ? `; w każdym ${B.P[0].st}` : ''}` : B.G.map(g => `${B.G.length > 1 ? `${fmt(g.y.l, 1)} l: ` : 'w każdym: '}${wiadroSkl(g.y)}`).join(' · ') + ` · razem ${fmt(stock, 1)} l przy ${fmtT(pct)}%`});
+    if(DS && DS.auto && isNum(pct)) tiles.push({k:'Ustaw dozownik', v:fmtT(pct) + '%', main:true, s:`${fmt(stock, 1)} l roztworu na ${fmt0(V)} l wody – ${B && B.n > 1 ? 'porcjami z kilku pojemników' : 'jeden pojemnik'} na cały czas pojenia`});
+    if(B && B.n === 1 && !auto) tiles.push({k:'Roztwór do przygotowania', v:fmt(stock, stock < 10 ? 2 : 1) + ' l', main:true, s:`dozownik ${fmtT(pct)}% · weź pojemnik co najmniej ${fmt0(Math.ceil(stock / POJ_EF))} l (wypełniony do 90%)${vml > 0 ? ` · woda ${fmt(stock - vml / 1000, 1)} l + szczepionka ${fmt0(vml)} ml` : ''}`});
+    else if(B && B.n === 1) tiles.push({k:'Roztwór w pojemniku', v:fmt(stock, stock < 10 ? 2 : 1) + ' l', main:!!(DS && DS.auto), s:vml > 0 ? `woda ${fmt(stock - vml / 1000, 1)} l + szczepionka ${fmt0(vml)} ml${stab.txt && isNum(stab.qty) ? ' + stabilizator' : ''}` : `dozownik ${fmtT(pct)}% · woda${stab.txt && isNum(stab.qty) ? ' + stabilizator' : ''} + wszystkie fiolki`});
+    else if(B) tiles.push({k:`Roztwór – ${B.n} ${pl(B.n, 'pojemnik', 'pojemniki', 'pojemników')} po kolei`, v:wiadraTxt(B), main:true,
+      s:B.konc ? `pojemnik do ${fmt(cap, 1)} l · fiolki rozpuść razem i koncentrat podziel równo${B.P[0].st ? `; w każdym ${B.P[0].st}` : ''}` : B.G.map(g => `${B.G.length > 1 ? `${fmt(g.y.l, 1)} l: ` : 'w każdym: '}${wiadroSkl(g.y)}`).join(' · ') + ` · razem ${fmt(stock, 1)} l przy ${fmtT(pct)}%`});
     tiles.push({k:'Na 1000 ptaków', v:fmt(L,1) + ' l', s:range && range[0] !== range[1] ? `zakres ChPLW ${fmtRange(range)} l (przyjęto środek)` : ''});
-    // Stężenie: wszystkie dawki z fiolek rozpuszczone w roztworze (wiadro), a przez dozownik – w całej wodzie do picia
+    // Stężenie: wszystkie dawki z fiolek rozpuszczone w roztworze (pojemnik), a przez dozownik – w całej wodzie do picia
     const dz = bp ? bp.total : null, stez = isNum(dz) && dz > 0 && V > 0 ? {woda:dz / V, wiadro:B && isNum(stock) && stock > 0 ? dz / stock : null} : null;
     if(stez){
       const mlW = V * 1000 / dz;
-      if(stez.wiadro) tiles.push({k:'Stężenie w wiadrze', v:`${fmt0(stez.wiadro)} dawek/l`, s:`1 dawka w ${fmt(1000 / stez.wiadro, 1000 / stez.wiadro < 1 ? 2 : 1)} ml roztworu${vml > 0 ? ` · szczepionka ${fmt(vml / 1000 / stock * 100, 1)}% objętości` : ''} · dozownik rozcieńcza ${fmt0(100 / pct)} razy`});
+      if(stez.wiadro) tiles.push({k:'Stężenie w pojemniku', v:`${fmt0(stez.wiadro)} dawek/l`, s:`1 dawka w ${fmt(1000 / stez.wiadro, 1000 / stez.wiadro < 1 ? 2 : 1)} ml roztworu${vml > 0 ? ` · szczepionka ${fmt(vml / 1000 / stock * 100, 1)}% objętości` : ''} · dozownik rozcieńcza ${fmt0(100 / pct)} razy`});
       tiles.push({k:'Stężenie w wodzie do picia', v:`${fmt(stez.woda, stez.woda < 10 ? 1 : 0)} dawek/l`, s:`1 dawka w ${fmt0(mlW)} ml wody${vml > 0 ? ` · ${fmt(vml / V, 2)} ml szczepionki na 1 l` : ''}${birds > 0 ? ` · ${fmt(dz / birds, 2)} dawki na ptaka` : ''}`});
     }
     if(stab.txt && isNum(stab.qty)){
       const sN = B && B.n > 1 && isNum(B.stSum) ? B.P.map(y => y.stN) : null, sU = sN && STAB[sid].u ? STAB[sid].u : null;
       tiles.push({k:sid === 'mleko' ? 'Mleko w proszku' : 'Stabilizator', v:sid === 'mleko' ? fmt(stab.kg, 2) + ' kg' : sN && sU ? `${B.stSum} ${pl(B.stSum, ...sU)} ${STAB[sid].n}` : stab.txt.replace(' stabilizatora', ''),
-        s:sN ? `${sN.every(x => x === sN[0]) ? `po ${sN[0]} do każdego wiadra` : `do wiader: ${sN.join(' + ')}`}${B.stSum !== stab.qty ? ` – na samą wodę wystarczy ${stab.qty} (${stab.rule}), ale każde wiadro liczone w górę` : ` (${stab.rule})`}` : `${stab.rule}${B ? B.n > 1 ? ' – rozdziel na wiadra (wyżej)' : ' – całość do wiadra' : ''}`});
+        s:sN ? `${sN.every(x => x === sN[0]) ? `po ${sN[0]} do każdego pojemnika` : `do pojemników: ${sN.join(' + ')}`}${B.stSum !== stab.qty ? ` – na samą wodę wystarczy ${stab.qty} (${stab.rule}), ale każdy pojemnik liczony w górę` : ` (${stab.rule})`}` : `${stab.rule}${B ? B.n > 1 ? ' – rozdziel na pojemniki (wyżej)' : ' – całość do pojemnika' : ''}`});
     }
-    tiles.push({k:'Czas wypicia', v:win, s:w && w.win ? 'wg ChPLW' : 'zalecenie ogólne'});
+    tiles.push({k:'Czas wypicia', v:whSel > 0 ? fmtT(whSel) + ' h' : win, s:whSel > 0 ? `wybrany${w && w.win ? `; ChPLW: ${w.win}` : ''}` : w && w.win ? 'wg ChPLW' : 'zalecenie ogólne'});
     if(w && isNum(w.vacc)) tiles.push({k:'Szczepionka płynna', v:fmt(birds * w.vacc, 1) + ' ml', s:`${fmtT(w.vacc,3)} ml na ptaka`});
     if(w && w.thirst) msgs.push(['info', 'Wstrzymanie wody przed podaniem: ' + w.thirst + '.']);
     if(age < 5) msgs.push(['warn', 'MSD: do ok. 5. dnia życia pisklęta piją nieregularnie i mało – szczepienie przez wodę bywa wtedy nieskuteczne. Pilnuj, żeby wszystkie piły; sprawdź wola z barwnikiem.']);
     if(doz){
-      // Dozownik proporcjonalny: w wiadrze cała szczepionka; dozownik dodaje pct% roztworu do każdego litra wody,
+      // Dozownik proporcjonalny: w pojemniku cała szczepionka; dozownik dodaje pct% roztworu do każdego litra wody,
       // więc roztworu ma być tyle, ile wody ptaki wypiją w czasie szczepienia × pct%.
       if(pct > 0){
         DS.msgs.forEach(x => msgs.push(x));
         if(!DS.auto && (pct < 0.2 || pct > 5)) msgs.push(['warn', `Ustawienie ${fmtT(pct)}% – sprawdź zakres swojego dozownika (Dosatron: 0,2–2%, 0,5–3% albo 1–5%, zależnie od modelu).`]);
-        if(vml / 1000 > stock * 0.9) msgs.push(['bad', `Sama szczepionka (${fmt0(vml)} ml) zajmuje prawie cały roztwór (${fmt(stock, 1)} l) – ${DS.auto ? 'przygotuj więcej roztworu albo większe wiadro' : 'ustaw wyższy %'}.`]);
+        if(vml / 1000 > stock * 0.9) msgs.push(['bad', `Sama szczepionka (${fmt0(vml)} ml) zajmuje prawie cały roztwór (${fmt(stock, 1)} l) – ${DS.auto ? 'przygotuj więcej roztworu albo większy pojemnik' : 'ustaw wyższy %'}.`]);
         msgs.push(['info', `Dozownik ${fmtT(pct)}%: ${fmt(stock, 1)} l roztworu zejdzie razem z ${fmt0(V)} l wody. Wszystkie fiolki i stabilizator idą do roztworu – szczepionka trafia do linii tylko przez dozownik.`]);
         if(B && B.n > 1){
-          msgs.push(['warn', `${fmt(stock, 1)} l roztworu nie zmieści się w wiadrze ${fmtT(cap)} l – rozrabiaj go w ${B.n} porcjach: ${wiadraTxt(B)}. ${B.konc ? 'Fiolek jest mniej niż wiader, więc rozpuść je razem w ok. 1 l wody i koncentrat podziel równo do wiader. ' : ''}Każde wiadro przygotuj tuż przed użyciem: woda, stabilizator, odczekaj, potem szczepionka. Gdy w wiadrze zostanie ok. 1 l, przełóż wąż ssący do następnego – dozownik nie może zassać powietrza.`]);
+          msgs.push(['warn', `${fmt(stock, 1)} l roztworu nie zmieści się w pojemniku (${fmt(cap, 1)} l = 90% pojemności) – rozrabiaj go w ${B.n} porcjach: ${wiadraTxt(B)}. ${B.konc ? 'Fiolek jest mniej niż pojemników, więc rozpuść je razem w ok. 1 l wody i koncentrat podziel równo do pojemników. ' : ''}Każdy pojemnik przygotuj tuż przed użyciem: woda, stabilizator, odczekaj, potem szczepionka. Gdy w pojemniku zostanie ok. 1 l, przełóż wąż ssący do następnego – dozownik nie może zassać powietrza.`]);
           const p1 = Math.floor(cap / V * 1000) / 10;
-          if(!DS.auto && p1 >= DS.min && p1 < pct) msgs.push(['info', `Jeśli dozownik ma niższe ustawienie: przy ${fmtT(p1)}% roztworu będzie ${fmt(V * p1 / 100, 1)} l i zmieści się w jednym wiadrze.`]);
+          if(!DS.auto && p1 >= DS.min && p1 < pct) msgs.push(['info', `Jeśli dozownik ma niższe ustawienie: przy ${fmtT(p1)}% roztworu będzie ${fmt(V * p1 / 100, 1)} l i zmieści się w jednym pojemniku.`]);
         }
-        if(stab.txt && isNum(stab.qty)) msgs.push(['info', `Stabilizator liczy się na całą wodę, która przejdzie przez dozownik (${stab.rule}), więc w wiadrze jest go ${fmt0(100 / pct)} razy więcej niż w poidłach${STAB[sid].per && (STAB[sid].g || STAB[sid].u) ? ` – przy ${fmtT(pct)}% to ${STAB[sid].g ? `saszetka ${STAB[sid].g} g` : `1 ${STAB[sid].u[0]}`} na ${fmtT(STAB[sid].per * pct / 100)} l roztworu${sid === 'vacsafe' ? ' (zasada liczenia z broszury MSD)' : ''}` : ''}${sid === 'mleko' ? '. Mieszaj roztwór w trakcie podawania – mleko opada' : ''}.`]);
+        if(stab.txt && isNum(stab.qty)) msgs.push(['info', `Stabilizator liczy się na całą wodę, która przejdzie przez dozownik (${stab.rule}), więc w pojemniku jest go ${fmt0(100 / pct)} razy więcej niż w poidłach${STAB[sid].per && (STAB[sid].g || STAB[sid].u) ? ` – przy ${fmtT(pct)}% to ${STAB[sid].g ? `saszetka ${STAB[sid].g} g` : `1 ${STAB[sid].u[0]}`} na ${fmtT(STAB[sid].per * pct / 100)} l roztworu${sid === 'vacsafe' ? ' (zasada liczenia z broszury MSD)' : ''}` : ''}${sid === 'mleko' ? '. Mieszaj roztwór w trakcie podawania – mleko opada' : ''}.`]);
         const um = useMinutes(v), wm = String(win).match(/(\d+(?:[.,]\d+)?)\s*h/g), winMax = wm ? Math.max(...wm.map(x => parseFloat(x.replace(',', '.')))) : 2;
         if(um && winMax * 60 + 20 > um && !(B && B.n > 1)) msgs.push(['warn', `Roztwór ze szczepionką trzeba zużyć w ${v.use} od rozpuszczenia, a picie z napełnianiem linii potrwa ok. ${fmtT(winMax)} h. Przygotuj roztwór w dwóch porcjach – fiolki rozpuszczone osobno dla każdej.`]);
       }
@@ -3945,8 +3954,8 @@ function reportText(){
   }
   if(R.route === 'woda') sec('WODA DO PICIA', [rkv('Woda', `${fmt0(R.water_l)} l (${fmt(R.l1000,1)} l na 1000)`), rkv('Wyliczenie', R.waterBasis),
     R.stab ? rkv('Stabilizator', R.stab.txt + (R.stab.rule ? ` (${R.stab.rule})` : '')) : R.milk_kg > 0 ? rkv('Mleko', fmt(R.milk_kg,2) + ' kg mleka w proszku') : null,
-    R.stez ? rkv('Stężenie', `${R.stez.wiadro ? `w wiadrze ${fmt0(R.stez.wiadro)} dawek/l (1 dawka w ${fmt(1000 / R.stez.wiadro, 2)} ml) · ` : ''}w wodzie do picia ${fmt(R.stez.woda, 1)} dawek/l (1 dawka w ${fmt0(1000 / R.stez.woda)} ml)`) : null,
-    R.doser ? rkv('Dozownik', R.doser.porcje ? `${fmtT(R.doser.pct)}% – roztwór ${fmt(R.doser.stock_l,1)} l w ${R.doser.wiadra} wiadrach po kolei: ${R.doser.porcje}` : `${fmtT(R.doser.pct)}% – roztwór w wiadrze ${fmt(R.doser.stock_l,1)} l (wszystkie fiolki${R.stab || R.milk_kg > 0 ? ' i stabilizator' : ''})`) : null]);
+    R.stez ? rkv('Stężenie', `${R.stez.wiadro ? `w pojemniku ${fmt0(R.stez.wiadro)} dawek/l (1 dawka w ${fmt(1000 / R.stez.wiadro, 2)} ml) · ` : ''}w wodzie do picia ${fmt(R.stez.woda, 1)} dawek/l (1 dawka w ${fmt0(1000 / R.stez.woda)} ml)`) : null,
+    R.doser ? rkv('Dozownik', R.doser.porcje ? `${fmtT(R.doser.pct)}% – roztwór ${fmt(R.doser.stock_l,1)} l w ${R.doser.wiadra} pojemnikach po kolei: ${R.doser.porcje}` : `${fmtT(R.doser.pct)}% – roztwór w pojemniku ${fmt(R.doser.stock_l,1)} l (wszystkie fiolki${R.stab || R.milk_kg > 0 ? ' i stabilizator' : ''})`) : null]);
   if(R.route === 'oko') sec('KROPLA DO OKA / NOSA', [rkv('Rozpuszczalnik', `${fmt0(R.diluent_ml)} ml (${fmtT(R.ml1000,1)} ml na 1000)`)]);
   if(R.route === 'inj'){
     const a = R.auto, i2 = R.inj2;
@@ -5013,8 +5022,8 @@ function renderRules(){
     <li>Gdy ChPLW nie podaje górnej granicy (np. AviPro Salmonella, Avishield), aplikacja przyjmuje najwyżej 40 l na 1000 i prosi o pomiar – starsze ptaki nie wypiją w czasie szczepienia tyle, ile wynika z reguły (ChPLW AviPro Salmonella: ilość wody w każdym przypadku z wodomierza).</li>
     <li>Pomiar (Aviagen): dzień wcześniej, o tej samej porze, zmierz wodomierzem, ile stado wypija w 2 h, i przygotuj tę ilość + 5%. Wstrzymanie wody – wg ChPLW (od ok. 30 min do 2–4 h, krócej w upale).</li>
     <li>Woda chłodna, bez chloru i dezynfekcji (uzdatnianie wyłączone 24–48 h przed i 24 h po).</li>
-    <li>Stabilizator: dziś zwykle gotowy preparat z niebieskim barwnikiem, który neutralizuje chlor i pokazuje, czy ptaki piły – np. Vac-Safe (MSD, 1 tabletka na 100 l, chlor do 5 ppm; wg MSD może zastąpić mleko w proszku) albo AviBlue (Elanco, 1 płaska nakrętka na 200 l). Przy dozowniku ilość liczy się na całą wodę i wsypuje do wiadra (Elanco: 1000 l przy 2% = 5 nakrętek w 20 l roztworu). Mleko w proszku (2–4 g/l) – gdy wymaga go ChPLW albo nie ma stabilizatora.</li>
-    <li>Dozownik proporcjonalny (np. Dosatron D25RE2: 0,2–2%): roztworu w wiadrze = woda wypita w czasie szczepienia × ustawiony %; przy 1% na 1000 l wody – 10 l roztworu. Wszystkie fiolki i stabilizator idą do wiadra; stabilizator liczy się na całą wodę.</li>
+    <li>Stabilizator: dziś zwykle gotowy preparat z niebieskim barwnikiem, który neutralizuje chlor i pokazuje, czy ptaki piły – np. Vac-Safe (MSD, 1 tabletka na 100 l, chlor do 5 ppm; wg MSD może zastąpić mleko w proszku) albo AviBlue (Elanco, 1 płaska nakrętka na 200 l). Przy dozowniku ilość liczy się na całą wodę i wsypuje do pojemnika (Elanco: 1000 l przy 2% = 5 nakrętek w 20 l roztworu). Mleko w proszku (2–4 g/l) – gdy wymaga go ChPLW albo nie ma stabilizatora.</li>
+    <li>Dozownik proporcjonalny (np. Dosatron D25RE2: 0,2–2%): roztworu w pojemniku = woda wypita w czasie szczepienia × ustawiony %; przy 1% na 1000 l wody – 10 l roztworu. Wszystkie fiolki i stabilizator idą do pojemnika; stabilizator liczy się na całą wodę.</li>
     <li>Linie napełnij roztworem przed opuszczeniem: spuszczaj z końców, aż pojawi się barwnik (Aviagen: ok. 1 l na 3 m linii smoczkowej).</li>
     <li>Kontrola (Aviagen): po szczepieniu obejrzyj 100 ptaków z co najmniej 3 miejsc kurnika – co najmniej 90% z zabarwionym językiem lub wolem. Serologia ok. 3 tyg. po szczepieniu (20 próbek) pokazuje, czy stado zareagowało równo.</li></ul></div>
   <div><h3>Oprysk</h3><ul class="list">
@@ -5710,7 +5719,7 @@ function bind(){
   $('s-noz').addEventListener('change', ev => { setNozzle(ev.target.value); saveEquipment(); calc(); });
   $('s-spr').addEventListener('change', () => { saveEquipment(); calc(); });
   $('s-nn').addEventListener('change', () => { saveEquipment(); calc(); });
-  ['w-mode', 'w-dset', 'w-dozm', 'w-pct', 'w-buck', 'w-chce', 'w-zakres', 'w-stab', 'w-stab-amt', 'w-stab-unit'].forEach(id => $(id).addEventListener('change', saveEquipment));
+  ['w-mode', 'w-dset', 'w-dozm', 'w-pct', 'w-buck', 'w-zakres', 'w-stab', 'w-stab-amt', 'w-stab-unit'].forEach(id => $(id).addEventListener('change', saveEquipment));
   $('crew').addEventListener('click', ev => { const li = ev.target.closest('li.tick'); if(li) chkToggle(li); });
   $('crew').addEventListener('keydown', ev => { const li = ev.target.closest && ev.target.closest('li.tick'); if(li && (ev.key === ' ' || ev.key === 'Enter')){ ev.preventDefault(); chkToggle(li); } });
   $('crew').addEventListener('toggle', ev => { if(ev.target.matches && ev.target.matches('details.howto')) S.howtoOpen = ev.target.open; }, true);

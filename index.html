@@ -801,6 +801,8 @@ ul.dx-lab small{color:var(--muted)}
 .l-sug p{margin:6px 0;font-size:.88rem}
 .l-sug small{color:var(--muted)}
 .dx-lek.on{background:var(--brand);color:var(--brand-ink)}
+.dx-inj{font-size:.84rem;color:var(--muted)}
+.dx-inj b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1358,7 +1360,7 @@ ul.dx-lab small{color:var(--muted)}
     <div class="stack">
       <div class="card">
         <h2>1. Stado</h2>
-        <p class="note">Wybieraj po kolei – każda odpowiedź zawęża listę chorób po prawej (na telefonie – niżej). Baza: 23 najczęstsze choroby kur i indyków.</p>
+        <p class="note">Wybieraj po kolei – każda odpowiedź zawęża listę chorób po prawej (na telefonie – niżej). Baza: 24 najczęstsze choroby kur i indyków.</p>
         <div class="row">
           <label class="wide">Ferma (kurnik)
             <input id="dx-ferma" type="text" autocomplete="off" placeholder="np. Nowak, kurnik 2"></label>
@@ -1913,11 +1915,12 @@ const VACCINES = [
  r:{spray:{ml:[150,300], d:[150,170], dist:'30–40 cm', water:'woda destylowana'},
     woda:{rule:'perDay', f:1, upTo:21, min:7, win:'1,5–2,5 h', thirst:'do 2 h', milk:'ok. 2 g/l (lub 20 ml/l mleka płynnego)'},
     oko:{ml:100, bird:'0,1 ml (2 krople)', water:'woda destylowana'}}},
-{id:'gallivac-ib88', n:'Gallivac IB88', m:'Boehringer Ingelheim', t:'żywa', dz:['IB'], s:'793B (CR88)', sp:['kury'], st:'v', src:[{t:'Ulotka PL (leki.pl)', u:'https://leki.pl/?p=152138'}, {t:'Rejestr PL: Gallivac IB88 Neo – tabletki musujące (pozwolenie 2527/16), ID 36860', u:'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/36860/leaflet'}],
- min:{kury:10}, minT:'brojlery: jedno szczepienie w 10.–15. dniu', pk:[1000,2000], use:'wg ChPLW', wd:'0 dni (Gallivac IB88 Neo)',
- lay:'Nioski: 3. i 12. tydzień, 3–5 tyg. przed szczepionką inaktywowaną.', mix:'Sprawdź w ChPLW.', sch:'Brojlery: 10.–15. dzień. Nioski: 3. tydz. + 12. tydz. W Rejestrze obecnie Gallivac IB88 Neo (tabletki musujące 1000 i 2000 dawek, karencja 0 dni) – dawkowanie sprawdź w jej ulotce.',
- r:{spray:{d:[80,150], dSrc:'ChPL Gallivac IB88 Neo (UK, NOAH; ten sam szczep i producent): sprzęt dający krople o średniej średnicy 80–150 µm, nie używać zamgławiaczy ani kropli <50 µm; wentylacja wyłączona w trakcie oprysku', note:'Oprysk gruboziarnisty; objętość wody wg instrukcji sprzętu (ChPLW nie podaje ml/1000). Rozpuścić w 3–5 ml wody.'},
-    oko:{ml:30, bird:'1 kropla 30 µl', note:'Rozpuścić w 3–5 ml wody sterylnej, rozcieńczyć do 30 ml.'}}},
+{id:'gallivac-ib88', n:'Gallivac IB88 Neo', m:'Boehringer Ingelheim Animal Health France', t:'żywa', pf:'tabletka musująca', dz:['IB'], s:'IB 793B, szczep CR88121, 4,0–5,3 log10 EID50', sp:['kury'], st:'v', ma:'2527', src:[RPLC(36860)],
+ min:{kury:1}, minT:'brojlery od 1. dnia życia, nioski od 3. tygodnia', pk:[1000,2000], use:'2 h po rozpuszczeniu (w 25°C)', wd:'0 dni',
+ lay:'Nie stosować w okresie nieśności.', mix:'Brak danych o podawaniu z innymi produktami – decyzja indywidualna.',
+ sch:'Brojlery od 1. dnia, nioski od 3. tygodnia. Odporność po 3 tygodniach, trwa 6 tygodni. Szczepić tylko zdrowe ptaki. (Dawniej Gallivac IB88 – w Rejestrze obecnie wersja Neo w tabletkach.)',
+ r:{spray:{d:[100,150], dSrc:'ChPLW PL Gallivac IB88 Neo: rozpylacz stałociśnieniowy, mikrokrople o przeciętnej średnicy 100–150 µm (gruba kropla) albo metoda CDA; nie używać rozpylaczy zamgławiających', water:'czysta, niechlorowana woda bez środków dezynfekcyjnych', note:'Objętość wody na 1000 ptaków wg instrukcji rozpylacza (ChPLW nie podaje ml). Tabletkę rozpuścić całkowicie przed szczepieniem. W kurniku wentylacja wyłączona w trakcie i kilka minut po oprysku.'},
+    oko:{ml:30, bird:'1 kropla', note:'Tabletka 1000 dawek w 30 ml czystej, niechlorowanej wody.'}}},
 {id:'tabic-ib-var206', n:'TAbic IB VAR206', m:'Phibro Animal Health', t:'żywa', pf:'tabletki musujące do sporządzania zawiesiny', dz:['IB'], s:'VAR206 – wariant IB typu 2 (2-06)', sp:['kury'], st:'v', src:[{t:'ChPLW PL TAbic IB VAR206 (Phibro Animal Health Polska)', u:'https://www.pahc.com/wp-content/uploads/Poland/Charakterystyka-TAbic-IB-VAR206.pdf'}, SRC_REPORT],
  min:{kury:1}, minT:'od 1. dnia życia (brojlery i nioski)', pk:[500,1000,2000,2500,5000,10000], use:'3 h po rozpuszczeniu (zalecane od razu)', wd:'0 dni',
  lay:'Nie w okresie nieśności ani 4 tyg. przed (pkt 4.9 dopuszcza dodatkowe szczepienie niosek – rozbieżność, ustal z lekarzem).', mix:'Nie mieszać z innymi szczepionkami, poza szczepionką przeciw ND (potwierdzono jednoczesne stosowanie). Inne – decyzja indywidualna.',
@@ -2506,6 +2509,64 @@ const VACCINES = [
  r:{spray:{ml:[240,240], d:[100,null], note:'Oprysk na ptaki: ok. 24 ml na 100 piskląt (0,24 ml na ptaka) – 240 ml wody na 1000 dawek (1200 ml na 5000), duże krople ≥100 µm, ciśnienie 3 bar; barwnik Brilliant Blue E133 0,01%. Fiolkę wstrząsać 30 s, płukać 3 razy; zbiornik regularnie mieszać. Pisklęta zostają w boksie co najmniej 1 h, przy dobrym świetle. Oprysk na paszę – wg ulotki (1000 dawek w ok. 1 l wody).'},
     woda:{rule:'fixed', l:[5,5], min:3, thirst:'2–4 h', win:'monitorować spożycie', note:'Na 1000 dawek: 3 l wody z 5 g gumy ksantanowej + 2 l zawiesiny szczepionki = 5 l (5000 dawek: 15 l + 25 g gumy, zawiesina 10 l). Poidła równomiernie, miejsca dla wszystkich piskląt. Stabilizatora z barwnikiem ulotka nie przewiduje.'}}},
 
+/* ---------- Uzupełnienie 12/2026 – szczepionki z drogą „oprysk” z Rejestru Produktów Leczniczych (ChPLW PL) ---------- */
+{id:'hipraviar-clon', n:'Hipraviar Clon', m:'Laboratorios Hipra', t:'żywa', pf:'liofilizat do sporządzania zawiesiny', dz:['ND'], s:'ND szczep CL/79, 10^6,5–10^7,7 EID50', sp:['kury'], st:'v', ma:'1302', src:[RPLC(16788)],
+ min:{kury:1}, minT:'w każdym wieku – 1 dawka na ptaka; program ustala lekarz', pk:[1000,2500,5000], use:'zużyć natychmiast po rozpuszczeniu', wd:'0 dni',
+ lay:'Bezpieczeństwo w okresie nieśności nie zostało określone.', mix:'Brak danych o podawaniu z innymi produktami – decyzja indywidualna.',
+ sch:'Odporność po 2 tygodniach; u brojlerów do końca odchowu, w stadach zarodowych i reprodukcyjnych do następnego szczepienia.', store:'2–8°C, nie zamrażać, chronić przed światłem.',
+ r:{spray:{ml:[250,250], d:[50,null], dRep:[null,50], dist:'30–40 cm', water:'zimna, czysta woda bez chloru i żelaza', note:'ChPLW PL (nebulizacja): 1000 dawek w 250 ml; pierwsze szczepienie – kropla większa niż 50 µm, kolejne – wskazana mniejsza niż 50 µm. Butelki otwierać pod wodą. Pisklęta po szczepieniu ok. 30 min w skrzynkach.'},
+    woda:{rule:'ageTable', rows:[{a:7,b:21,l:[5,10]},{a:22,b:63,l:[12,23]},{a:64,b:112,l:[27,37]}], win:'0,5–1 h', note:'ChPLW PL: tyle wody, ile ptaki wypiją w ½–1 h. Butelkę napełnić do połowy wodą, wstrząsnąć do rozpuszczenia i dodać do wody.'},
+    oko:{ml:30, bird:'1 kropla (0,03 ml) do oka lub nozdrza', note:'Zakraplacz wysterylizowany; kropla z wysokości kilku centymetrów, upewnić się, że weszła do nozdrza.'}}},
+{id:'hipraviar-clon-h120', n:'Hipraviar Clon/H120', m:'Laboratorios Hipra', t:'żywa', pf:'liofilizat do sporządzania zawiesiny', dz:['ND','IB'], s:'ND CL/79 (10^6,5–10^7,7 EID50) + IB H-120 (Massachusetts)', sp:['kury'], st:'v', ma:'1303', src:[RPLC(16787)],
+ min:{kury:1}, minT:'w każdym wieku – 1 dawka na ptaka; program ustala lekarz', pk:[1000,2500], use:'zużyć natychmiast po rozpuszczeniu', wd:'0 dni',
+ lay:'Bezpieczeństwo w okresie nieśności nie zostało określone.', mix:'Brak danych o podawaniu z innymi produktami – decyzja indywidualna.',
+ sch:'Odporność po 3 tygodniach; u brojlerów do końca odchowu, w stadach zarodowych i reprodukcyjnych do następnego szczepienia.', store:'2–8°C, nie zamrażać, chronić przed światłem.',
+ r:{spray:{ml:[250,250], d:[50,null], dRep:[null,50], dist:'30–40 cm', water:'zimna, czysta woda bez chloru i żelaza', note:'ChPLW PL (nebulizacja): 1000 dawek w 250 ml; pierwsze szczepienie – kropla większa niż 50 µm, kolejne – wskazana mniejsza niż 50 µm. Butelki otwierać pod wodą. Pisklęta po szczepieniu ok. 30 min w skrzynkach.'},
+    woda:{rule:'ageTable', rows:[{a:7,b:21,l:[5,10]},{a:22,b:63,l:[12,23]},{a:64,b:112,l:[27,37]}], win:'0,5–1 h', note:'ChPLW PL: tyle wody, ile ptaki wypiją w ½–1 h. Butelkę napełnić do połowy wodą, wstrząsnąć do rozpuszczenia i dodać do wody.'},
+    oko:{ml:30, bird:'1 kropla (0,03 ml) do oka lub nozdrza', note:'Zakraplacz wysterylizowany; kropla z wysokości kilku centymetrów, upewnić się, że weszła do nozdrza.'}}},
+{id:'bronipra-1', n:'Bronipra-1', m:'Laboratorios Hipra', t:'żywa', pf:'liofilizat do sporządzania zawiesiny', dz:['IB'], s:'IB H-120 (Massachusetts), 10^3–10^5,4 EID50', sp:['kury'], st:'v', ma:'1296', src:[RPLC(16799)],
+ min:{kury:1}, minT:'w każdym wieku – 1 dawka na ptaka; program ustala lekarz', pk:[1000,2500,5000], use:'zużyć natychmiast po rozpuszczeniu', wd:'0 dni',
+ lay:'Bezpieczeństwo w okresie nieśności nie zostało określone.', mix:'Brak danych o podawaniu z innymi produktami – decyzja indywidualna.',
+ sch:'Brojlery; pierwsze szczepienie stad reprodukcyjnych i niosek towarowych. Odporność po 2 tygodniach.', store:'2–8°C, nie zamrażać, chronić przed światłem.',
+ r:{spray:{ml:[250,250], d:[50,null], dRep:[null,50], dist:'30–40 cm', water:'zimna, czysta woda bez chloru i żelaza', note:'ChPLW PL (nebulizacja): 1000 dawek w 250 ml; pierwsze szczepienie – kropla większa niż 50 µm, kolejne – wskazana mniejsza niż 50 µm. Butelki otwierać pod wodą. Pisklęta po szczepieniu ok. 30 min w skrzynkach.'},
+    woda:{rule:'ageTable', rows:[{a:7,b:21,l:[5,10]},{a:22,b:63,l:[12,23]},{a:64,b:112,l:[27,37]}], win:'0,5–1 h', note:'ChPLW PL: tyle wody, ile ptaki wypiją w ½–1 h. Butelkę napełnić do połowy wodą, wstrząsnąć do rozpuszczenia i dodać do wody.'},
+    oko:{ml:30, bird:'1 kropla (0,03 ml) do oka lub nozdrza', note:'Zakraplacz wysterylizowany; kropla z wysokości kilku centymetrów, upewnić się, że weszła do nozdrza.'}}},
+{id:'hatchpak-avinew', n:'HatchPak Avinew', m:'Boehringer Ingelheim Animal Health France', t:'żywa (mrożona, ciekły azot)', pf:'mrożona zawiesina do podania na oczy i nozdrza', dz:['ND'], s:'ND VG/GA-AVINEW, 5,5–6,7 log10 EID50', sp:['kury'], st:'v', ma:'1827', src:[RPLC(20023)],
+ min:{kury:1}, max:{kury:1}, minT:'tylko 1. dzień życia – wylęgarnia, pisklęta w skrzynkach', pk:[10000,15000], use:'podać w 2 h od przygotowania', wd:'0 dni',
+ lay:'Tylko pisklęta jednodniowe – nie stosować u piskląt starszych niż 1 dzień.', mix:'Można razem z żywą szczepionką IB H120 (HatchPak IB H120) w jednym pojemniku; z innymi – brak danych.',
+ sch:'Jednorazowo w 1. dniu życia w wylęgarni, oprysk grubą kroplą nad pisklętami w skrzynkach. Odporność po 21 dniach.',
+ safe:'Ciekły azot: rękawice ochronne i okulary przy rozmrażaniu i otwieraniu ampułek; tylko dobrze wentylowane pomieszczenia; ampułkę otwierać w wyciągniętej ręce.',
+ store:'W ciekłym azocie (−196°C), regularnie kontrolować poziom azotu; rozmrożonych ampułek nie zamrażać ponownie.',
+ r:{spray:{ml:[70,300], d:[100,null], water:'czysta, niechlorowana woda', note:'ChPLW PL: 7–30 ml wody na 100 piskląt (70–300 ml na 1000) zależnie od rozpylacza w wylęgarni; krople ≥100 µm nad pisklętami w skrzynkach (połyskujące krople na puchu zachęcają do dodatkowego pobrania). Ampułki rozmrażać w wodzie 25–30°C, zawartość strzykawką 10 ml do pojemnika, ampułkę płukać 5 ml 1–2 razy.'}}},
+{id:'cevac-ibird', n:'Cevac IBird', m:'Ceva Animal Health Polska', t:'żywa', pf:'liofilizat do sporządzania zawiesiny na oczy i nozdrza', dz:['IB'], s:'IB szczep 1/96 (793B), 2,8–4,3 log10 EID50', sp:['kury'], st:'v', ma:'2316', src:[RPLC(30477)],
+ min:{kury:1}, minT:'oprysk (zamgławianie) od 1. dnia – brojlery i przyszłe nioski; w wodzie – kurczęta na przyszłe nioski od 10. dnia', pk:[500,1000,2500,5000,10000], use:'2 h po rozpuszczeniu', wd:'0 dni',
+ lay:'Wykazano bezpieczeństwo powtarzanego podawania u niosek w okresie nieśności.', mix:'Można zmieszać i rozpylić z Cevac Mass L u kurcząt od 1. dnia życia; inne – decyzja indywidualna.',
+ sch:'Jedna dawka zamgławianiem od 1. dnia; starsze kurczęta też można. Przyszłe nioski: w wodzie od 10. dnia, w razie potrzeby co 3 tygodnie.',
+ safe:'Fiolki otwierać pod wodą (bez aerozolu); rękawice wodoodporne i okulary ochronne; po szczepieniu umyć ręce.', ae:'Często lekkie rzężenia tchawicze, mogą trwać co najmniej 10 dni.', store:'2–8°C (także transport), nie zamrażać, chronić przed światłem.',
+ r:{spray:{ml:[200,200], d:[100,200], dist:'30–40 cm', water:'woda destylowana albo chłodna, czysta, niechlorowana', note:'ChPLW PL: co najmniej 200 ml wody na 1000 dawek (u starszych ptaków więcej – tyle, by równo pokryć stado), krople 100–200 µm (gruba kropla). Ptaki zgromadzone, światło przyciemnione; wentylacja wyłączona w trakcie i po szczepieniu.'}}},
+{id:'avishield-ib-h120', n:'Avishield IB H120', m:'IZO S.r.l. / Genera', t:'żywa', dz:['IB'], s:'IB Massachusetts H-120, 10^3,5–10^4,5 EID50', sp:['kury'], st:'v', ma:'2784', src:[RPLC(40563)],
+ min:{kury:1}, minT:'oprysk od 1. dnia; woda od 7. dnia', pk:[1000,2500,5000], use:'3 h', wd:'0 dni',
+ lay:'Wykazano bezpieczeństwo w okresie nieśności.', mix:'Oprysk: ChPLW Avishield IB QX dopuszcza wspólny oprysk z IB H120 i IB GI-13 – ta sama łączna objętość wody (150–300 ml/1000 dawek każdej). Inne – decyzja indywidualna.',
+ sch:'Jedna dawka na ptaka. Szczepić całe stado naraz.',
+ r:{spray:{ml:[150,300], d:[150,170], dist:'30–40 cm', water:'woda destylowana', note:'ChPLW PL: aerozol metodą grubej kropli (docelowo 150–170 µm) nad pisklętami siedzącymi razem przy słabym świetle; rozpylacz wolny od osadów, korozji i środków dezynfekcyjnych, najlepiej tylko do szczepień.'},
+    woda:{rule:'perDay', f:1, upTo:21, min:7, win:'1,5–2,5 h', thirst:'do 2 h'}}},
+{id:'biovac-nd-live', n:'BIO-VAC ND LIVE', m:'FATRO S.p.A.', t:'żywa', pf:'liofilizat do sporządzania zawiesiny na oczy i nozdrza', dz:['ND'], s:'ND szczep NDV 6/10', sp:['kury'], st:'v', ma:'3030', src:[RPLC(44117)],
+ min:{kury:1}, minT:'oprysk u piskląt 1-dniowych w wylęgarni; dawka przypominająca w wodzie po 3 tygodniach', pk:[1000,2500,5000], use:'2 h po rozpuszczeniu', wd:'0 dni',
+ lay:'Sprawdź w ChPLW.', mix:'Brak danych o podawaniu z innymi produktami – decyzja indywidualna.',
+ sch:'Rozpylanie od 1. dnia życia w wylęgarni, dawka przypominająca z wodą do picia po 3 tygodniach (wypita w ciągu 2 h).', store:'2–8°C, chronić przed światłem.',
+ r:{spray:{water:'woda destylowana', note:'ChPLW PL: liofilizat rozpuścić w małej ilości wody destylowanej, potem dolać tyle wody destylowanej, ile wymaga nebulizator (ręczny lub elektryczny) – ChPLW nie podaje ml na 1000 dawek ani wielkości kropli. Zawiesinę dokładnie wymieszać przed podaniem.'}}},
+{id:'avipro-ib-nd-c131', n:'AviPro IB – ND C131', m:'Elanco', t:'żywa', pf:'liofilizat do sporządzania zawiesiny na oczy i nozdrza / do wody', dz:['IB','ND'], s:'IB Massachusetts H120 (10^3,4–10^4,8 EID50) + ND clone 13-1 (10^5,5–10^7,2 EID50)', sp:['kury'], st:'v', ma:'3269', src:[RPLC(48688)],
+ min:{kury:1}, minT:'aerozol od 1. dnia, woda od 7. dnia – brojlery i przyszłe nioski', pk:[2000,5000], use:'2 h po rozpuszczeniu', wd:'0 dni',
+ lay:'Bezpieczeństwo w okresie nieśności nie zostało określone.', mix:'Brak danych o podawaniu z innymi produktami – decyzja indywidualna.',
+ sch:'Jedna dawka na ptaka – brojlery i przyszłe nioski. Po aerozolu rzadko, po wodzie często przejściowe objawy oddechowe do 3 dni.', store:'2–8°C (także transport), nie zamrażać, chronić przed światłem.',
+ r:{spray:{byAge:[{to:28,l:'do 4. tygodnia',ml:[500,500]},{l:'powyżej 4. tygodnia',ml:[750,1000]}], d:[100,null], dist:'30–40 cm', note:'ChPLW PL: gruba kropla 100 µm i większa; korek usuwać pod wodą; wentylacja wyłączona w trakcie i po szczepieniu. Woda do picia od 7. dnia – objętość wg ChPLW.'}}},
+{id:'huveguard-mmat', n:'HuveGuard MMAT', m:'Huvepharma', t:'żywa (oocysty)', pf:'zawiesina do sporządzania zawiesiny doustnej', dz:['Kokcydioza'], s:'oocysty Eimeria: E. acervulina RA 3+20, E. maxima MCK+10, E. mitis Jormit 3+9, E. tenella Rt 3+15 (linie o skróconym cyklu)', sp:['kury'], st:'v', ma:'2661', src:[RPLC(38691)],
+ min:{kury:1}, minT:'oprysk na ptaki lub paszę od 1. dnia; woda od 3. dnia życia', pk:[1000,5000], use:'4 h po rozcieńczeniu (otwartą fiolkę zużyć całą)', wd:'0 dni',
+ lay:'Nie stosować u ptaków w okresie nieśności (bezpieczeństwo nie zostało określone).', mix:'Przed i po szczepieniu nie podawać leków przeciw kokcydiom (także sulfonamidów). Inne – decyzja indywidualna.',
+ sch:'Jedna dawka na kurczę. Kury tylko na ściółce – odporność zależy od krążenia oocyst w ściółce; między cyklami usunąć ściółkę i dokładnie wyczyścić kurnik.',
+ safe:'Przy rozpylaniu na pisklęta lub paszę: dobrze dopasowana maska i ochrona oczu. Przed i po użyciu umyć i zdezynfekować ręce i sprzęt.', ae:'Nie są znane.', store:'2–8°C, nie zamrażać, chronić przed światłem.',
+ r:{spray:{ml:[240,240], d:[100,null], note:'ChPLW PL – oprysk na ptaki: ok. 24 ml na 100 piskląt (0,24 ml na ptaka) – 240 ml wody na 1000 dawek (1200 ml na 5000), duże krople ≥100 µm, ciśnienie 3 bar; barwnik Brilliant Blue E133 0,01% m/V. Fiolkę wstrząsać 30 s, płukać 3 razy; zbiornik stale mieszać. Pisklęta zostają w boksie co najmniej 1 h przy dobrym świetle. Oprysk na paszę: ok. 1000 dawek na 1 l wody, duże krople na całą paszę startową na 12–24 h.'}}},
+
 /* ---------- Drób wodny: kaczki piżmowe i gęsi ---------- */
 {id:'deparvax', n:'Deparvax', m:'Ceva-Phylaxia (Węgry)', t:'inaktywowana – emulsja olejowa', pf:'emulsja do wstrzykiwań dla kaczek piżmowych i gęsi', dz:['MDPV','Derzsy'], s:'parwowirus kaczek, szczep FM (≥7,7 log2 VN) + wirus choroby Derzsy’ego, szczep LB (≥7,9 log2 VN), inaktywowane – miana na dawkę dla młodych ptaków', sp:['kaczki-p','gesi'], st:'v', adj:'oil', adjT:'emulsja olejowa (olej mineralny)', src:[{t:'Ulotka PL – tekst z Rejestru Produktów Leczniczych (KtoMaLek.pl)', u:'https://ktomalek.pl/deparvax-ulotka-cena-zastosowanie-apteka-emulsja-do-wstrzykiwan-1-daw-min-7-7-log2-min-7-9-log2-1-but-po-100-ml/ub-3240721'}, SRC_UPD('600000041278')], ma:'1727/06',
  min:{'kaczki-p':1, gesi:1}, minT:'od 1. dnia życia; rewakcynacja: kaczęta piżmowe 14.–15. dzień, gąsięta 14.–21. dzień; stada zarodowe gęsi 6 i 3 tyg. przed nieśnością', pk:[500,2500], use:'zużyć od razu po otwarciu', wd:'0 dni',
@@ -2843,7 +2904,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.12';
+const APP_VERSION = '2.1.13';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -5034,7 +5095,7 @@ async function farmAction(ev){
 function describeRoute(k, r){
   if(!r) return '';
   let d = '';
-  if(k === 'spray') d = [r.ml ? `${fmtRange(r.ml)} ml wody na 1000 dawek` : r.opts ? r.opts.map(o => `${o.l}: ${fmtRange(o.ml)} ml`).join('; ') : r.byAge ? r.byAge.map(o => `${o.l}: ${fmtRange(o.ml)} ml`).join('; ') : '', r.d ? `kropla ${fmtRange(r.d)} µm${r.dAssumed ? ' (gruba kropla – µm przyjęte, ChPLW ich nie podaje)' : r.dSrc ? ' (wg ChPL Gallivac IB88 Neo, UK)' : ''}` : '', r.dRep ? `powtórne ${fmtRange(r.dRep)} µm` : '', r.dist ? r.dist : '', r.water || ''].filter(Boolean).join(' · ');
+  if(k === 'spray') d = [r.ml ? `${fmtRange(r.ml)} ml wody na 1000 dawek` : r.opts ? r.opts.map(o => `${o.l}: ${fmtRange(o.ml)} ml`).join('; ') : r.byAge ? r.byAge.map(o => `${o.l}: ${fmtRange(o.ml)} ml`).join('; ') : '', r.d ? `kropla ${fmtRange(r.d)} µm${r.dAssumed ? ' (gruba kropla – µm przyjęte, ChPLW ich nie podaje)' : r.dSrc ? ` (wg ${r.dSrc.split(':')[0]})` : ''}` : '', r.dRep ? `powtórne ${fmtRange(r.dRep)} µm` : '', r.dist ? r.dist : '', r.water || ''].filter(Boolean).join(' · ');
   if(k === 'woda'){ const p = [];
     if(r.rule === 'perDay') p.push(`${r.f || 1} l × wiek (dni) na 1000${isNum(r.max) ? `, maks. ${r.max} l` : ''}${isNum(r.upTo) ? ` (do ${r.upTo}. dnia)` : ''}${r.x2 ? `; ${r.x2.l} – podwójna objętość` : ''}`);
     if(r.rule === 'ageTable') p.push(r.rows.map(x => `${x.a}–${x.b > 900 ? '…' : x.b} d: ${fmtRange(x.l)} l`).join('; ') + ' na 1000');
@@ -5942,7 +6003,7 @@ function bind(){
   $('crew').addEventListener('keydown', ev => { const li = ev.target.closest && ev.target.closest('li.tick'); if(li && (ev.key === ' ' || ev.key === 'Enter')){ ev.preventDefault(); chkToggle(li); } });
   $('crew').addEventListener('toggle', ev => { if(ev.target.matches && ev.target.matches('details.howto')) S.howtoOpen = ev.target.open; }, true);
   let ageTimer = null;   // wiek wpisywany cyfra po cyfrze – listy po chwili, nie po każdej cyfrze
-  $('age').addEventListener('input', () => { clearTimeout(ageTimer); ageTimer = setTimeout(() => { if(!S.mlTouched) applyDefaultsSpray(); refreshGuides(); if(applyInjDefaults(false)) calc(); }, 300); });
+  $('age').addEventListener('input', () => { clearTimeout(ageTimer); ageTimer = setTimeout(() => { const ml0 = $('s-ml').value; if(!S.mlTouched) applyDefaultsSpray(); refreshGuides(); const inj = applyInjDefaults(false); if(inj || $('s-ml').value !== ml0) calc(); }, 300);   /* wiek zmienia domyślną ilość wody (pisklęta / starsze) – przelicz */ });
   $('v-obliczenia').addEventListener('input', ev => { if(['bird','dz','vac'].includes(ev.target.id)) return; scheduleCalc(); });
   $('w-dose').addEventListener('change', calc);
   $('save').addEventListener('click', ev => saveReport(ev.currentTarget));
@@ -6422,6 +6483,24 @@ const LEKI = [
     wsk:'kury: CRD wywołana przez Mycoplasma gallisepticum i E. coli (z niską śmiertelnością)', dz:['mg','coli'],
     dawkaTxt:'16,65 mg linkomycyny + 33,35 mg spektynomycyny = 75 mg proszku/kg m.c./dobę', note:'Nie podawać razem z kaolinem i pektynami – zachować 2 h przerwy.',
     url:RPL_CHPL + '18765/characteristic'},
+  {id:'pulmotil', gr:'Antybiotyki', n:'Pulmotil AC 250 mg/ml', sub:'tylmikozyna', subG:'tylmikozyny', u:'ml', zaw:250, zawJ:'mg',
+    sp:{kury:{d:[0.06,0.08], dni:[3,3]}, indyki:{d:[0.04,0.108], dni:[3,3]}}, tr:24,
+    kar:{kury:'tkanki 12 dni', indyki:'tkanki 19 dni'}, jaja:'nie u ptaków w okresie nieśności produkujących jaja konsumpcyjne',
+    wsk:'kury (bez niosek jaj konsumpcyjnych) i indyki: choroby układu oddechowego – Mycoplasma gallisepticum i M. synoviae', dz:['mg','ms'],
+    dawkaTxt:'kury 15–20 mg tylmikozyny/kg = 0,06–0,08 ml/kg; indyki 10–27 mg/kg = 0,04–0,108 ml/kg m.c./dobę; ChPLW: ok. 30 ml na 100 l wody', note:'Pilnuj zużycia wody – przy słabszym piciu stężenie trzeba podnieść, żeby ptaki dostały pełną dawkę.',
+    url:RPL_CHPL + '18372/characteristic'},
+  {id:'aivlosin', gr:'Antybiotyki', n:'Aivlosin 625 mg/g granulat do wody', sub:'tylwalozyna', subG:'tylwalozyny', u:'g', zaw:625, zawJ:'mg',
+    sp:{kury:{d:[40,40], dni:[3,3]}, indyki:{d:[40,40], dni:[5,5]}}, tr:24, maxS:26.7,
+    kar:{kury:'tkanki 2 dni', indyki:'tkanki 2 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 14 dni (kury) i 21 dni (indyki) przed nieśnością',
+    wsk:'kury: leczenie i zapobieganie chorobie układu oddechowego – Mycoplasma gallisepticum; indyki: choroba układu oddechowego – Ornithobacterium rhinotracheale', dz:['mg','ort'],
+    dawkaTxt:'25 mg tylwalozyny/kg = 40 mg produktu/kg m.c./dobę; kury 3 dni, indyki 5 dni; saszetka 40 g na 1000 kg ptaków', note:'Roztwór podstawowy najwyżej 40 g na 1,5 l (400 g na 15 l), mieszać 10 minut; lekkie zmętnienie nie szkodzi. Przy mieszaniu rękawice i półmaska – tylwalozyna uczula. Przy MG przenoszonej przez jajo ChPLW opisuje też podanie od 1. dnia życia i powtórkę w okresie stresu (np. szczepienia) – wg lekarza.',
+    url:'https://medicines.health.europa.eu/veterinary/en/600000003569'},
+  {id:'neomy', gr:'Antybiotyki', n:'Neomycyna Vet Planet', sub:'neomycyna (siarczan)', subG:'siarczanu neomycyny', u:'g', zaw:200, zawJ:'mg',
+    sp:{kury:{d:[50,150], dni:[3,5]}}, tr:24,
+    kar:{kury:'tkanki 14 dni'}, jaja:'nie stosować u kur niosek jaj konsumpcyjnych',
+    wsk:'kury: zakażenia przewodu pokarmowego – zwłaszcza E. coli i Salmonella spp. wrażliwe na neomycynę', dz:['coli'],
+    dawkaTxt:'10–30 mg siarczanu neomycyny/kg = 50–150 mg produktu/kg m.c./dobę', note:'Działa w jelitach. ChPLW nie podaje czasu leczenia dla kur (u świń i cieląt 3–5 dni) – czas ustala lekarz.',
+    url:RPL_CHPL + '20683/characteristic'},
   {id:'zurit', gr:'Kokcydioza', n:'Zuritol 25 mg/ml', sub:'toltrazuryl', subG:'toltrazurylu', u:'ml', zaw:25, zawJ:'mg',
     sp:{kury:{d:[0.28,0.28], dni:[2,2], maxW:3}}, tr:24, bezDoz:true,
     kar:{kury:'tkanki 16 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 6 tygodni przed nieśnością',
@@ -6445,7 +6524,13 @@ const LEKI = [
     kar:{kury:'tkanki 14 dni', indyki:'tkanki 21 dni'}, jaja:'nie u kur i indyczek jaj konsumpcyjnych',
     wsk:'kliniczna kokcydioza (Eimeria spp., zwłaszcza E. tenella u kurcząt, E. adenoeides u indyków)', dz:['kokc'],
     dawkaTxt:'50 mg sulfachloropirazyny sodowej = 152 mg produktu/kg m.c./dobę', note:'Nie stosować profilaktycznie ani przy odwodnieniu, chorobach wątroby i nerek.',
-    url:RPL_CHPL + '18581/characteristic'}
+    url:RPL_CHPL + '18581/characteristic'},
+  {id:'fludosol', gr:'Robaki', n:'Fludosol 200 mg/ml', sub:'flubendazol', subG:'flubendazolu', u:'ml', zaw:200, zawJ:'mg',
+    sp:{kury:{d:[0.007,0.007], dni:[7,7]}}, tr:24,
+    kar:{kury:'tkanki 2 dni, jaja 0 dni'}, jaja:'',
+    wsk:'kury: Ascaridia galli, Heterakis gallinarum, Capillaria spp. (postaci dojrzałe)', dz:['rob'],
+    dawkaTxt:'1,43 mg flubendazolu/kg = 0,007 ml/kg m.c./dobę przez 7 dni', note:'Zawiesina – po wstępnym rozcieńczeniu dokładnie mieszać. Jaja – karencja zero dni. Odrobaczanie kur ogranicza też Heterakis, który przenosi histomonozę.',
+    url:RPL_CHPL + '48694/characteristic'}
 ];
 const lekKar = (L, sp, d) => { const k = L.kar[sp]; return Array.isArray(k) ? (k.find(([thr]) => d <= thr) || k[k.length - 1])[1] : k; };
 const LEK_SP = {kury:'Kury', indyki:'Indyki'};
@@ -6665,7 +6750,7 @@ DX_Q.push(
     ['skorupa', 'Jaja zdeformowane, cienka lub miękka skorupa, wodnisty białek', {ib:1, nd:1, ampv:1, hpai:0}],
     ['szczyt', 'Cienka, przejrzysta skorupa na ostrym końcu jaja', {ms:1}],
     ['krotki', 'Krótki spadek o 5–10%, jaja bez zmian', {ae:1, mg:0, ilt:0}],
-    ['ogolne', 'Spadek z objawami ogólnymi – osowiałość, biegunka, padnięcia', {hpai:1, nd:1, tyf:1, chol:0, coli:0, ery:0, kokc:0, cor:0, ort:0}]]},
+    ['ogolne', 'Spadek z objawami ogólnymi – osowiałość, biegunka, padnięcia', {rob:0, hpai:1, nd:1, tyf:1, chol:0, coli:0, ery:0, kokc:0, cor:0, ort:0}]]},
   {k:'d_sko', det:true, main:'skora', short:'skóra', q:'Jakie zmiany na skórze?', opts:[
     ['mieszki', 'Powiększone mieszki piór, guzki w skórze', {mar:1}],
     ['sina', 'Sina, pokrzywkowa, strupiejąca skóra (indyki)', {ery:1}]]}
@@ -6695,7 +6780,8 @@ const DX_SEK = {
   nerwy:'Nerwy obwodowe (kulszowy, ramienny) pogrubiałe, bez prążkowania; guzy w narządach',
   zoladek:'Mięsień żołądka: szare lub białe ogniska',
   stawy:'Stawy, pochewki ścięgien: kremowy lub serowaty wysięk',
-  skora_glowa:'Skóra głowy, dzwonka: sinica, pokrzywka, strupy'
+  skora_glowa:'Skóra głowy, dzwonka: sinica, pokrzywka, strupy',
+  jel_robaki:'Jelita: widoczne nicienie – glisty w jelicie cienkim, drobne nicienie w jelitach ślepych; pogrubiałe wole lub jelito (włosogłówki)'
 };
 const DX_WAR = {amoniak:'amoniak lub kurz w powietrzu', mokro:'mokra, zbita ściółka', plesn:'spleśniała ściółka lub pasza', pasza:'zmiana paszy, dużo pszenicy, jęczmienia, mączki zwierzęcej', woda:'woda złej jakości mikrobiologicznej', wybieg:'kontakt z innym drobiem, kurami, wybiegiem, dzikimi ptakami', zimno:'za zimno, przeciągi'};
 const DX = [
@@ -6787,7 +6873,7 @@ const DX = [
     f:{szybko:0, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:-1}, kal:['zolty'], smiert:['s','w'],
     sek:{watroba_tarcz:1, jel_slepe_ser:1}, war:['wybieg'], zz:'',
     lab:[['Wątroba i jelita ślepe', 'PCR; mikroskopia zeskrobin; histopatologia']],
-    lecz:'W UE nie ma dopuszczonych leków. Oddziel indyki od kur, odrobaczaj kury (nicień Heterakis przenosi pierwotniaka), bioasekuracja. Mimo nazwy głowa nie sinieje.',
+    lecz:'W UE nie ma dopuszczonych leków. Oddziel indyki od kur, odrobaczaj kury, np. flubendazolem (nicień Heterakis przenosi pierwotniaka), bioasekuracja. Mimo nazwy głowa nie sinieje.',
     roz:'kokcydioza, salmonelloza, gruźlica, białaczka', src:MSD + 'histomoniasis/histomoniasis-in-poultry'},
   {id:'pul', n:'Pulloroza (Salmonella Pullorum)', sp:{kury:1, indyki:1}, wiek:[0, 28], main:['biegunka','padniecia','apatia','nogi'],
     f:{szybko:0, resp:0, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:0, jaja:0}, kal:['bialy'], smiert:['s','w'],
@@ -6831,6 +6917,12 @@ const DX = [
     lab:[['Wątroba, serce', 'histopatologia (ciałka wtrętowe w jądrach), PCR']],
     lecz:'Brak leczenia; antybiotyk tylko na wtórne zakażenia. Szczepienie stad rodzicielskich.',
     roz:'choroba Gumboro (immunosupresja), zatrucia', src:MSD + 'inclusion-body-hepatitis-and-hydropericardium-syndrome/inclusion-body-hepatitis-and-hepatitis-hydropericardium-syndrome-in-poultry'},
+  {id:'rob', n:'Robaczyce – glista, Heterakis, włosogłówki', sp:{kury:1, indyki:0.5}, wiek:[21, null], main:['apatia','biegunka','niesnosc'],
+    f:{szybko:-1, resp:-1, krewTch:-1, glowa:-1, sinica:-1, nerw:-1, nogi:-1, jaja:0}, kal:['wodnisty','norm'], smiert:['n'],
+    sek:{jel_robaki:1}, war:['wybieg','mokro'], zz:'',
+    lab:[['Kał zbiorczy', 'flotacja lub sedymentacja – jaja nicieni (wynik ujemny nie wyklucza robaków)'], ['Jelita, wole z sekcji', 'oznaczenie i liczenie nicieni']],
+    lecz:'Odrobacza się w wodzie lub paszy (w Europie zwykle flubendazol), wg lekarza – przede wszystkim przy dużej inwazji i objawach, bo rośnie oporność. Higiena ściółki i wybiegu. Heterakis przenosi histomonozę – odrobaczanie kur chroni indyki. Przy bardzo dużej inwazji po odrobaczeniu możliwe nagłe padnięcia.',
+    roz:'kokcydioza, histomonoza, niedożywienie, inne przyczyny słabego wzrostu', src:MSD + 'helminthiasis/helminthiasis-in-poultry'},
   {id:'ery', n:'Różyca (Erysipelothrix)', sp:{indyki:1, kury:0.5}, main:['padniecia','skora','glowa','nogi','apatia','niesnosc','biegunka'],
     f:{szybko:0, resp:-1, krewTch:-1, glowa:0, sinica:1, nerw:-1, nogi:0, jaja:0}, kal:['wodnisty','norm'], smiert:['s','w'],
     sek:{skora_glowa:1, wybroczyny:1}, war:[], zz:'', zoon:true,
@@ -6947,7 +7039,7 @@ function dxRender(){
     : `<p class="note">Pasuje: <b>${ok2.length}</b> z ${DX.length}. Ranking to podpowiedź do rozmowy z lekarzem – rozpoznanie potwierdza badanie laboratoryjne.</p>` +
     ok2.slice(0, 8).map((x, i) => `<details class="dx-c"${i === 0 ? ' open' : ''}><summary><span class="dx-bar"><i style="width:${Math.max(6, Math.min(100, x.s / max * 100)).toFixed(0)}%"></i></span><b>${esc(x.d.n)}</b>${zzTxt(x.d)}${x.d.zoon ? '<span class="dx-zz zz-Z">zoonoza</span>' : ''}</summary>
       ${x.why.length ? `<p class="dx-why">Za: ${esc([...new Set(x.why)].join(', '))}</p>` : ''}${x.neg.length ? `<p class="dx-neg">Przeciw: ${esc([...new Set(x.neg)].join(', '))}</p>` : ''}
-      <p><b>Postępowanie:</b> ${esc(x.d.lecz)}</p>${dxLeki(x.d)}<p class="note">Różnicować: ${esc(x.d.roz)}. Źródło: <a href="${x.d.src}" target="_blank" rel="noopener">MSD Veterinary Manual</a>${x.d.zz === 'P' ? ` · <a href="${DX_SRC_P}" target="_blank" rel="noopener">Dz.U. 2026 poz. 288</a>` : x.d.zz ? ` · <a href="${DX_SRC_ZZ}" target="_blank" rel="noopener">rozp. (UE) 2018/1882</a>` : ''}</p></details>`).join('') +
+      <p><b>Postępowanie:</b> ${esc(x.d.lecz)}</p>${dxLeki(x.d)}${dxInj(x.d)}<p class="note">Różnicować: ${esc(x.d.roz)}. Źródło: <a href="${x.d.src}" target="_blank" rel="noopener">MSD Veterinary Manual</a>${x.d.zz === 'P' ? ` · <a href="${DX_SRC_P}" target="_blank" rel="noopener">Dz.U. 2026 poz. 288</a>` : x.d.zz ? ` · <a href="${DX_SRC_ZZ}" target="_blank" rel="noopener">rozp. (UE) 2018/1882</a>` : ''}</p></details>`).join('') +
     (off2.length ? `<details class="dx-off"><summary>Odrzucone (${off2.length})</summary><ul class="list">${off2.map(x => `<li>${esc(x.d.n)} – ${esc(x.out || [...new Set(x.neg)].slice(0, 2).join(', '))}</li>`).join('')}</ul></details>` : '');
   $('dx-war-msgs').innerHTML = war.concat(DXS.main ? dxBadaniaWP(ok2) : []).map(([c, t]) => `<div class="msg ${c}">${esc(t)}</div>`).join('');
   dxZlecenie(ok2);
@@ -6955,6 +7047,12 @@ function dxRender(){
   dxSave();
 }
 // zlecenie badań: materiały i badania z 3 najwyżej ocenionych chorób, do zaznaczenia
+// Zastrzyki dla pojedynczych ptaków – tylko produkty z ChPLW dla kur/indyków
+const INIEKCJE = [{n:'Linco-Spectin – roztwór do wstrzykiwań (linkomycyna + spektynomycyna)', sp:['kury','indyki'], dz:['mg','coli','chol','cor'],
+  txt:'pod skórę 0,5 ml/2,5 kg m.c. raz dziennie przez 3 dni albo jeden zastrzyk i dalej linkomycyna ze spektynomycyną w wodzie przez 3–5 dni; karencja 14 dni; nie u niosek jaj konsumpcyjnych',
+  url:'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19818/characteristic'}];
+function dxInj(d){ const I = INIEKCJE.filter(i => i.dz.includes(d.id) && (!DXS.sp || i.sp.includes(DXS.sp)));
+  return I.length ? `<p class="dx-inj"><b>Pojedyncze ptaki – zastrzyk:</b> ${I.map(i => `${esc(i.n)}: ${esc(i.txt)} (<a href="${i.url}" target="_blank" rel="noopener">ChPLW</a>)`).join('; ')}.</p>` : ''; }
 // leki z bazy, których ChPLW wymienia tę chorobę (dla wybranego gatunku)
 function dxLeki(d){
   if(typeof LEKI === 'undefined') return '';

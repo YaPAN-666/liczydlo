@@ -1,8 +1,9 @@
 {
- "wersja": "2.1.15",
+ "wersja": "2.1.16",
  "data": "2026-12-04",
  "zmiany": [
-  "Wygląd: Liczydło WET ma teraz granatowe kolory, takie jak wydanie AVIPOINT – ekran tytułowy, przyciski, zakładki, jasny i ciemny motyw, nowa granatowa ikona z gwiazdką Studia i kod QR. Znak, nazwa i podpis Liczydła bez zmian.",
+  "Wygląd: zieleń i pomarańczowe wyróżnienia dopasowane do granatu – pasek odliczania czasu zużycia, wyniki i oznaczenia zgodne z ChPLW są teraz morskie, a puste pola potrzebne do obliczeń świecą na niebiesko. Ostrzeżenia zostają bursztynowe, błędy czerwone.",
+  "(2.1.15) Wygląd: Liczydło WET ma teraz granatowe kolory, takie jak wydanie AVIPOINT – ekran tytułowy, przyciski, zakładki, jasny i ciemny motyw, nowa granatowa ikona z gwiazdką Studia i kod QR. Znak, nazwa i podpis Liczydła bez zmian.",
   "(2.1.14) Lek w wodzie – enrofloksacyna (Vet Planet 100 mg/ml) uzupełniona z ChPLW: 5 dni przy zakażeniach mieszanych i przewlekłych postępujących, przy mykoplazmach leczenie może nie wyeliminować bakterii ze stada, lek uczula – przy rozrabianiu rękawice i okulary; dozwolony u niosek jaj wylęgowych.",
   "(2.1.13) Lek w wodzie: 4 nowe leki z ChPLW – tylmikozyna (Pulmotil AC, mykoplazmozy kur i indyków), tylwalozyna (Aivlosin 625 mg/g granulat do wody – MG u kur, ORT u indyków), neomycyna (jelitowe E. coli i Salmonella u kur) i flubendazol (Fludosol – glista, Heterakis, włosogłówki u kur; jaja 0 dni). Baza ma 20 leków.",
   "(2.1.13) Baza szczepionek: 9 nowych z polskich ChPLW – Hipraviar Clon, Hipraviar Clon/H120, Bronipra-1 (Hipra), HatchPak Avinew, Cevac IBird, Avishield IB H120, BIO-VAC ND LIVE, AviPro IB – ND C131, HuveGuard MMAT; Gallivac IB88 zaktualizowany do Gallivac IB88 Neo (kropla 100–150 µm wg ChPLW PL – TX-VK6 od 2,5 bar).",

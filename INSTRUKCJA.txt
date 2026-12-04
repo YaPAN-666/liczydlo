@@ -1,4 +1,4 @@
-LICZYDŁO WET – wersja 2.1.15
+LICZYDŁO WET – wersja 2.1.16
 =====================================
 
 Zawartość folderu „liczydlo”:

@@ -476,25 +476,25 @@ details.chlog{margin-top:8px}details.chlog summary{color:var(--brand);padding:6p
 .tile.t-bad{border-color:var(--bad);background:var(--bad-soft)}
 .tile.t-bad b{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){.dv-mk,.dv-win,.dv-rep,.dv-brk,.dv-bar,.dv-mist,.dv-dot{transition:none}.dv-axis span,.dv-grid i{animation:none}.dv-bad .dv-mk svg{animation:none}}
-/* Dane konieczne do obliczeń: puste pole – pomarańczowa ramka; w wyniku lista „Uzupełnij” z przyciskami do pól */
+/* Dane konieczne do obliczeń: puste pole – wyróżniona ramka (kolor --need, kolory.css); w wyniku lista „Uzupełnij” z przyciskami do pól */
 .reqm{display:none;width:7px;height:7px;border-radius:50%;background:var(--brand);margin-right:7px;vertical-align:.14em;flex:none}
 label:has(> .reqm){position:relative}
 label > .reqm{position:absolute;left:-12px;top:.55em;margin:0}
 label.req > .reqm,.birdpick.req #bird-h > .reqm,.req-leg > .reqm{display:inline-block}
-label.need > .reqm,.birdpick.need #bird-h > .reqm{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 25%,transparent)}
+label.need > .reqm,.birdpick.need #bird-h > .reqm{background:var(--need-hi,var(--warn));box-shadow:0 0 0 3px color-mix(in srgb,var(--need-hi,var(--warn)) 25%,transparent)}
 .req-leg{margin:-4px 0 10px;font-size:.8rem;color:var(--muted)}
-label.need{color:var(--warn);font-weight:600}
+label.need{color:var(--need,var(--warn));font-weight:600}
 label.need .hint{color:var(--muted);font-weight:400}
 #need:empty{display:none}
 #need{margin-bottom:10px}
-.tile.t-need{border-color:var(--warn);background:var(--warn-soft)}
-.tile.t-need b{color:var(--warn)}
-label.need > :is(input,select){border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
-.birdpick.need #bird-h{color:var(--warn);font-weight:600}
-.birdpick.need :is(#sp-seg,#grp){outline:2px solid color-mix(in srgb,var(--warn) 45%,transparent);outline-offset:3px;border-radius:var(--r)}
-.msg.need{background:var(--warn-soft);border-left-color:var(--warn);color:var(--ink);line-height:2}
-.need-go{display:inline;margin:0 1px;padding:2px 9px;border:1px solid var(--warn);border-radius:999px;background:var(--surface);color:var(--ink);font:600 .86rem/1.4 var(--f-body);cursor:pointer}
-.need-go:hover{background:var(--warn);color:var(--surface)}
+.tile.t-need{border-color:var(--need-hi,var(--warn));background:var(--need-soft,var(--warn-soft))}
+.tile.t-need b{color:var(--need,var(--warn))}
+label.need > :is(input,select){border-color:var(--need-hi,var(--warn));box-shadow:0 0 0 2px color-mix(in srgb,var(--need-hi,var(--warn)) 25%,transparent)}
+.birdpick.need #bird-h{color:var(--need,var(--warn));font-weight:600}
+.birdpick.need :is(#sp-seg,#grp){outline:2px solid color-mix(in srgb,var(--need-hi,var(--warn)) 45%,transparent);outline-offset:3px;border-radius:var(--r)}
+.msg.need{background:var(--need-soft,var(--warn-soft));border-left-color:var(--need-hi,var(--warn));color:var(--ink);line-height:2}
+.need-go{display:inline;margin:0 1px;padding:2px 9px;border:1px solid var(--need-hi,var(--warn));border-radius:999px;background:var(--surface);color:var(--ink);font:600 .86rem/1.4 var(--f-body);cursor:pointer}
+.need-go:hover{background:var(--need-hi,var(--warn));color:var(--surface)}
 .need-go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .kv dd.law{color:var(--bad);font-weight:600}
 /* Lista kontrolna: kroki „krok po kroku” do odhaczania */
@@ -816,6 +816,15 @@ ul.dx-lab small{color:var(--muted)}
 .splash .name .rail{stroke:#BFE3F5}
 .splash .brand .author,.qrUrl,.qrF .qrSyg .author{color:#CFE2F1}
 .oglF,.qrF{background:radial-gradient(120% 80% at 50% 18%,#2A6F9C 0%,#174A6D 55%,#0C2A40 100%)}
+/* Zielone „dobrze” i pomarańczowe wyróżnienie pustych, potrzebnych pól – dopasowane do granatu AVIPOINT:
+   --ok morski (wynik, zgodność z ChPLW, odliczanie czasu), --need błękit AVIPOINT (pola do uzupełnienia).
+   Prawdziwe ostrzeżenia (--warn) i błędy (--bad) zostają bursztynowe i czerwone. */
+:root{--ok:#0E7A76;--ok-soft:#DDF2EF;--need:#13729E;--need-hi:#1FA2DE;--need-soft:#E1F2FB}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ok:#5FCDBE;--ok-soft:#133532;--need:#6CC6F0;--need-hi:#6CC6F0;--need-soft:#12304A}}
+:root[data-theme="dark"]{--ok:#5FCDBE;--ok-soft:#133532;--need:#6CC6F0;--need-hi:#6CC6F0;--need-soft:#12304A}
+html.printing{--ok:#0E7A76}
+.pill.c,.pill.sz{border-color:var(--need);color:var(--need)}
+.tr-mk.kon,.tr-nr.k{background:#1F8FC4}
 </style>
 </head>
 <body>
@@ -982,7 +991,7 @@ ul.dx-lab small{color:var(--muted)}
     <div class="stack">
       <div class="card">
         <h2>1. Ferma i ptaki</h2>
-        <p class="req-leg"><span class="reqm" aria-hidden="true"></span>pola, z których liczę dawkę, wodę i stężenie – puste i potrzebne świecą na pomarańczowo</p>
+        <p class="req-leg"><span class="reqm" aria-hidden="true"></span>pola, z których liczę dawkę, wodę i stężenie – puste i potrzebne świecą na niebiesko</p>
         <div class="row">
           <label>Ferma (kurnik)
             <input id="farm" type="text" list="farm-list" autocomplete="off" placeholder="np. Nowak, kurnik 2"></label>
@@ -2917,7 +2926,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.15';
+const APP_VERSION = '2.1.16';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];

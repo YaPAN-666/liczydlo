@@ -1,11 +1,12 @@
 {
- "wersja": "2.1.13",
- "data": "2026-12-01",
+ "wersja": "2.1.14",
+ "data": "2026-12-03",
  "zmiany": [
-  "Lek w wodzie: 4 nowe leki z ChPLW – tylmikozyna (Pulmotil AC, mykoplazmozy kur i indyków), tylwalozyna (Aivlosin 625 mg/g granulat do wody – MG u kur, ORT u indyków), neomycyna (jelitowe E. coli i Salmonella u kur) i flubendazol (Fludosol – glista, Heterakis, włosogłówki u kur; jaja 0 dni). Baza ma 20 leków.",
-  "Baza szczepionek: 9 nowych z polskich ChPLW – Hipraviar Clon, Hipraviar Clon/H120, Bronipra-1 (Hipra), HatchPak Avinew, Cevac IBird, Avishield IB H120, BIO-VAC ND LIVE, AviPro IB – ND C131, HuveGuard MMAT; Gallivac IB88 zaktualizowany do Gallivac IB88 Neo (kropla 100–150 µm wg ChPLW PL – TX-VK6 od 2,5 bar).",
-  "Oprysk: po zmianie wieku ptaków ilość wody (pisklęta jednodniowe / starsze wg ChPLW) i wszystkie wyniki przeliczają się od razu – wcześniej kafelki pokazywały wodę dla poprzedniego wieku, dopóki nie zmieniło się innego pola.",
-  "Rozpoznanie: nowa choroba – robaczyce (glista, Heterakis, włosogłówki); przy mykoplazmozie, kolibakteriozie, cholerze drobiu i katarze zakaźnym informacja o zastrzyku dla pojedynczych ptaków (Linco-Spectin do wstrzykiwań).",
+  "Lek w wodzie – enrofloksacyna (Vet Planet 100 mg/ml) uzupełniona z ChPLW: 5 dni przy zakażeniach mieszanych i przewlekłych postępujących, przy mykoplazmach leczenie może nie wyeliminować bakterii ze stada, lek uczula – przy rozrabianiu rękawice i okulary; dozwolony u niosek jaj wylęgowych.",
+  "(2.1.13) Lek w wodzie: 4 nowe leki z ChPLW – tylmikozyna (Pulmotil AC, mykoplazmozy kur i indyków), tylwalozyna (Aivlosin 625 mg/g granulat do wody – MG u kur, ORT u indyków), neomycyna (jelitowe E. coli i Salmonella u kur) i flubendazol (Fludosol – glista, Heterakis, włosogłówki u kur; jaja 0 dni). Baza ma 20 leków.",
+  "(2.1.13) Baza szczepionek: 9 nowych z polskich ChPLW – Hipraviar Clon, Hipraviar Clon/H120, Bronipra-1 (Hipra), HatchPak Avinew, Cevac IBird, Avishield IB H120, BIO-VAC ND LIVE, AviPro IB – ND C131, HuveGuard MMAT; Gallivac IB88 zaktualizowany do Gallivac IB88 Neo (kropla 100–150 µm wg ChPLW PL – TX-VK6 od 2,5 bar).",
+  "(2.1.13) Oprysk: po zmianie wieku ptaków ilość wody (pisklęta jednodniowe / starsze wg ChPLW) i wszystkie wyniki przeliczają się od razu – wcześniej kafelki pokazywały wodę dla poprzedniego wieku, dopóki nie zmieniło się innego pola.",
+  "(2.1.13) Rozpoznanie: nowa choroba – robaczyce (glista, Heterakis, włosogłówki); przy mykoplazmozie, kolibakteriozie, cholerze drobiu i katarze zakaźnym informacja o zastrzyku dla pojedynczych ptaków (Linco-Spectin do wstrzykiwań).",
   "(2.1.12) Po godzinie bez używania aplikacja zaczyna od zera: niedokończone obliczenie szczepienia, lek w wodzie i rozpoznanie znikają (ustawienia, sprzęt i raporty zostają). Przy przypadkowym wyjściu w ciągu godziny dane wracają jak dotąd.",
   "(2.1.12) Rozpoznanie: lista chorób pojawia się dopiero po wyborze drobiu i głównego objawu; licznik „pytanie N” zamiast „krok N”.",
   "(2.1.12) Lek w wodzie: podpowiedź preparatów z bazy dla chorób rozpoznanych w Rozpoznaniu – stuknięcie wybiera lek i gatunek.",

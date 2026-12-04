@@ -2904,7 +2904,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.13';
+const APP_VERSION = '2.1.14';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -6413,9 +6413,9 @@ const RPL_CHPL = 'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/';
 const LEKI = [
   {id:'enro', gr:'Antybiotyki', n:'Enrofloksacyna Vet Planet 100 mg/ml', sub:'enrofloksacyna', subG:'enrofloksacyny', u:'ml', zaw:100, zawJ:'mg',
     sp:{kury:{d:[0.1,0.1], dni:[3,5]}, indyki:{d:[0.1,0.1], dni:[3,5]}}, tr:24,
-    kar:{kury:'tkanki 7 dni', indyki:'tkanki 13 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 14 dni przed nieśnością',
+    kar:{kury:'tkanki 7 dni', indyki:'tkanki 13 dni'}, jaja:'nie u niosek jaj konsumpcyjnych; nie na 14 dni przed nieśnością; dozwolony u niosek jaj wylęgowych',
     wsk:'kury: Mycoplasma gallisepticum, M. synoviae, Avibacterium paragallinarum, Pasteurella multocida; indyki: M. gallisepticum, M. synoviae, P. multocida', dz:['mg','ms','cor','chol'],
-    dawkaTxt:'10 mg enrofloksacyny/kg m.c./dobę = 1 ml/10 kg', note:'Nie stosować profilaktycznie ani przy potwierdzonej w stadzie oporności na fluorochinolony. Wapń, magnez i glin w wodzie (twarda woda) osłabiają wchłanianie. Brak poprawy po 2–3 dniach – zmiana leku wg antybiogramu.',
+    dawkaTxt:'10 mg enrofloksacyny/kg m.c./dobę = 1 ml/10 kg', note:'Nie stosować profilaktycznie ani przy potwierdzonej w stadzie oporności na fluorochinolony. Zakażenia mieszane i przewlekłe postępujące – 5 dni. Wapń, magnez i glin w wodzie (twarda woda) osłabiają wchłanianie. Brak poprawy po 2–3 dniach – zmiana leku wg antybiogramu. Przy mykoplazmach leczenie może nie wyeliminować bakterii ze stada. Lek uczula – przy rozrabianiu rękawice i okulary.',
     url:RPL_CHPL + '16567/characteristic'},
   {id:'floron', gr:'Antybiotyki', n:'Floron oral solution 100 mg/ml', sub:'florfenikol', subG:'florfenikolu', u:'ml', zaw:100, zawJ:'mg',
     sp:{kury:{d:[0.2,0.2], dni:[3,5]}}, tr:24,

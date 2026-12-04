@@ -1,14 +1,16 @@
 /* Liczydło WET – service worker (praca bez internetu i aktualizacje)
    Przy każdej nowej wersji zmienia się VERSION – telefon pobiera wtedy nowe pliki
    i pokazuje pasek „Dostępna nowa wersja”. */
-const VERSION = '2.1.14';
+const VERSION = '2.1.15';
 const CACHE = 'liczydlo-app-' + VERSION;
+// Cicha aktualizacja (CICHA w build.py): nowa wersja włącza się sama, bez paska „Dostępna nowa wersja”.
+const CICHA = true;
 const FONTS = 'liczydlo-fonts';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2', './icons/icon-maskable-512.png?v=2', './icons/apple-touch-icon.png?v=2'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=3', './icons/icon-512.png?v=3', './icons/icon-maskable-512.png?v=3', './icons/apple-touch-icon.png?v=3'];
 
 self.addEventListener('install', event => {
   // Pliki nowej wersji pobierane z pominięciem pamięci podręcznej przeglądarki.
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, {cache:'reload'})))));
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, {cache:'reload'})))).then(() => { if(CICHA) return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', event => {

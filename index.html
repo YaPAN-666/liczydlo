@@ -2926,7 +2926,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.16';
+const APP_VERSION = '2.1.17';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -4917,7 +4917,7 @@ async function sumSave(id, r, perm){
       const upd = Object.assign({}, m, {verifiedAt:now, verifyReport:id, verdict:d.ok ? 'ok' : 'problem',
         status:d.ok ? (perm ? 'stala' : (m.status === 'stala' ? 'stala' : 'skuteczna')) : 'nieskuteczna'});
       if(d.ok && perm){ upd.permanentAt = now; await saveFarmSettings(m, now, r); msg = `Uwzględniono w raporcie końcowym. Ustawienia wprowadzone na stałe dla fermy „${m.farm}”.`; }
-      else if(d.ok) msg = 'Uwzględniono w raporcie końcowym. Zalecenia zadziałały – na stałe możesz je wprowadzić też później, w zakładce Zmiany.';
+      else if(d.ok) msg = 'Uwzględniono w raporcie końcowym. Zalecenia zadziałały' + (ukryta('zmiany') ? '.' : ' – na stałe możesz je wprowadzić też później, w zakładce Zmiany.');
       await S.store.set(d.verify.id, upd);
     }
     const own = Object.entries(S.mods).find(([, m]) => m.srcReport === id);
@@ -5024,14 +5024,14 @@ function farmAlert(R){
   if(act){
     const [mid, m] = act, chs = m.changes || [], ct = changesText(chs), chk = m.checklist || [];
     const extra = (m.actions || []).length ? `<br><b>Przed zabiegiem:</b> ${esc(m.actions.join(' '))}` : '';
-    const chkT = chk.length ? `<br>Lista kontrolna: ${chk.filter(x => x.ok).length} z ${chk.length} sprawdzone (zakładka Zmiany).` : '';
+    const chkT = chk.length && !ukryta('zmiany') ? `<br>Lista kontrolna: ${chk.filter(x => x.ok).length} z ${chk.length} sprawdzone (zakładka Zmiany).` : '';
     if(chs.length && formMatches(chs)){
       R.modId = mid;
       h += `<div class="msg ok"><b>Zastosowano zalecenia z ${fmtDate(m.date)}.</b> Zmienione: ${esc(ct)}.${extra}${chkT}<br>Po zabiegu otwórz raport i zrób „Podsumowanie” – aplikacja sprawdzi, czy zmiany zadziałały.</div>`;
     } else {
       if(!chs.length) R.modId = mid;
       h += `<div class="msg warn"><b>Uwaga: przy ostatnim szczepieniu na tej fermie były problemy</b> (${fmtDate(m.date)}${m.vacName ? ', ' + esc(m.vacName) : ''}): ${esc((m.problems || []).join('; '))}.${ct ? `<br><b>Zalecone zmiany:</b> ${esc(ct)}.` : ''}${extra}${chkT}
-        <div class="tools" style="margin-top:6px">${chs.length ? `<button class="btn small" type="button" data-fa="apply" data-id="${esc(mid)}">Zastosuj zalecenia</button>` : ''}<a class="btn small ghost" href="#zmiany">Spis zmian</a><button class="btn small ghost" type="button" data-fa="skip" data-id="${esc(mid)}">Pomiń zalecenie</button></div></div>`;
+        <div class="tools" style="margin-top:6px">${chs.length ? `<button class="btn small" type="button" data-fa="apply" data-id="${esc(mid)}">Zastosuj zalecenia</button>` : ''}${ukryta('zmiany') ? '' : '<a class="btn small ghost" href="#zmiany">Spis zmian</a>'}<button class="btn small ghost" type="button" data-fa="skip" data-id="${esc(mid)}">Pomiń zalecenie</button></div></div>`;
     }
   } else if(wait){
     const [, m] = wait;
@@ -5942,11 +5942,16 @@ function opInit(){
 }
 
 /* ---------- Nawigacja i start ---------- */
-const TABS = ['obliczenia','leczenie','raporty','szczepionki','trasa','program','zmiany','info'];
+// Zakładki wyłączone w tym wydaniu (oryginał Liczydła: bez Trasy, Programu i Zmian – decyzja Pawła 5.12.2026;
+// wydanie AVIPOINT ma pełny zestaw – build.py podmienia listę). Zapisane dane tych zakładek zostają w telefonie i w kopii danych.
+const UKRYTE_ZAKLADKI = ['trasa','program','zmiany'];
+const ukryta = t => UKRYTE_ZAKLADKI.includes(t);
+const TABS = ['obliczenia','leczenie','raporty','szczepionki','trasa','program','zmiany','info'].filter(t => !ukryta(t));
+function ukryjZakladki(){ document.querySelectorAll('nav.tabs a[data-tab]').forEach(a => { if(ukryta(a.dataset.tab)) a.style.display = 'none'; }); UKRYTE_ZAKLADKI.forEach(x => { const v = $('v-' + x); if(v) v.hidden = true; }); }
 function showTab(t){
   if(t === 'leki'){ t = 'leczenie'; if(typeof dxPane === 'function') dxPane('lek'); }
   if(!TABS.includes(t)) t = 'obliczenia';
-  TABS.forEach(x => { $('v-' + x).hidden = x !== t; });
+  TABS.forEach(x => { $('v-' + x).hidden = x !== t; }); ukryjZakladki();
   document.querySelectorAll('nav.tabs a').forEach(a => { if(a.dataset.tab === t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(t === 'raporty') renderReports();
   if(t === 'zmiany') renderMods();

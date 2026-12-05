@@ -1,8 +1,9 @@
 {
- "wersja": "2.1.17",
+ "wersja": "2.1.18",
  "data": "2026-12-05",
  "zmiany": [
-  "Poprawki i uproszczenia – aplikacja działa sprawniej, a układ jest prostszy i bardziej przejrzysty.",
+  "Pasek zakładek bez licznika przy „Raporty” – więcej miejsca na zakładki; w Liczydle WET mieszczą się teraz w całości na ekranie telefonu.",
+  "(2.1.17) Poprawki i uproszczenia – aplikacja działa sprawniej, a układ jest prostszy i bardziej przejrzysty.",
   "(2.1.16) Wygląd: zieleń i pomarańczowe wyróżnienia dopasowane do granatu – pasek odliczania czasu zużycia, wyniki i oznaczenia zgodne z ChPLW są teraz morskie, a puste pola potrzebne do obliczeń świecą na niebiesko. Ostrzeżenia zostają bursztynowe, błędy czerwone.",
   "(2.1.15) Wygląd: Liczydło WET ma teraz granatowe kolory, takie jak wydanie AVIPOINT – ekran tytułowy, przyciski, zakładki, jasny i ciemny motyw, nowa granatowa ikona z gwiazdką Studia i kod QR. Znak, nazwa i podpis Liczydła bez zmian.",
   "(2.1.14) Lek w wodzie – enrofloksacyna (Vet Planet 100 mg/ml) uzupełniona z ChPLW: 5 dni przy zakażeniach mieszanych i przewlekłych postępujących, przy mykoplazmach leczenie może nie wyeliminować bakterii ze stada, lek uczula – przy rozrabianiu rękawice i okulary; dozwolony u niosek jaj wylęgowych.",

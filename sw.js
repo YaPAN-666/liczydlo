@@ -1,7 +1,7 @@
 /* Liczydło WET – service worker (praca bez internetu i aktualizacje)
    Przy każdej nowej wersji zmienia się VERSION – telefon pobiera wtedy nowe pliki
    i pokazuje pasek „Dostępna nowa wersja”. */
-const VERSION = '2.1.17';
+const VERSION = '2.1.18';
 const CACHE = 'liczydlo-app-' + VERSION;
 // Cicha aktualizacja (CICHA w build.py): nowa wersja włącza się sama, bez paska „Dostępna nowa wersja”.
 const CICHA = false;

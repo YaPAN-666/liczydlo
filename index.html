@@ -803,6 +803,8 @@ ul.dx-lab small{color:var(--muted)}
 .dx-lek.on{background:var(--brand);color:var(--brand-ink)}
 .dx-inj{font-size:.84rem;color:var(--muted)}
 .dx-inj b{color:var(--ink)}
+/* Mało zakładek (oryginał: 4 + O aplikacji) – na wąskim ekranie mieszczą się w całości, równo na całą szerokość */
+@media (max-width:560px){nav.tabs.rowno{gap:0}nav.tabs.rowno a{flex:1 1 auto;text-align:center;padding:8px 3px 10px;font-size:clamp(.8rem,3.85vw,1rem);letter-spacing:0}}
 /* ===== Kolory AVIPOINT (granat) – wspólne dla obu wydań Liczydła; zastępują dawną zieleń ===== */
 :root{--bg:#E4EEF7;--surface:#ffffff;--surface-2:#EEF5FB;--ink:#1B2430;--muted:#5B6878;--line:#D2DEEA;
   --brand:#1F5F8B;--brand-ink:#ffffff;--brand-soft:#E3EFF8;--info:#1F5F8B;--info-soft:#E7F0F7}
@@ -2926,7 +2928,7 @@ function applyTheme(m){
 }
 function cycleTheme(){ const k = Object.keys(THEMES), cur = (lsGet(THEME_KEY) || 'auto'), m = k[(k.indexOf(cur) + 1) % k.length]; lsSet(THEME_KEY, m); applyTheme(m); opFeat('motyw'); toast(`Motyw: ${THEMES[m]}.`); }
 applyTheme(lsGet(THEME_KEY));
-const APP_VERSION = '2.1.17';
+const APP_VERSION = '2.1.18';
 const DATA_DATE = '22.11.2026';
 // Producent w filtrze szczepionek – jedna nazwa na firmę (Ceva-Phylaxia → Ceva, Lohmann → Elanco)
 const MFR = [[/^MSD|Intervet/i, 'MSD Animal Health'], [/^Boehringer/i, 'Boehringer Ingelheim'], [/^Ceva/i, 'Ceva'], [/^Zoetis/i, 'Zoetis'], [/Elanco|Lohmann/i, 'Elanco'], [/Hipra/i, 'Hipra'], [/Calier/i, 'Calier'], [/^Phibro/i, 'Phibro'], [/^Fatro/i, 'Fatro'], [/^Huvepharma/i, 'Huvepharma'], [/^IZO/i, 'IZO / Genera'], [/laboratorium/i, 'autogenne (laboratorium)']];
@@ -5946,8 +5948,10 @@ function opInit(){
 // wydanie AVIPOINT ma pełny zestaw – build.py podmienia listę). Zapisane dane tych zakładek zostają w telefonie i w kopii danych.
 const UKRYTE_ZAKLADKI = ['trasa','program','zmiany'];
 const ukryta = t => UKRYTE_ZAKLADKI.includes(t);
+// Licznik raportów na zakładce „Raporty” – wyłączony w obu wydaniach (Paweł 5.12.2026: więcej miejsca na pasku zakładek).
+const LICZNIK_RAPORTOW = false;
 const TABS = ['obliczenia','leczenie','raporty','szczepionki','trasa','program','zmiany','info'].filter(t => !ukryta(t));
-function ukryjZakladki(){ document.querySelectorAll('nav.tabs a[data-tab]').forEach(a => { if(ukryta(a.dataset.tab)) a.style.display = 'none'; }); UKRYTE_ZAKLADKI.forEach(x => { const v = $('v-' + x); if(v) v.hidden = true; }); }
+function ukryjZakladki(){ if(!LICZNIK_RAPORTOW && $('rep-count')) $('rep-count').style.display = 'none'; const nav = document.querySelector('nav.tabs'); if(nav) nav.classList.toggle('rowno', TABS.length <= 5); document.querySelectorAll('nav.tabs a[data-tab]').forEach(a => { if(ukryta(a.dataset.tab)) a.style.display = 'none'; }); UKRYTE_ZAKLADKI.forEach(x => { const v = $('v-' + x); if(v) v.hidden = true; }); }
 function showTab(t){
   if(t === 'leki'){ t = 'leczenie'; if(typeof dxPane === 'function') dxPane('lek'); }
   if(!TABS.includes(t)) t = 'obliczenia';
@@ -5956,7 +5960,7 @@ function showTab(t){
   if(t === 'raporty') renderReports();
   if(t === 'zmiany') renderMods();
   if(t === 'program') renderProgram();
-  if(t === 'trasa') renderTrasa();
+  if(t === 'trasa') setTimeout(renderTrasa); // po wczytaniu trasa.js – otwarcie od razu na #trasa sypało błędem TR_KEY
   if(t === 'szczepionki'){ renderKnowledge(); renderRules(); }
   if(t === 'info') renderInfo();
   window.scrollTo({top:0});
